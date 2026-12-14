@@ -1,0 +1,6 @@
+# Pinned 2026-12-14. Wheels in ./wheels, install offline:
+#   python3 -m venv venv && ./venv/bin/pip install --no-index wheels/*.whl
+rapidfuzz==3.14.7 --hash=sha256:0dab0fd94a80613a9f3f5425e1f3dd4e0227c95deba776d64c1d4a7ac749bd45
+qrcode==8.2 --hash=sha256:16e64e0716c14960108e85d853062c9e8bba5ca8252c0b4d0231b9df4060ff4f
+phonenumbers==9.0.45 --hash=sha256:2bfce602d4256317daedaf54749d09c37dca6013f2d35b6c640b763206f93b80
+pillow==13.0.0 --hash=sha256:42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca
