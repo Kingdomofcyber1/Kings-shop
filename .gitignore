@@ -1,0 +1,28 @@
+# Secrets — copy .env.example to .env locally; never commit real values
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials.json
+token.json
+
+# Private shop data exports
+*.csv
+*.xlsx
+*.db
+*.sqlite3
+data/private/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editor / logs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
