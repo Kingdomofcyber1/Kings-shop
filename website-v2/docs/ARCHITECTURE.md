@@ -24,3 +24,13 @@ Login 8/15m, register 5/h, order 12/10m, proof 6/30m, API 120/m per coarse IP+UA
 3. BotFather `/setdomain` for final domain.
 4. Optional Turnstile site/secret keys.
 5. Approve official launch before removing noindex/replacing current site.
+
+## Update 2026-12-22 15:00 EET
+- Dependencies: React/ReactDOM 19.3.1, Vite 8.4.5, plugin-react 6.4.0, TypeScript 7.1.2, types React 19.3.4 / ReactDOM 19.3.0. Local Node 24.22.1 (not claimed updated); production should use latest patched LTS.
+- npm audit endpoint was policy-denied (403), so no audit pass is claimed. Use Dependabot/OSV in CI.
+- You.com search succeeded via connector for React/Vite/TypeScript/Supabase PWA security; useful pattern: deny-by-default RLS, PII-free schema, CI typecheck/unit/RLS/build.
+- Google AI Studio free limits vary by project/model and dashboard; free content may be reviewed, so anonymized architecture/code critique only.
+- Product images: 52 currently available products have Gemini-APPROVED AR+EN posters whose printed prices match catalogue. Optimized WebP data chunks load lazily by category/detail; other products keep letter mark until approved original/poster exists. No supplier images/leaks.
+- Product sheet: duration, account type, category, availability honesty, manual delivery, warranty, region/compatibility/variant confirmation in bot.
+- Catalogue refreshes every 5 minutes while page visible and shows update time.
+- Payments explained: InstaPay, Vodafone Cash, Telda, MyFawry for EGP; Binance Pay for USD/USDT/international. Exact transfer details/order code stay in bot; proof preliminary, Ali personal confirmation before delivery.
