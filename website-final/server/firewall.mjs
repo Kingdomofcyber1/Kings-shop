@@ -1,0 +1,9 @@
+// Dependency-free abuse firewall. Memory store is per-instance; production multi-instance needs Redis/Supabase counters.
+export class Firewall{
+ constructor(opts={}){this.now=opts.now||Date.now;this.buckets=new Map();this.rules={login:{limit:8,windowMs:15*60e3,blockMs:15*60e3},register:{limit:5,windowMs:60*60e3,blockMs:60*60e3},order:{limit:12,windowMs:10*60e3,blockMs:10*60e3},proof:{limit:6,windowMs:30*60e3,blockMs:30*60e3},api:{limit:120,windowMs:60e3,blockMs:60e3},...opts.rules}}
+ check(kind,key){const r=this.rules[kind]||this.rules.api,t=this.now(),id=`${kind}:${key}`;let b=this.buckets.get(id);if(b&&t<b.blockedUntil){this.buckets.set(id,b);return{allowed:false,retryAfterSec:Math.ceil((b.blockedUntil-t)/1000),challenge:true}}if(!b||t-b.start>=r.windowMs)b={start:t,count:0,blockedUntil:0,strikes:b?.strikes||0};if(t<b.blockedUntil){this.buckets.set(id,b);return{allowed:false,retryAfterSec:Math.ceil((b.blockedUntil-t)/1000),challenge:true}}b.count++;if(b.count>r.limit){b.strikes++;b.blockedUntil=t+r.blockMs*Math.min(8,2**(b.strikes-1));this.buckets.set(id,b);return{allowed:false,retryAfterSec:Math.ceil((b.blockedUntil-t)/1000),challenge:true,strikes:b.strikes}}this.buckets.set(id,b);return{allowed:true,remaining:r.limit-b.count,challenge:b.count>=Math.ceil(r.limit*.7)}}
+ reset(kind,key){this.buckets.delete(`${kind}:${key}`)}
+}
+export const clientKey=(req)=>{const ip=(req.headers['x-forwarded-for']||req.socket?.remoteAddress||'unknown').toString().split(',')[0].trim();const ua=(req.headers['user-agent']||'').toString().slice(0,80);return `${ip}|${ua}`}; // coarse, no canvas fingerprinting
+export function honeypot(body){return Boolean(body?.website||body?.company||body?.fax)}
+export function timingTrap(startedAt,now=Date.now()){return !startedAt||now-startedAt<1200||now-startedAt>30*60e3}

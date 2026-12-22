@@ -32,27 +32,30 @@ def publish():
    rel='website/'+str(src.relative_to(ROOT/'dist')); dst=PUB/rel
    if not dst.exists() or hashlib.sha256(src.read_bytes()).digest()!=hashlib.sha256(dst.read_bytes()).digest():
     dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst);changed.append(rel)
+   else: changed.append(rel)
  # redirects old
  red='<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../website/"><link rel="canonical" href="https://kingdomofcyber1.github.io/Kings-shop/website/"><title>Kings Shop</title><script>location.replace("../website/"+location.search+location.hash)</script></head><body><a href="../website/">Kings Shop</a></body></html>'
  for old in ['website-prototype','website-v2-app']:
   dst=PUB/old/'index.html';dst.parent.mkdir(parents=True,exist_ok=True)
-  if not dst.exists() or dst.read_text()!=red:dst.write_text(red);changed.append(old+'/index.html')
+  dst.write_text(red);changed.append(old+'/index.html')
  # source/docs (no node_modules/dist/data images bulk? include source)
  for base in ['src','server','python','scripts','tests','docs','cpp','csharp','supabase','public']:
   for src in (ROOT/base).rglob('*'):
-   if src.is_file() and 'data/images' not in str(src) and src.suffix not in {'.webp'}:
+   if src.is_file() and 'data/images' not in str(src) and src.suffix not in {'.webp','.png'}:
     rel='website-final/'+base+'/'+str(src.relative_to(ROOT/base));dst=PUB/rel
     if not dst.exists() or hashlib.sha256(src.read_bytes()).digest()!=hashlib.sha256(dst.read_bytes()).digest():
-     dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst);changed.append(rel)
+     dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst)
+    changed.append(rel)
  for f in ['index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts','README-FINAL.md','GEMINI-MERGE-BRIEF.md']:
   src=ROOT/f
   if src.exists():
    rel='website-final/'+f;dst=PUB/rel;dst.parent.mkdir(parents=True,exist_ok=True)
-   if not dst.exists() or src.read_bytes()!=dst.read_bytes():shutil.copy2(src,dst);changed.append(rel)
+   shutil.copy2(src,dst);changed.append(rel)
  print('changed',len(changed))
  if changed:
-  mf=pathlib.Path('/tmp/ks-final-manifest.bin');mf.write_bytes(b'\0'.join(x.encode() for x in changed)+b'\0')
-  must(['/opt/hatch/bin/github','push-files','--owner','Kingdomofcyber1','--repo','Kings-shop','--branch','main','--message','Merge Kings Shop website into one canonical site','--source-dir',str(PUB),'--paths-file',str(mf)],timeout=300)
+  for i in range(0,len(changed),8):
+   chunk=changed[i:i+8];mf=pathlib.Path('/tmp/ks-final-manifest.bin');mf.write_bytes(b'\0'.join(x.encode() for x in chunk)+b'\0')
+   must(['/opt/hatch/bin/github','push-files','--owner','Kingdomofcyber1','--repo','Kings-shop','--branch','main','--message','Merge Kings Shop website into one canonical site','--source-dir',str(PUB),'--paths-file',str(mf)],timeout=300)
  for i in range(18):
   time.sleep(10)
   try:
