@@ -18,7 +18,7 @@ manifest = {}
 def save(img, name):
     img = img.convert("RGBA")
     img.thumbnail((640, 640), Image.LANCZOS)
-    bg = Image.new("RGB", img.size, "white")
+    bg = Image.new("RGB", img.size, (23, 26, 33))
     bg.paste(img, mask=img.getchannel("A"))
     path = OUT / name
     bg.save(path, "WEBP", quality=82, method=6)
@@ -40,7 +40,7 @@ for f in sorted((ROOT / "public/data/images").glob("*.json")):
 allow = ROOT / "python/product-image-allowlist.json"
 if allow.exists():
     for pid, src in json.loads(allow.read_text()).items():
-        p = pathlib.Path(src).expanduser()
+        p = pathlib.Path(src).expanduser(); p = p if p.is_absolute() else ROOT / p
         if p.is_file():
             url = save(Image.open(p), f"{pid}.webp")
             manifest[pid] = {"ar": url, "en": url}
