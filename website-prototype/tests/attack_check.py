@@ -10,7 +10,7 @@ assert not re.search(r"<script[^>]+src=[\"']https?://",html)
 assert "window.top!==window.self" in js
 print("attack check OK: XSS/link/CSRF/clickjacking/supply-chain controls present")
 assert "object-src 'none'" in html and "worker-src 'none'" in html
-assert "data-persona=\"student\"" in html and "class=\"trust\"" in html
+assert "data-persona=\"student\"" in html and "class=\"how\"" in html
 assert "^[a-z0-9_-]{1,32}$" in js and "slice(0,4000)" in js and "AbortController" in js
 assert 'id="availableOnly" type="checkbox" checked' in html
 print("deep attack check OK: CSP/persona/trust/source/description/timeout controls present")
