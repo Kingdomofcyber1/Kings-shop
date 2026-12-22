@@ -1,0 +1,2 @@
+# Gemini review brief (anonymized)
+Review this static Kings Shop prototype for design, Arabic/English UX, accessibility, conversion, and code/security issues. No customer/supplier/cost data is included. Prioritize: hero clarity, category/search usability on mobile, trust signals without fake scarcity/discounts, Steam Egypt gift vs direct-purchase explanation, Discover features (budget/student/new/compatibility), performance with 1,308 products, XSS/CSP/link safety. Return ranked fixes.
