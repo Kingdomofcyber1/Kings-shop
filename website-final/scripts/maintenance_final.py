@@ -8,7 +8,7 @@ def must(c,**k):
  return r
 def sync():
  must([sys.executable,str(HOME/'workspace/kings-shop-website/scripts/maintenance.py'),'sync'])
- must([sys.executable,str(ROOT/'python/sync_and_audit.py')])
+ must([sys.executable,str(ROOT/'python/sync_and_audit.py')]);must([sys.executable,str(ROOT/'python/build_product_images.py')])
 def build():
  sync(); must(['npm','run','check'],cwd=ROOT)
  # security/attack adapted checks
@@ -28,7 +28,7 @@ def publish():
  build(); changed=[]
  # canonical website = dist
  for src in (ROOT/'dist').rglob('*'):
-  if src.is_file() and src.suffix!='.png':
+  if src.is_file() and src.suffix not in {'.png','.webp'}:
    rel='website/'+str(src.relative_to(ROOT/'dist')); dst=PUB/rel
    if not dst.exists() or hashlib.sha256(src.read_bytes()).digest()!=hashlib.sha256(dst.read_bytes()).digest():
     dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst);changed.append(rel)

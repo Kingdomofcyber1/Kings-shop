@@ -22,3 +22,4 @@
  .info p{display:block;-webkit-line-clamp:unset;overflow:visible}
  .cats{padding:.45rem 0}
 }
+.row{grid-template-columns:72px 1fr auto}.thumb{background:#fff;object-fit:contain;padding:4px;border:1px solid var(--line)}@media(max-width:760px){.row{grid-template-columns:56px 1fr}.thumb{width:56px;height:56px}}
