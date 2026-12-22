@@ -68,12 +68,17 @@ def publish():
   chunks=[];cur=[];size=0
   for rel in changed:
    sz=(PUB/rel).stat().st_size if (PUB/rel).exists() else 0
-   if cur and size+sz>1200000: chunks.append(cur);cur=[];size=0
+   if cur and size+sz>400000: chunks.append(cur);cur=[];size=0
    cur.append(rel);size+=sz
   if cur: chunks.append(cur)
   for chunk in chunks:
    mf=pathlib.Path(f'/tmp/ks-final-manifest-{os.getpid()}.bin');mf.write_bytes(b'\0'.join(x.encode() for x in chunk)+b'\0')
-   must(['/opt/hatch/bin/github','push-files','--owner','Kingdomofcyber1','--repo','Kings-shop','--branch','main','--message','Merge Kings Shop website into one canonical site','--source-dir',str(PUB),'--paths-file',str(mf)],timeout=300)
+   for attempt in (1,2):
+    try:
+     must(['/opt/hatch/bin/github','push-files','--owner','Kingdomofcyber1','--repo','Kings-shop','--branch','main','--message','Merge Kings Shop website into one canonical site','--source-dir',str(PUB),'--paths-file',str(mf)],timeout=300);break
+    except subprocess.TimeoutExpired:
+     print('push-files timeout, retry',attempt,chunk);time.sleep(15)
+     if attempt==2: raise
    for rel in chunk: pushed[rel]=desired[rel]
    state_path.write_text(json.dumps(pushed,sort_keys=True))
  for i in range(18):
