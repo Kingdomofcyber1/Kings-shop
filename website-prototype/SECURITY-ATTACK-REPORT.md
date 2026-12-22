@@ -18,3 +18,12 @@ Searched GitHub for OWASP/static-security skills. OWASP CheatSheetSeries is the 
 
 ## Retest
 `python3 tests/security_check.py && python3 tests/attack_check.py && node --check assets/app.js`
+
+## Round 2 — live prototype attack + improvement (2026-12-22)
+- Reflected XSS via `?src=`/`?q=` payloads in headless Chromium: no script execution, no injected nodes; source/category/query allowlisted and rendered as text/values only. PASS.
+- DOM/stored XSS, CSP bypass, link/open-redirect: no innerHTML/eval/inline handlers/external assets; CSP now also object/worker/manifest none + upgrade-insecure-requests; bot host fixed, product/source ids allowlisted. PASS.
+- Data leak/secrets/path traversal: allowlist fields only, supplier/cost/customer scans clean, unique ids, counts recomputed in browser from products (1,308 total / 818 available), prices positive or null. PASS.
+- Client DoS/performance: search debounced + precomputed normalized haystack, 48-card pagination, content-visibility, description capped 4,000 chars, fetch timeout 15s + no-cache. Residual: products.json ~2.0MB (Pages gzip helps); split/lazy descriptions is next optimization.
+- Clickjacking residual unchanged: GitHub Pages cannot set frame headers; frame-busting present, production host with custom headers recommended before official launch.
+- Improvements: persona shortcuts (student/gamer/designer/developer) with source tags, trust/SLA 3-step section, available-only default retained, unavailable = notify label, currency-aware budget, Arabic-normalized search, shareable validated URL filters, clear filters, dialog focus return/aria, mobile touch targets/reduced motion.
+- Local retest: security_check + attack_check + node --check + headless Chromium mobile screenshot/DOM (Games available 407 results, source tag + product deep links present).
