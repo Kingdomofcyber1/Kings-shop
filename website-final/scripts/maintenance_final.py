@@ -26,33 +26,44 @@ def check(device=False):
   local=json.loads((ROOT/'dist/data/index.json').read_text()); print('live',live['product_count'],live['available_count'],'local',local['product_count'],local['available_count'])
  except Exception as e: print('live check pending/fail',e)
 def publish():
- build(); changed=[]
+ build(); changed=[]; desired={}
+ state_path=ROOT/'.publish-state.json'
+ try: pushed=json.loads(state_path.read_text())
+ except Exception: pushed=None
+ if pushed is None:
+  # First run: trust existing publish copy except paths known stale/missing live.
+  pushed={}
+  for f in PUB.rglob('*'):
+   if f.is_file() and '__pycache__' not in f.parts and 'node_modules' not in f.parts:
+    pushed[str(f.relative_to(PUB))]=hashlib.sha256(f.read_bytes()).hexdigest()
+  for rel in list(pushed):
+   if rel.startswith('website/data/details-') or rel in {'website/data/index.json','website/index.html','website-final/src/lib/catalogue.ts','website-final/tests/language.test.mjs'} or rel.startswith('website/assets/'):
+    del pushed[rel]
+ def stage(rel,src_bytes=None,src_path=None):
+  dst=PUB/rel; dst.parent.mkdir(parents=True,exist_ok=True)
+  data=src_bytes if src_bytes is not None else src_path.read_bytes()
+  if not dst.exists() or dst.read_bytes()!=data: dst.write_bytes(data)
+  desired[rel]=hashlib.sha256(data).hexdigest()
+  if pushed.get(rel)!=desired[rel]: changed.append(rel)
  # canonical website = dist
  for src in (ROOT/'dist').rglob('*'):
   if src.is_file() and src.suffix not in {'.png','.webp'}:
-   rel='website/'+str(src.relative_to(ROOT/'dist')); dst=PUB/rel
-   if not dst.exists() or hashlib.sha256(src.read_bytes()).digest()!=hashlib.sha256(dst.read_bytes()).digest():
-    dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst);changed.append(rel)
+   stage('website/'+str(src.relative_to(ROOT/'dist')),src_path=src)
  # redirects old
  red='<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../website/"><link rel="canonical" href="https://kingdomofcyber1.github.io/Kings-shop/website/"><title>Kings Shop</title><script>location.replace("../website/"+location.search+location.hash)</script></head><body><a href="../website/">Kings Shop</a></body></html>'
  for old in ['website-prototype','website-v2-app']:
-  dst=PUB/old/'index.html';dst.parent.mkdir(parents=True,exist_ok=True)
-  if not dst.exists() or dst.read_text()!=red:
-   dst.write_text(red);changed.append(old+'/index.html')
+  stage(old+'/index.html',src_bytes=red.encode())
  # source/docs (no node_modules/dist/data images bulk? include source)
  for base in ['src','server','python','scripts','tests','docs','cpp','csharp','supabase','public']:
   for src in (ROOT/base).rglob('*'):
    if src.is_file() and 'data/images' not in str(src) and '__pycache__' not in src.parts and src.suffix not in {'.webp','.png','.pyc'}:
-    rel='website-final/'+base+'/'+str(src.relative_to(ROOT/base));dst=PUB/rel
-    if not dst.exists() or hashlib.sha256(src.read_bytes()).digest()!=hashlib.sha256(dst.read_bytes()).digest():
-     dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst);changed.append(rel)
+    stage('website-final/'+base+'/'+str(src.relative_to(ROOT/base)),src_path=src)
  for f in ['index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts','README-FINAL.md','GEMINI-MERGE-BRIEF.md']:
   src=ROOT/f
   if src.exists():
-   rel='website-final/'+f;dst=PUB/rel;dst.parent.mkdir(parents=True,exist_ok=True)
-   if not dst.exists() or hashlib.sha256(src.read_bytes()).digest()!=hashlib.sha256(dst.read_bytes()).digest():
-    shutil.copy2(src,dst);changed.append(rel)
- changed=sorted(set(changed)); print('changed',len(changed))
+   stage('website-final/'+f,src_path=src)
+ changed=sorted(set(changed)); print('changed',len(changed),changed[:20])
+ if not changed: state_path.write_text(json.dumps({**pushed,**desired},sort_keys=True))
  if changed:
   chunks=[];cur=[];size=0
   for rel in changed:
@@ -63,6 +74,8 @@ def publish():
   for chunk in chunks:
    mf=pathlib.Path(f'/tmp/ks-final-manifest-{os.getpid()}.bin');mf.write_bytes(b'\0'.join(x.encode() for x in chunk)+b'\0')
    must(['/opt/hatch/bin/github','push-files','--owner','Kingdomofcyber1','--repo','Kings-shop','--branch','main','--message','Merge Kings Shop website into one canonical site','--source-dir',str(PUB),'--paths-file',str(mf)],timeout=300)
+   for rel in chunk: pushed[rel]=desired[rel]
+   state_path.write_text(json.dumps(pushed,sort_keys=True))
  for i in range(18):
   time.sleep(10)
   try:
