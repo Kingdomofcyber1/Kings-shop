@@ -1,0 +1,19 @@
+name: website-checks
+on:
+  push:
+    paths: ["website-prototype/**", ".github/workflows/website-checks.yml"]
+  workflow_dispatch:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Security + attack checks
+        run: |
+          python3 website-prototype/tests/security_check.py
+          python3 website-prototype/tests/attack_check.py
+          node --check website-prototype/assets/app.js
+      - name: Viewport matrix (device simulation)
+        run: python3 website-prototype/tests/viewport_matrix.py
