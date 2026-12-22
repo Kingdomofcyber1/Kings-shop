@@ -53,5 +53,29 @@ if allow.exists():
             url = save(Image.open(p), f"{pid}.webp")
             if url: manifest[pid] = {"ar": url, "en": url}
 
-(ROOT / "public/data/images.json").write_text(json.dumps(manifest, ensure_ascii=False, sort_keys=True))
-print(f"product images manifest: {len(manifest)} products")
+# Split the data-URI manifest into <900KB chunks. A single multi-MB
+# images.json exceeded the GitHub push limit, leaving the live site stale.
+# images.json is now a small index; the app merges the chunks (and still
+# accepts the old flat manifest shape as a fallback).
+for old in (ROOT / "public/data").glob("images-*.json"):
+    old.unlink()
+chunks, cur, cur_size = [], {}, 2
+for pid in sorted(manifest):
+    entry = manifest[pid]
+    if entry.get("ar") == entry.get("en"):
+        entry = {"ar": entry["ar"]}
+    size = len(json.dumps({pid: entry}, ensure_ascii=False)) + 1
+    if cur and cur_size + size > 850_000:
+        chunks.append(cur); cur, cur_size = {}, 2
+    cur[pid] = entry; cur_size += size
+if cur:
+    chunks.append(cur)
+names = []
+for i, chunk in enumerate(chunks, 1):
+    name = f"images-{i:02d}.json"; names.append(name)
+    (ROOT / "public/data" / name).write_text(
+        json.dumps(chunk, ensure_ascii=False, sort_keys=True))
+(ROOT / "public/data/images.json").write_text(json.dumps(
+    {"count": len(manifest), "chunks": names},
+    ensure_ascii=False, sort_keys=True))
+print(f"product images manifest: {len(manifest)} products in {len(names)} chunks")

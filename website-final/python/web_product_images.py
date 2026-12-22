@@ -44,6 +44,11 @@ OFFICIAL_HOST_HINTS = (
     "binance.com", "pubgmobile.com", "garena.com", "hoyoverse.com",
     "mihoyo.com", "ea.com", "2k.com", "rockstargames.com", "bethesda.net",
     "square-enix-games.com", "bandainamcoent.com", "sega.com", "capcom.com",
+    "s-microsoft.com", "xboxwire", "thesourcemediaassets.com", "mojang.com",
+    "elevenlabs.io", "ccleaner.com", "gendigital.com", "moonton.com",
+    "hogwartslegacy.com", "warnerbros.com", "minecraft.net", "zoom.us",
+    "akamai.steamstatic.com", "cdn.akamai.steamstatic.com", "steamcdn",
+    "epicgames.com", "unrealengine.com", "playstation.net", "sony.com",
     "konami.com", "warnerbrosgames.com", "cdprojektred.com", "larian.com",
 )
 # Never source product art from a marketplace / reseller / supplier surface.
@@ -54,6 +59,8 @@ BLOCKED_HOST_HINTS = (
     "fbcdn.net", "cdninstagram", "twimg.com", "gamesdrop", "boardrussia",
     "appagg", "gg.deals", "isthereanydeal", "cheapshark", "allkeyshop",
     "keysforgames", "royalcdkeys", "cdkeys", "instant-gaming", "mmoga",
+    "keysalley", "hepsiburada", "sadesign", "blogger.googleusercontent",
+    "paymenter", "k4g.com", "topuplist",
     "seagm", "gamsgo", "kryptomate", "hivekey", "sobe", "nexora",
 )
 LEAK_RE = re.compile(
@@ -171,19 +178,30 @@ def score_candidate(group, r):
 
 
 def search(group):
-    try:
-        out = subprocess.run(
-            ["/opt/hatch/bin/image-search", group["query"], "--max-results", "8"],
-            capture_output=True, text=True, timeout=60)
-        data = json.loads(out.stdout)
-    except Exception as e:
-        return group, None, f"search failed: {e}"
+    queries = [group["query"]]
+    title = clean_title(group["names"][0]) if group.get("names") else group["key"]
+    if group["category"] == "Games":
+        queries.append(f"{title} official key art")
+    elif group["category"] in VALUE_CATEGORIES:
+        queries.append(f"{title} official product image")
+    else:
+        queries.append(f"{title} logo official site")
     best, best_score = None, -999
-    for r in data.get("results", []):
-        s = score_candidate(group, r)
-        if s > best_score:
-            best, best_score = r, s
-    if best is None or best_score < 40:
+    for q in queries:
+        try:
+            out = subprocess.run(
+                ["/opt/hatch/bin/image-search", q, "--max-results", "8"],
+                capture_output=True, text=True, timeout=60)
+            data = json.loads(out.stdout)
+        except Exception:
+            continue
+        for r in data.get("results", []):
+            sc = score_candidate(group, r)
+            if sc > best_score:
+                best, best_score = r, sc
+        if best_score >= 100:
+            break
+    if best is None or best_score < 16:
         return group, None, f"no official-looking candidate (best score {best_score})"
     best = dict(best); best["_score"] = best_score
     return group, best, None
@@ -191,11 +209,14 @@ def search(group):
 
 def download(url, dest):
     # Skill preflight: cross-origin referer, bounded timeouts, image accept.
-    head = subprocess.run(
-        ["curl", "-fsSLI", "-A", "Mozilla/5.0",
-         "-H", "Accept: image/png,image/jpeg,image/gif,image/webp,image/*;q=0.5",
-         "-H", "Referer: https://example.com/", url],
-        capture_output=True, text=True, timeout=60)
+    try:
+        head = subprocess.run(
+            ["curl", "-fsSLI", "-A", "Mozilla/5.0",
+             "-H", "Accept: image/png,image/jpeg,image/gif,image/webp,image/*;q=0.5",
+             "-H", "Referer: https://example.com/", url],
+            capture_output=True, text=True, timeout=30)
+    except subprocess.TimeoutExpired:
+        return "preflight timeout"
     if head.returncode != 0:
         return f"preflight failed rc={head.returncode}"
     ctype = ""
@@ -204,12 +225,15 @@ def download(url, dest):
             ctype = line.split(":", 1)[1].strip().lower()
     if ctype and not ctype.startswith("image/"):
         return f"non-image content-type {ctype}"
-    got = subprocess.run(
-        ["curl", "-fsSL", "--connect-timeout", "10", "--max-time", "60",
-         "-A", "Mozilla/5.0",
-         "-H", "Accept: image/png,image/jpeg,image/gif,image/webp,image/*;q=0.5",
-         "-o", str(dest), url],
-        capture_output=True, text=True, timeout=90)
+    try:
+        got = subprocess.run(
+            ["curl", "-fsSL", "--connect-timeout", "10", "--max-time", "45",
+             "-A", "Mozilla/5.0",
+             "-H", "Accept: image/png,image/jpeg,image/gif,image/webp,image/*;q=0.5",
+             "-o", str(dest), url],
+            capture_output=True, text=True, timeout=60)
+    except subprocess.TimeoutExpired:
+        return "download timeout"
     if got.returncode != 0:
         return f"download failed rc={got.returncode}"
     return None
@@ -226,59 +250,72 @@ def ocr_text(path):
         return ""
 
 
-def fetch_batch(limit, category, workers):
+def process_candidate(item):
+    group, cand, err = item
+    entry = {"key": group["key"], "category": group["category"],
+             "ids": group["ids"], "names": group["names"],
+             "query": group["query"], "status": "held", "reason": err}
+    if not cand:
+        return group["slug"], entry
+    ext = pathlib.Path(urlparse(cand["media_url"]).path).suffix.lower()
+    if ext not in {".png", ".jpg", ".jpeg", ".webp", ".gif"}:
+        ext = ".img"
+    dest = ASSETS / f"{group['slug']}{ext}"
+    derr = None if dest.is_file() and dest.stat().st_size > 1000 else download(cand["media_url"], dest)
+    if derr:
+        entry["reason"] = derr
+        return group["slug"], entry
+    try:
+        with Image.open(dest) as im:
+            im.verify()
+        with Image.open(dest) as im:
+            w, h, fmt = im.width, im.height, im.format
+        if min(w, h) < 120:
+            entry["reason"] = f"too small {w}x{h}"
+        else:
+            text = ocr_text(dest)
+            leak = LEAK_RE.search(text)
+            entry.update({
+                "status": "held" if leak else "ready_for_gemini",
+                "reason": f"OCR leak term: {leak.group(0)}" if leak else None,
+                "file": str(dest.relative_to(ROOT)),
+                "media_url": cand["media_url"],
+                "page_url": cand.get("page_url"),
+                "media_host": host_of(cand["media_url"]),
+                "score": cand["_score"], "width": w, "height": h,
+                "format": fmt,
+                "sha256": hashlib.sha256(dest.read_bytes()).hexdigest(),
+                "rights": "Publisher/brand artwork from official-looking "
+                          "source; nominative product identification only, "
+                          "no open licence claimed.",
+                "ocr_excerpt": " ".join(text.split())[:240],
+            })
+    except Exception as e:
+        entry["reason"] = f"invalid image: {e}"
+    return group["slug"], entry
+
+
+def fetch_batch(limit, category, workers, retry_held=False):
     OUT.mkdir(parents=True, exist_ok=True); ASSETS.mkdir(parents=True, exist_ok=True)
     registry = json.loads(REGISTRY.read_text()) if REGISTRY.exists() else {}
+    if retry_held:
+        registry = {k: v for k, v in registry.items() if v["status"] != "held"}
     groups = [g for g in plan(category=category) if g["slug"] not in registry]
     groups = groups[:limit]
     print(f"fetching {len(groups)} canonical assets "
-          f"covering {sum(len(g['ids']) for g in groups)} product ids")
+          f"covering {sum(len(g['ids']) for g in groups)} product ids", flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
         results = list(ex.map(search, groups))
     ok = held = 0
-    for group, cand, err in results:
-        entry = {"key": group["key"], "category": group["category"],
-                 "ids": group["ids"], "names": group["names"],
-                 "query": group["query"], "status": "held", "reason": err}
-        if cand:
-            ext = pathlib.Path(urlparse(cand["media_url"]).path).suffix.lower()
-            if ext not in {".png", ".jpg", ".jpeg", ".webp", ".gif"}:
-                ext = ".img"
-            dest = ASSETS / f"{group['slug']}{ext}"
-            derr = download(cand["media_url"], dest)
-            if derr:
-                entry["reason"] = derr
-            else:
-                try:
-                    with Image.open(dest) as im:
-                        im.verify()
-                    with Image.open(dest) as im:
-                        w, h, fmt = im.width, im.height, im.format
-                    if min(w, h) < 120:
-                        entry["reason"] = f"too small {w}x{h}"
-                    else:
-                        text = ocr_text(dest)
-                        leak = LEAK_RE.search(text)
-                        entry.update({
-                            "status": "held" if leak else "ready_for_gemini",
-                            "reason": f"OCR leak term: {leak.group(0)}" if leak else None,
-                            "file": str(dest.relative_to(ROOT)),
-                            "media_url": cand["media_url"],
-                            "page_url": cand.get("page_url"),
-                            "media_host": host_of(cand["media_url"]),
-                            "score": cand["_score"], "width": w, "height": h,
-                            "format": fmt,
-                            "sha256": hashlib.sha256(dest.read_bytes()).hexdigest(),
-                            "rights": "Publisher/brand artwork from official-looking "
-                                      "source; nominative product identification only, "
-                                      "no open licence claimed.",
-                            "ocr_excerpt": " ".join(text.split())[:240],
-                        })
-                except Exception as e:
-                    entry["reason"] = f"invalid image: {e}"
-        registry[group["slug"]] = entry
-        ok += entry["status"] == "ready_for_gemini"; held += entry["status"] != "ready_for_gemini"
-    REGISTRY.write_text(json.dumps(registry, ensure_ascii=False, indent=1, sort_keys=True))
+    # Download + OCR in parallel too; checkpoint registry after every asset so
+    # an interrupted run never loses completed work.
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+        for slug, entry in ex.map(process_candidate, results):
+            registry[slug] = entry
+            ok += entry["status"] == "ready_for_gemini"
+            held += entry["status"] != "ready_for_gemini"
+            REGISTRY.write_text(json.dumps(registry, ensure_ascii=False, indent=1, sort_keys=True))
+            print(slug, entry["status"], entry.get("reason") or "", flush=True)
     print(f"ready_for_gemini={ok} held={held} registry={len(registry)}")
     return registry
 
@@ -351,6 +388,7 @@ def main():
     ap.add_argument("--category")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--approvals")
+    ap.add_argument("--retry-held", action="store_true")
     a = ap.parse_args()
     if a.cmd == "plan":
         rows = plan(a.limit, a.category)
@@ -358,7 +396,7 @@ def main():
         for g in rows:
             print(len(g["ids"]), g["category"], g["slug"], "|", g["query"])
     elif a.cmd == "fetch":
-        fetch_batch(a.limit, a.category, a.workers)
+        fetch_batch(a.limit, a.category, a.workers, a.retry_held)
     elif a.cmd == "sheets":
         sheets()
     elif a.cmd == "apply":

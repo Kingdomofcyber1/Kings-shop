@@ -1,1 +1,20 @@
-{"background_color": "#0d0f12", "dir": "rtl", "display": "standalone", "icons": [{"src": "./icons/crown.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}], "lang": "ar", "name": "Kings Shop", "scope": "./", "short_name": "Kings Shop", "start_url": "./", "theme_color": "#0d0f12"}
+{
+  "background_color": "#0d0f12",
+  "dir": "rtl",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "./icons/crown.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "lang": "ar",
+  "name": "Kings Shop",
+  "scope": "./",
+  "short_name": "Kings Shop",
+  "start_url": "./",
+  "theme_color": "#0d0f12",
+  "description": "اشتراكات ذكاء اصطناعي وألعاب وبطاقات هدايا وشرائح eSIM، بالسعر والمدة والضمان قبل الدفع."
+}

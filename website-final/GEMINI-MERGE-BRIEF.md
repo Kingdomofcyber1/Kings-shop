@@ -1,0 +1,3 @@
+# Gemini merge discussion brief
+Ali rejected maintaining two websites. Decision: one calm canonical Kings Shop site merging prototype (catalogue-first compact mobile, sanitized split data, maintenance/security/attack/device tests) + v2 (React/TS/CSS PWA, approved images/details, payment explanation, Node firewall, Python audit, C++ benchmark, C# contract). Canonical /website/, old paths redirect. Automation hourly sync/publish, 15m health, 2h improvement, silent routine.
+Ask Gemini: critique architecture, mobile conversion, trust/payment, PWA stale-stock risk, firewall thresholds, image coverage, what to cut, next 5 improvements. No secrets/supplier/cost/customer data.
