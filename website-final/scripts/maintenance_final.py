@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import argparse,fcntl,hashlib,json,pathlib,shutil,subprocess,sys,time,urllib.request
+import argparse,fcntl,hashlib,json,os,pathlib,shutil,subprocess,sys,time,urllib.request
 ROOT=pathlib.Path(__file__).resolve().parent.parent; HOME=pathlib.Path.home(); PUB=HOME/'workspace/kings-shop-website-publish'; LIVE='https://kingdomofcyber1.github.io/Kings-shop/website/'
 def run(c,**k): return subprocess.run(c,text=True,capture_output=True,**k)
 def must(c,**k):
@@ -33,27 +33,26 @@ def publish():
    rel='website/'+str(src.relative_to(ROOT/'dist')); dst=PUB/rel
    if not dst.exists() or hashlib.sha256(src.read_bytes()).digest()!=hashlib.sha256(dst.read_bytes()).digest():
     dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst);changed.append(rel)
-   else: changed.append(rel)
  # redirects old
  red='<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../website/"><link rel="canonical" href="https://kingdomofcyber1.github.io/Kings-shop/website/"><title>Kings Shop</title><script>location.replace("../website/"+location.search+location.hash)</script></head><body><a href="../website/">Kings Shop</a></body></html>'
  for old in ['website-prototype','website-v2-app']:
   dst=PUB/old/'index.html';dst.parent.mkdir(parents=True,exist_ok=True)
-  dst.write_text(red);changed.append(old+'/index.html')
+  if not dst.exists() or dst.read_text()!=red:
+   dst.write_text(red);changed.append(old+'/index.html')
  # source/docs (no node_modules/dist/data images bulk? include source)
  for base in ['src','server','python','scripts','tests','docs','cpp','csharp','supabase','public']:
   for src in (ROOT/base).rglob('*'):
-   if src.is_file() and '__pycache__' not in src.parts and 'data/images' not in str(src) and src.suffix not in {'.webp','.png','.pyc'}:
+   if src.is_file() and 'data/images' not in str(src) and '__pycache__' not in src.parts and src.suffix not in {'.webp','.png','.pyc'}:
     rel='website-final/'+base+'/'+str(src.relative_to(ROOT/base));dst=PUB/rel
-    if src.resolve()!=dst.resolve() and (not dst.exists() or hashlib.sha256(src.read_bytes()).digest()!=hashlib.sha256(dst.read_bytes()).digest()):
-     dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst)
-    changed.append(rel)
+    if not dst.exists() or hashlib.sha256(src.read_bytes()).digest()!=hashlib.sha256(dst.read_bytes()).digest():
+     dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst);changed.append(rel)
  for f in ['index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts','README-FINAL.md','GEMINI-MERGE-BRIEF.md']:
   src=ROOT/f
   if src.exists():
    rel='website-final/'+f;dst=PUB/rel;dst.parent.mkdir(parents=True,exist_ok=True)
-   if src.resolve()!=dst.resolve(): shutil.copy2(src,dst)
-   changed.append(rel)
- print('changed',len(changed))
+   if not dst.exists() or hashlib.sha256(src.read_bytes()).digest()!=hashlib.sha256(dst.read_bytes()).digest():
+    shutil.copy2(src,dst);changed.append(rel)
+ changed=sorted(set(changed)); print('changed',len(changed))
  if changed:
   chunks=[];cur=[];size=0
   for rel in changed:
@@ -62,7 +61,7 @@ def publish():
    cur.append(rel);size+=sz
   if cur: chunks.append(cur)
   for chunk in chunks:
-   mf=pathlib.Path('/tmp/ks-final-manifest.bin');mf.write_bytes(b'\0'.join(x.encode() for x in chunk)+b'\0')
+   mf=pathlib.Path(f'/tmp/ks-final-manifest-{os.getpid()}.bin');mf.write_bytes(b'\0'.join(x.encode() for x in chunk)+b'\0')
    must(['/opt/hatch/bin/github','push-files','--owner','Kingdomofcyber1','--repo','Kings-shop','--branch','main','--message','Merge Kings Shop website into one canonical site','--source-dir',str(PUB),'--paths-file',str(mf)],timeout=300)
  for i in range(18):
   time.sleep(10)
@@ -76,5 +75,7 @@ def publish():
  raise SystemExit('live verify failed')
 if __name__=='__main__':
  ap=argparse.ArgumentParser();ap.add_argument('cmd',choices=['sync','check','publish']);ap.add_argument('--device',action='store_true');a=ap.parse_args()
- lock=open('/tmp/kings-shop-website-maintenance.lock','w');fcntl.flock(lock,fcntl.LOCK_EX)
+ lock=open('/tmp/kings-shop-website-maintenance.lock','w')
+ try: fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ except BlockingIOError: print('publish already running; duplicate skipped'); raise SystemExit(0)
  {'sync':sync,'check':lambda:check(a.device),'publish':publish}[a.cmd]()
