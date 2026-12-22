@@ -3,3 +3,22 @@
 .filters label{min-height:44px}.filters input[type=checkbox]{width:24px;height:24px}
 
 .thumb{width:72px;height:72px;object-fit:cover;border-radius:8px}.sheetImg{width:100%;max-height:320px;object-fit:contain;border-radius:8px}.payGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.payGrid article{border:1px solid var(--line);border-radius:8px;padding:12px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.facts div{border:1px solid var(--line);border-radius:8px;padding:10px}.facts dt{color:var(--muted);font-size:.85rem}.facts dd{margin:4px 0 0}@media(max-width:520px){.thumb{width:56px;height:56px}}
+
+/* Ali screenshot fix: mobile catalogue first, compact, no clipped summaries */
+@media(max-width:760px){
+ main{display:flex;flex-direction:column}
+ .catalog{order:1;padding:.55rem 0 1.2rem}
+ .hero{order:2;padding:.9rem 0;gap:.7rem}
+ #how{order:3}#payment{order:4}#account{order:5}
+ header{padding:.32rem .6rem;gap:.4rem}
+ .brand{font-size:.95rem}.brand img{width:24px;height:24px}
+ .tools{gap:.3rem}.tools button{padding:.28rem .45rem;font-size:.82rem}
+ h1{font-size:1.45rem;line-height:1.3}
+ .hero p{font-size:.92rem}
+ .featured{padding:.7rem .85rem}.featured h2{font-size:1.02rem;margin:.15rem 0}.bigPrice{font-size:1.35rem}
+ .personas,.heroActions{margin-top:.65rem;gap:.45rem}
+ .personas button,.heroActions a{min-height:40px;padding:.35rem .65rem}
+ .sectionHead h2{margin:.1rem 0;font-size:1.2rem}
+ .info p{display:block;-webkit-line-clamp:unset;overflow:visible}
+ .cats{padding:.45rem 0}
+}
