@@ -163,3 +163,21 @@ pre{white-space:pre-wrap;font:inherit;color:#d8d2c4}
  .how{padding:1.1rem 0}
 }
 @media(max-width:360px){.brand strong{font-size:.92rem}.controls button{padding:.3rem .36rem;font-size:.76rem}}
+
+/* Ali 15:17 screenshot fix: mobile catalogue first, no clipped hero text */
+@media(max-width:760px){
+ main{display:flex;flex-direction:column}
+ .catalogue-head{order:1;padding:.65rem 0 .35rem}
+ .toolbar{order:2}
+ #categories{order:3}.list-head{order:4}#products{order:5}#moreBtn{order:6}#empty{order:6}
+ .personas{order:7;padding:.55rem 0}
+ .hero{order:8;padding:.9rem 0;gap:.7rem}
+ .steam-band{order:9}.how{order:10}
+ .masthead{padding:.3rem 0 .22rem}
+ .section-nav{padding:.14rem 0;font-size:.82rem;gap:.8rem}
+ .section-nav a{min-block-size:32px;display:inline-flex;align-items:center}
+ .lede{display:block;-webkit-line-clamp:unset;overflow:visible;font-size:.92rem}
+ h1{font-size:1.35rem}
+ .featured{padding:.65rem .8rem}.featured h2{font-size:1rem;margin:.1rem 0}.featured .price{font-size:1.2rem}
+ .catalogue-head h2{font-size:1.15rem}.catalogue-head .kicker{display:none}
+}
