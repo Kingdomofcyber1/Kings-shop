@@ -40,21 +40,18 @@ def publish():
   if not dst.exists() or dst.read_text()!=red:
    dst.write_text(red);changed.append(old+'/index.html')
  # source/docs (no node_modules/dist/data images bulk? include source)
- manifest_path=PUB/'.ks-publish-manifest.json'
- try: manifest=json.loads(manifest_path.read_text())
- except Exception: manifest={}
- source_hashes={}
  for base in ['src','server','python','scripts','tests','docs','cpp','csharp','supabase','public']:
   for src in (ROOT/base).rglob('*'):
-   if src.is_file() and 'data/images' not in str(src) and 'public/data' not in str(src) and '__pycache__' not in src.parts and src.suffix not in {'.webp','.png','.pyc'}:
-    rel='website-final/'+base+'/'+str(src.relative_to(ROOT/base))
-    h=hashlib.sha256(src.read_bytes()).hexdigest();source_hashes[rel]=h
-    if manifest.get(rel)!=h: changed.append(rel)
+   if src.is_file() and 'data/images' not in str(src) and '__pycache__' not in src.parts and src.suffix not in {'.webp','.png','.pyc'}:
+    rel='website-final/'+base+'/'+str(src.relative_to(ROOT/base));dst=PUB/rel
+    if not dst.exists() or hashlib.sha256(src.read_bytes()).digest()!=hashlib.sha256(dst.read_bytes()).digest():
+     dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst);changed.append(rel)
  for f in ['index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts','README-FINAL.md','GEMINI-MERGE-BRIEF.md']:
   src=ROOT/f
   if src.exists():
-   rel='website-final/'+f;h=hashlib.sha256(src.read_bytes()).hexdigest();source_hashes[rel]=h
-   if manifest.get(rel)!=h: changed.append(rel)
+   rel='website-final/'+f;dst=PUB/rel;dst.parent.mkdir(parents=True,exist_ok=True)
+   if not dst.exists() or hashlib.sha256(src.read_bytes()).digest()!=hashlib.sha256(dst.read_bytes()).digest():
+    shutil.copy2(src,dst);changed.append(rel)
  changed=sorted(set(changed)); print('changed',len(changed))
  if changed:
   chunks=[];cur=[];size=0
@@ -66,8 +63,6 @@ def publish():
   for chunk in chunks:
    mf=pathlib.Path(f'/tmp/ks-final-manifest-{os.getpid()}.bin');mf.write_bytes(b'\0'.join(x.encode() for x in chunk)+b'\0')
    must(['/opt/hatch/bin/github','push-files','--owner','Kingdomofcyber1','--repo','Kings-shop','--branch','main','--message','Merge Kings Shop website into one canonical site','--source-dir',str(PUB),'--paths-file',str(mf)],timeout=300)
-  manifest.update({rel:source_hashes[rel] for rel in changed if rel in source_hashes})
-  manifest_path.write_text(json.dumps(manifest))
  for i in range(18):
   time.sleep(10)
   try:

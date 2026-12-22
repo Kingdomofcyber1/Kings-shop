@@ -9,7 +9,7 @@
  main{display:flex;flex-direction:column}
  .catalog{order:1;padding:.55rem 0 1.2rem}
  .hero{order:2;padding:.9rem 0;gap:.7rem}
- #how{order:3}#payment{order:4}#faq{order:5}#account{order:6}
+ #how{order:3}#payment{order:4}#account{order:5}
  header{padding:.32rem .6rem;gap:.4rem}
  .brand{font-size:.95rem}.brand img{width:24px;height:24px}
  .tools{gap:.3rem}.tools button{padding:.28rem .45rem;font-size:.82rem}
@@ -33,5 +33,3 @@
 .empty p{color:var(--muted)}.empty div{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
 .thumb{background:var(--panel2)}
 @media(max-width:760px){.filters{grid-template-columns:1fr;padding:.55rem .7rem}.filters label{width:100%}.filters select{width:min(58vw,240px)}.cats{scroll-padding-inline:1rem}.row{min-width:0}.info,.buy{min-width:0}.info h3,.info p,.info small{overflow-wrap:anywhere}}
-
-.sheetActions{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.8rem 0}.sheetActions span{color:var(--green);font-weight:700}.shareNote{color:var(--muted);font-size:.92rem}
