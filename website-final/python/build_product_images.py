@@ -17,6 +17,13 @@ manifest = {}
 
 def save(img, name):
     img = img.convert("RGBA")
+    # Reject blank/near-uniform tiles so UI falls back to a letter mark.
+    probe = img.copy(); probe.thumbnail((64, 64))
+    colors = probe.convert("RGB").getcolors(4096)
+    if colors and len(colors) <= 2:
+        return None
+    if not img.getchannel("A").getbbox():
+        return None
     img.thumbnail((480, 480), Image.LANCZOS)
     bg = Image.new("RGB", img.size, (23, 26, 33))
     bg.paste(img, mask=img.getchannel("A"))
@@ -32,7 +39,8 @@ for f in sorted((ROOT / "public/data/images").glob("*.json")):
             uri = pair.get(lang, "")
             if uri.startswith("data:image/") and "," in uri:
                 raw = base64.b64decode(uri.split(",", 1)[1])
-                entry[lang] = save(Image.open(io.BytesIO(raw)), f"{pid}-{lang}.webp")
+                url = save(Image.open(io.BytesIO(raw)), f"{pid}-{lang}.webp")
+                if url: entry[lang] = url
         if entry:
             manifest[pid] = {"ar": entry.get("ar", entry.get("en")), "en": entry.get("en", entry.get("ar"))}
 
@@ -43,7 +51,7 @@ if allow.exists():
         p = pathlib.Path(src).expanduser(); p = p if p.is_absolute() else ROOT / p
         if p.is_file():
             url = save(Image.open(p), f"{pid}.webp")
-            manifest[pid] = {"ar": url}
+            if url: manifest[pid] = {"ar": url, "en": url}
 
 (ROOT / "public/data/images.json").write_text(json.dumps(manifest, ensure_ascii=False, sort_keys=True))
 print(f"product images manifest: {len(manifest)} products")

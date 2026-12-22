@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import argparse,hashlib,json,pathlib,shutil,subprocess,sys,time,urllib.request
+import argparse,fcntl,hashlib,json,pathlib,shutil,subprocess,sys,time,urllib.request
 ROOT=pathlib.Path(__file__).resolve().parent.parent; HOME=pathlib.Path.home(); PUB=HOME/'workspace/kings-shop-website-publish'; LIVE='https://kingdomofcyber1.github.io/Kings-shop/website/'
 def run(c,**k): return subprocess.run(c,text=True,capture_output=True,**k)
 def must(c,**k):
@@ -7,6 +7,7 @@ def must(c,**k):
  if r.returncode: raise SystemExit(r.returncode)
  return r
 def sync():
+ must([sys.executable,str(HOME/'workspace/goals/king-s-shop-telegram-supplier-stock/hidden_files/website-auto-sync/website_payload.py')])
  must([sys.executable,str(HOME/'workspace/kings-shop-website/scripts/maintenance.py'),'sync'])
  must([sys.executable,str(ROOT/'python/sync_and_audit.py')]);must([sys.executable,str(ROOT/'python/build_product_images.py')])
 def build():
@@ -30,28 +31,27 @@ def publish():
  for src in (ROOT/'dist').rglob('*'):
   if src.is_file() and src.suffix not in {'.png','.webp'}:
    rel='website/'+str(src.relative_to(ROOT/'dist')); dst=PUB/rel
-   if src.resolve()!=dst.resolve() and (not dst.exists() or hashlib.sha256(src.read_bytes()).digest()!=hashlib.sha256(dst.read_bytes()).digest()):
+   if not dst.exists() or hashlib.sha256(src.read_bytes()).digest()!=hashlib.sha256(dst.read_bytes()).digest():
     dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst);changed.append(rel)
+   else: changed.append(rel)
  # redirects old
  red='<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../website/"><link rel="canonical" href="https://kingdomofcyber1.github.io/Kings-shop/website/"><title>Kings Shop</title><script>location.replace("../website/"+location.search+location.hash)</script></head><body><a href="../website/">Kings Shop</a></body></html>'
  for old in ['website-prototype','website-v2-app']:
   dst=PUB/old/'index.html';dst.parent.mkdir(parents=True,exist_ok=True)
-  if not dst.exists() or dst.read_text()!=red:
-   dst.write_text(red);changed.append(old+'/index.html')
+  dst.write_text(red);changed.append(old+'/index.html')
  # source/docs (no node_modules/dist/data images bulk? include source)
  for base in ['src','server','python','scripts','tests','docs','cpp','csharp','supabase','public']:
   for src in (ROOT/base).rglob('*'):
-   if src.is_file() and '__pycache__' not in src.parts and 'data/images' not in str(src) and src.suffix not in {'.webp','.png','.pyc'}:
+   if src.is_file() and 'data/images' not in str(src) and src.suffix not in {'.webp','.png'}:
     rel='website-final/'+base+'/'+str(src.relative_to(ROOT/base));dst=PUB/rel
-    if src.resolve()!=dst.resolve() and (not dst.exists() or hashlib.sha256(src.read_bytes()).digest()!=hashlib.sha256(dst.read_bytes()).digest()):
+    if not dst.exists() or hashlib.sha256(src.read_bytes()).digest()!=hashlib.sha256(dst.read_bytes()).digest():
      dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst)
     changed.append(rel)
  for f in ['index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts','README-FINAL.md','GEMINI-MERGE-BRIEF.md']:
   src=ROOT/f
   if src.exists():
    rel='website-final/'+f;dst=PUB/rel;dst.parent.mkdir(parents=True,exist_ok=True)
-   if src.resolve()!=dst.resolve(): shutil.copy2(src,dst)
-   changed.append(rel)
+   shutil.copy2(src,dst);changed.append(rel)
  print('changed',len(changed))
  if changed:
   chunks=[];cur=[];size=0
@@ -75,4 +75,5 @@ def publish():
  raise SystemExit('live verify failed')
 if __name__=='__main__':
  ap=argparse.ArgumentParser();ap.add_argument('cmd',choices=['sync','check','publish']);ap.add_argument('--device',action='store_true');a=ap.parse_args()
+ lock=open('/tmp/kings-shop-website-maintenance.lock','w');fcntl.flock(lock,fcntl.LOCK_EX)
  {'sync':sync,'check':lambda:check(a.device),'publish':publish}[a.cmd]()
