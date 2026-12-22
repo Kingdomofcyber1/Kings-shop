@@ -17,11 +17,11 @@ manifest = {}
 
 def save(img, name):
     img = img.convert("RGBA")
-    img.thumbnail((640, 640), Image.LANCZOS)
+    img.thumbnail((480, 480), Image.LANCZOS)
     bg = Image.new("RGB", img.size, (23, 26, 33))
     bg.paste(img, mask=img.getchannel("A"))
     path = OUT / name
-    bg.save(path, "WEBP", quality=82, method=6)
+    bg.save(path, "WEBP", quality=72, method=6)
     return "data:image/webp;base64,"+base64.b64encode(path.read_bytes()).decode()
 
 # 1) Already-approved posters.
@@ -43,7 +43,7 @@ if allow.exists():
         p = pathlib.Path(src).expanduser(); p = p if p.is_absolute() else ROOT / p
         if p.is_file():
             url = save(Image.open(p), f"{pid}.webp")
-            manifest[pid] = {"ar": url, "en": url}
+            manifest[pid] = {"ar": url}
 
 (ROOT / "public/data/images.json").write_text(json.dumps(manifest, ensure_ascii=False, sort_keys=True))
 print(f"product images manifest: {len(manifest)} products")

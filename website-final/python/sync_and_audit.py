@@ -9,7 +9,7 @@ for p in SRC.glob("*.json"):
 idx=json.loads((ROOT/"public/data/index.json").read_text(encoding="utf-8"))
 assert idx["product_count"]==len(idx["products"])
 assert idx["available_count"]==sum(p["available"] for p in idx["products"])
-allowed={"account_type","added_ts","available","duration","featured_rank","id","name_ar","name_en","selling_price_egp","summary_ar","warranty","category"}
+allowed={"account_type","added_ts","available","duration","featured_rank","id","name_ar","name_en","selling_price_egp","summary_ar","summary_en","warranty","category"}
 assert all(set(p)<=allowed for p in idx["products"])
 blob="".join(p.read_text(encoding="utf-8",errors="ignore") for p in ROOT.rglob("*") if p.is_file() and p.suffix in {".ts",".tsx",".js",".mjs",".py",".css",".html"} and "node_modules" not in str(p) and "dist" not in str(p) and p.name!="sync_and_audit.py")
 for bad in ["buy_from","supplier_notes","cost_usd","dangerouslySetInnerHTML","innerHTML","eval("]:
