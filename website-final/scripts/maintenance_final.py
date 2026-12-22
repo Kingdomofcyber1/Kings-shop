@@ -42,16 +42,17 @@ def publish():
  # source/docs (no node_modules/dist/data images bulk? include source)
  for base in ['src','server','python','scripts','tests','docs','cpp','csharp','supabase','public']:
   for src in (ROOT/base).rglob('*'):
-   if src.is_file() and 'data/images' not in str(src) and src.suffix not in {'.webp','.png'}:
+   if src.is_file() and '__pycache__' not in src.parts and 'data/images' not in str(src) and src.suffix not in {'.webp','.png','.pyc'}:
     rel='website-final/'+base+'/'+str(src.relative_to(ROOT/base));dst=PUB/rel
-    if not dst.exists() or hashlib.sha256(src.read_bytes()).digest()!=hashlib.sha256(dst.read_bytes()).digest():
+    if src.resolve()!=dst.resolve() and (not dst.exists() or hashlib.sha256(src.read_bytes()).digest()!=hashlib.sha256(dst.read_bytes()).digest()):
      dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst)
     changed.append(rel)
  for f in ['index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts','README-FINAL.md','GEMINI-MERGE-BRIEF.md']:
   src=ROOT/f
   if src.exists():
    rel='website-final/'+f;dst=PUB/rel;dst.parent.mkdir(parents=True,exist_ok=True)
-   shutil.copy2(src,dst);changed.append(rel)
+   if src.resolve()!=dst.resolve(): shutil.copy2(src,dst)
+   changed.append(rel)
  print('changed',len(changed))
  if changed:
   chunks=[];cur=[];size=0

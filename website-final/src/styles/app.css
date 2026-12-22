@@ -23,3 +23,14 @@
  .cats{padding:.45rem 0}
 }
 .row{grid-template-columns:72px 1fr auto}.thumb{background:#fff;object-fit:contain;padding:4px;border:1px solid var(--line)}@media(max-width:760px){.row{grid-template-columns:56px 1fr}.thumb{width:56px;height:56px}}
+
+/* Cloud-test fixes: filters never clip/overlap; clear empty state */
+.filters{display:grid;grid-template-columns:auto repeat(3,minmax(150px,1fr));align-items:center;gap:.65rem 1rem}
+.filters summary{grid-column:1/-1}
+.filters label{min-width:0;justify-content:space-between;gap:.6rem}
+.filters select{max-width:100%;min-width:0;flex:1}
+.empty{border:1px dashed var(--gold);border-radius:var(--radius);padding:1.2rem;margin:1rem 0;background:var(--panel);text-align:center}
+.empty p{color:var(--muted)}.empty div{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.thumb{background:var(--panel2)}
+@media(max-width:760px){.filters{grid-template-columns:1fr;padding:.55rem .7rem}.filters label{width:100%}.filters select{width:min(58vw,240px)}.cats{scroll-padding-inline:1rem}.row{min-width:0}.info,.buy{min-width:0}.info h3,.info p,.info small{overflow-wrap:anywhere}}
+.handoff{display:grid;gap:.35rem;border:1px solid var(--gold);border-radius:10px;padding:.8rem;margin:.8rem 0;background:rgba(232,185,62,.08)}.handoff strong{color:var(--gold)}.handoff span{overflow-wrap:anywhere}
