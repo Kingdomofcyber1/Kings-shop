@@ -90,7 +90,7 @@ for name,w,h,dpr,mobile in DEVICES:
             if d["cards"]>0: break
     if not d: fails.append((name,"no diagnostics")); print(name,w,h,"FAIL"); continue
     ok=not d["overflow"] and d["clipped"]==0 and d["cards"]>0 and d["innerWidth"]==w
-    print(f"{name} {w}x{h}@{dpr} inner={d['innerWidth']} dir={d['dir']} overflow={d['overflow']} clipped={d['clipped']} smallTap={d['smallTap']} cards={d['cards']} total={d['total']} {'PASS' if ok else 'FAIL'}")
+    print(f"{name} {w}x{h}@{dpr} inner={d['innerWidth']} dir={d['dir']} overflow={d['overflow']} clipped={d['clipped']} smallTap={d['smallTap']} cards={d['cards']} total={d.get('total')} {'PASS' if ok else 'FAIL'}")
     if not ok: fails.append((name,w,h,d))
 proc.terminate()
 if srv: srv.shutdown()
