@@ -45,10 +45,19 @@ def publish():
   if not dst.exists() or dst.read_bytes()!=data: dst.write_bytes(data)
   desired[rel]=hashlib.sha256(data).hexdigest()
   if pushed.get(rel)!=desired[rel]: changed.append(rel)
- # canonical website = dist
+ # canonical website = dist (data/images/*.json are approved-poster
+ # SOURCE files for build_product_images; the app loads only
+ # data/images.json chunks, so never publish the source store)
  for src in (ROOT/'dist').rglob('*'):
-  if src.is_file() and src.suffix not in {'.png','.webp'}:
+  if src.is_file() and src.suffix not in {'.png','.webp'} and 'data/images/' not in str(src.relative_to(ROOT/'dist')):
    stage('website/'+str(src.relative_to(ROOT/'dist')),src_path=src)
+ # Orphan cleanup: push-files cannot delete, so overwrite stale
+ # image chunks / poster-source files left in the publish copy
+ # (e.g. images-14.json after the manifest shrank) with {} so
+ # removed products do not stay publicly fetchable.
+ for f in list((PUB/'website/data').glob('images-*.json'))+list((PUB/'website/data/images').glob('*.json')):
+  rel=str(f.relative_to(PUB))
+  if rel not in desired: stage(rel,src_bytes=b'{}')
  # redirects old
  red='<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../website/"><link rel="canonical" href="https://kingdomofcyber1.github.io/Kings-shop/website/"><title>Kings Shop</title><script>location.replace("../website/"+location.search+location.hash)</script></head><body><a href="../website/">Kings Shop</a></body></html>'
  for old in ['website-prototype','website-v2-app']:

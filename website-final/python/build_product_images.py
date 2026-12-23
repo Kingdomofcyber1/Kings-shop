@@ -58,6 +58,12 @@ import re
 for pid in list(manifest):
     pass
 idx=json.loads((ROOT/'public/data/index.json').read_text())
+# Lifecycle: only products in the public payload may appear in the
+# image manifest. Stopped/removed products leave payload, search,
+# details AND images entirely (approved source art stays on disk for
+# when a product returns, it just is not published).
+_payload_ids={p['id'] for p in idx['products']}
+manifest={pid:v for pid,v in manifest.items() if pid in _payload_ids}
 for prod in idx['products']:
     pid=prod['id']
     if pid in manifest: continue
