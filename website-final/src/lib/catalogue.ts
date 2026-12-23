@@ -6,8 +6,8 @@ export const orderUrl=(p:Product,src='src_web_v2')=>`https://t.me/kings_shop_hel
 export const normalize=(s:string)=>s.toLowerCase().normalize('NFKD').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^a-z0-9\u0600-\u06FF]+/g,' ').trim();
 const aliases:Record<string,string>={'شات جي بي تي':'chatgpt','شاتجى بى تى':'chatgpt','تشات جي بي تي':'chatgpt','شات جيبتي':'chatgpt','جي بي تي':'gpt chatgpt','كلود':'claude','جيميناي':'gemini','جيميني':'gemini','جيميناى':'gemini','جوجل':'google','ميشي':'meshy','ميشى':'meshy','كانفا':'canva','كاب كات':'capcut','كابكت':'capcut','ستيم':'steam','بلايستيشن':'playstation|psn|ps','بلاي ستيشن':'playstation|psn|ps','اكس بوكس':'xbox','إكس بوكس':'xbox','في بي ان':'vpn','فيزا':'visa','ديسكورد':'discord','نترو':'nitro','سبوتيفاي':'spotify','يوتيوب':'youtube','دولينجو':'duolingo','كورسيرا':'coursera','ادوبي':'adobe','أدوبي':'adobe','فوتوشوب':'photoshop adobe','اليستريتور':'illustrator adobe','مايكروسوفت':'microsoft','اوفيس':'office microsoft','ويندوز':'windows microsoft','نورد':'nordvpn nord','اكسبريس':'expressvpn express','سيرفشارك':'surfshark','بروتون':'proton','كاسبرسكي':'kaspersky','افاست':'avast','بيت ديفيندر':'bitdefender','اليفن لابز':'elevenlabs','هيجن':'heygen','رنواي':'runway','ميدجيرني':'midjourney','بيربلكسيتي':'perplexity','كيرسر':'cursor','نوشن':'notion','فيجما':'figma','شريحة':'esim','اي سيم':'esim','بطاقة هدية':'gift card|giftcard','بطاقة':'card|gift','كارت هدية':'gift card|giftcard','كارت':'card|gift','هدية':'gift','العاب':'games game','لعبة':'game','ذكاء اصطناعي':'ai','اشتراك':'subscription','حساب':'account','ضمان':'warranty','مصر':'egypt eg','اليابان':'japan','امريكي':'us usa united states','أمريكي':'us usa united states','سعودي':'saudi','تركي':'turkey turkish','شهر':'month monthly 1m','سنة':'year yearly 1y 12m','دائم':'permanent lifetime perpetual','كود':'code key','مفتاح':'key code','رصيد':'balance credit credits','نجوم':'stars','جواهر':'gems','عملات':'coins','نقاط':'points'};
 export function searchText(p:Product){return normalize(`${p.id.replace(/-/g,' ')} ${p.name_ar} ${p.name_en} ${p.category} ${p.summary_ar} ${p.summary_en||''} ${p.duration} ${p.account_type} ${p.warranty}`)}
-export function matchesSearch(p:Product,raw:string){
- let q=normalize(raw.slice(0,80));if(!q)return true;const hay=searchText(p);const groups:string[][]=[];
+function queryGroups(raw:string){
+ let q=normalize(raw.slice(0,80));const groups:string[][]=[];
  // Replace the longest spoken-Arabic phrases first. Each alias is an OR
  // group, while separate words in the query remain AND conditions. The old
  // implementation required both the Arabic words and their English alias,
@@ -16,7 +16,37 @@ export function matchesSearch(p:Product,raw:string){
   const key=normalize(k);if(q===key||q.startsWith(key+' ')||q.endsWith(' '+key)||q.includes(' '+key+' ')){groups.push(v.split('|'));q=normalize(q.replace(key,' '))}
  }
  for(const token of q.split(/\s+/).filter(Boolean))groups.push(token==='chatgpt'?['chatgpt','chat gpt']:token==='giftcard'?['gift card']:token==='esim'?['esim','e sim']:[token]);
- return groups.every(group=>group.some(term=>hay.includes(normalize(term))));
+ return groups;
+}
+export function matchesSearch(p:Product,raw:string){
+ if(!normalize(raw.slice(0,80)))return true;const hay=searchText(p);
+ return queryGroups(raw).every(group=>group.some(term=>hay.includes(normalize(term))));
+}
+// Relevance for the default sort while searching: exact/prefix name hits
+// first, then name word-starts, name contains, category, summary-only.
+// Available items and featured rank only break ties, so a sold-out exact
+// match never hides below an available summary-only mention.
+export function searchScore(p:Product,raw:string){
+ const groups=queryGroups(raw);if(!groups.length)return 0;
+ const name=normalize(`${p.name_en} ${p.name_ar} ${p.id.replace(/-/g,' ')}`);
+ const cat=normalize(p.category),sum=normalize(`${p.summary_ar} ${p.summary_en||''}`);
+ let score=0;
+ for(const group of groups){
+  let best=0;
+  for(const term of group){
+   const t=normalize(term);if(!t)continue;
+   if(name===t)best=Math.max(best,100);
+   else if(name.startsWith(t+' ')||name.startsWith(t))best=Math.max(best,80);
+   else if(name.includes(' '+t))best=Math.max(best,60);
+   else if(name.includes(t))best=Math.max(best,45);
+   else if(cat.includes(t))best=Math.max(best,20);
+   else if(sum.includes(t))best=Math.max(best,10);
+  }
+  score+=best;
+ }
+ if(p.available)score+=2;
+ score+=Math.min(p.featured_rank??0,50)/100;
+ return score;
 }
 export const price=(p:Product,c:'EGP'|'USD',lang:Lang)=>p.selling_price_egp==null?(lang==='ar'?'السعر في البوت':'Price in the bot'):c==='EGP'?`${p.selling_price_egp.toLocaleString('en-US')} ${lang==='ar'?'جنيه':'EGP'}`:`$${(p.selling_price_egp/57).toFixed(2)}`;
 

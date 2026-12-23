@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {matchesSearch, categoryLabel, durationLabel, accountLabel, warrantyLabel, price} from '../src/lib/catalogue.ts';
+import {matchesSearch, searchScore, categoryLabel, durationLabel, accountLabel, warrantyLabel, price} from '../src/lib/catalogue.ts';
 
 const dataUrl = fs.existsSync(new URL('../public/data/index.json', import.meta.url)) ? '../public/data/index.json' : '../dist/data/index.json';
 const data = JSON.parse(fs.readFileSync(new URL(dataUrl, import.meta.url)));
@@ -42,4 +42,15 @@ test('currency labels never mix', () => {
   assert.ok(!price(p, 'EGP', 'ar').includes('$'));
   assert.match(price(p, 'USD', 'en'), /^\$/);
   assert.ok(!/جنيه|EGP/.test(price(p, 'USD', 'en')));
+});
+
+test('search relevance ranks name matches above summary mentions', () => {
+  const base={category:'AI',summary_ar:'',summary_en:'',duration:'',account_type:'',warranty:'',available:true,featured_rank:0};
+  const exact={...base,id:'chatgpt-plus',name_ar:'شات',name_en:'ChatGPT Plus'};
+  const mention={...base,id:'other-tool',name_ar:'أداة',name_en:'Other Tool',summary_en:'works like chatgpt'};
+  assert.ok(searchScore(exact,'chatgpt')>searchScore(mention,'chatgpt'));
+  assert.ok(searchScore(exact,'شات جي بي تي')>searchScore(mention,'شات جي بي تي'));
+  const hits=data.products.filter(p=>matchesSearch(p,'chatgpt'));
+  const top=[...hits].sort((a,b)=>searchScore(b,'chatgpt')-searchScore(a,'chatgpt'))[0];
+  assert.ok(/chatgpt/i.test(top.name_en+' '+top.id), top.id);
 });
