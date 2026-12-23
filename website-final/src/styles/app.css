@@ -50,5 +50,4 @@ h1{line-height:1.35;padding-block:.15em}.hero{align-items:start}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem}.facts>div{border:1px solid var(--line);border-radius:10px;padding:.7rem}.facts dt{color:#b9c3d2;font-size:.85rem}.facts dd{margin:.2rem 0 0;font-weight:700}
 @media(max-width:760px){header{flex-wrap:wrap}.tools{order:3;width:100%;justify-content:flex-end}main{width:calc(100% - 1rem)}.hero{padding:1rem 0 .6rem;gap:.8rem}h1{font-size:1.85rem;line-height:1.4}.featured{padding:.9rem}.row{grid-template-columns:52px 1fr;gap:.8rem;padding:.9rem}.thumb,.mark{width:52px;height:52px}.info h3{font-size:1rem;line-height:1.45}.info p{-webkit-line-clamp:2}.buy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:.6rem}.cats{padding-bottom:.6rem}.sheet{padding:1rem}.bigPrice{font-size:1.7rem}}
 
-/* Steam region warning in product sheet (Ali rule 2026-12-23) */
-.regionNote{border:1px solid var(--gold);border-inline-start:4px solid var(--gold);background:#e8b93e14;border-radius:10px;padding:.8rem 1rem;color:var(--text);line-height:1.7}
+.regionNote{border:1px solid #e8b93e88;background:#e8b93e14;border-radius:10px;padding:.8rem 1rem;color:var(--text);font-weight:650}
