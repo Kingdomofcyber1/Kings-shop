@@ -166,3 +166,5 @@ const memStore=new Map<string,string>();
 export function storageGet(key:string):string|null{try{return localStorage.getItem(key)}catch{return memStore.get(key)??null}}
 export function storageSet(key:string,value:string){memStore.set(key,value);try{localStorage.setItem(key,value)}catch{/* session-only */}}
 export function parseFavorites(raw:string|null):string[]{try{const v=JSON.parse(raw||'[]');if(!Array.isArray(v))return[];return[...new Set(v.filter((x):x is string=>typeof x==='string'&&isValidProductId(x)))].slice(0,500)}catch{return[]}}
+
+export function detailText(v:unknown,lang:Lang,fallback:string):string{const pick=(x:unknown):string=>typeof x==='string'?x:Array.isArray(x)?x.map(pick).filter(Boolean).join('\n'):x&&typeof x==='object'?pick((x as any)[lang]??(x as any).ar??(x as any).en??(x as any).text??(x as any).description??''):'';const t=pick(v).trim();return (t&&t!=='[object Object]'?t:fallback).slice(0,4000)}

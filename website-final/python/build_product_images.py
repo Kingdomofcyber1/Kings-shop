@@ -53,6 +53,18 @@ if allow.exists():
             url = save(Image.open(p), f"{pid}.webp")
             if url: manifest[pid] = {"ar": url, "en": url}
 
+# 3) Same exact game, Egypt-gift variant reuses approved base art.
+import re
+for pid in list(manifest):
+    pass
+idx=json.loads((ROOT/'public/data/index.json').read_text())
+for prod in idx['products']:
+    pid=prod['id']
+    if pid in manifest: continue
+    for base in (re.sub(r'-steam-eg$','-steam',pid),re.sub(r'-steam-eg$','',pid)):
+        if base in manifest:
+            manifest[pid]=manifest[base]; break
+
 # Split the data-URI manifest into <900KB chunks. A single multi-MB
 # images.json exceeded the GitHub push limit, leaving the live site stale.
 # images.json is now a small index; the app merges the chunks (and still

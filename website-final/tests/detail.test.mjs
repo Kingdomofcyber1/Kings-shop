@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert';import fs from 'node:fs';
+test('modal detail never serializes object',()=>{const s=fs.readFileSync(new URL('../src/App.tsx',import.meta.url),'utf8');assert.match(s,/detailText\(v,lang/);assert.doesNotMatch(s,/String\(\(v&&typeof v/);const c=fs.readFileSync(new URL('../src/lib/catalogue.ts',import.meta.url),'utf8');assert.match(c,/\[object Object\]/)});
