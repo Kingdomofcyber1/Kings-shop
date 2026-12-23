@@ -1,7 +1,6 @@
 import type{Product,Lang}from'./types';
 export const safeId=(id:string)=>id.replace(/[^A-Za-z0-9_-]/g,'').slice(0,120);
 export const isValidProductId=(id:string)=>/^[A-Za-z0-9_-]{1,120}$/.test(id);
-export function parseFavorites(raw:string|null):string[]{try{const v=JSON.parse(raw||'[]');if(!Array.isArray(v))return[];return[...new Set(v.filter((x):x is string=>typeof x==='string'&&isValidProductId(x)))].slice(0,500)}catch{return[]}}
 export const productShareUrl=(id:string,base:string)=>isValidProductId(id)?`${base.split(/[?#]/)[0]}?product=${encodeURIComponent(id)}`:base.split(/[?#]/)[0];
 export const orderUrl=(p:Product,src='src_web_v2')=>`https://t.me/kings_shop_helper_bot?start=product_${safeId(p.id)}_${src}`;
 export const normalize=(s:string)=>s.toLowerCase().normalize('NFKD').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^a-z0-9\u0600-\u06FF]+/g,' ').trim();
@@ -129,3 +128,11 @@ function cleanEnglish(value:string){
 export const durationLabel=(value:string,lang:Lang)=>!value?(lang==='ar'?'المدة داخل البوت قبل الطلب':'Duration shown in the bot before ordering'):(lang==='ar'?cleanArabic(value):cleanEnglish(value));
 export const accountLabel=(value:string,lang:Lang)=>!value?(lang==='ar'?'تفاصيل نوع الحساب داخل البوت قبل الطلب':'Account details are shown in the bot before ordering'):(lang==='ar'?cleanArabic(value):cleanEnglish(value));
 export const warrantyLabel=(value:string,lang:Lang)=>!value?(lang==='ar'?'تفاصيل الضمان داخل البوت قبل الطلب':'Warranty details are shown in the bot before ordering'):(lang==='ar'?cleanArabic(value):cleanEnglish(value));
+
+// Crash-proof storage: in-app webviews / private mode can throw on any
+// localStorage access, and corrupted favorites JSON must never white-screen
+// the catalogue. Fall back to in-memory session storage.
+const memStore=new Map<string,string>();
+export function storageGet(key:string):string|null{try{return localStorage.getItem(key)}catch{return memStore.get(key)??null}}
+export function storageSet(key:string,value:string){memStore.set(key,value);try{localStorage.setItem(key,value)}catch{/* session-only */}}
+export function parseFavorites(raw:string|null):string[]{try{const v=JSON.parse(raw||'[]');if(!Array.isArray(v))return[];return[...new Set(v.filter((x):x is string=>typeof x==='string'&&isValidProductId(x)))].slice(0,500)}catch{return[]}}

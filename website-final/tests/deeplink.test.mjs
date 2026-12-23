@@ -18,3 +18,11 @@ test('sheet history, escape, share fallback and mobile FAQ order wired', () => {
   const css = fs.readFileSync(new URL('../src/styles/app.css', import.meta.url), 'utf8');
   assert.ok(css.includes('#faq{order:5}'), 'FAQ must not jump above catalogue on mobile');
 });
+test('persona pills clear stale search/budget and show active state', () => {
+  const app = fs.readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const persona = app.slice(app.indexOf('personas.map'), app.indexOf('personas.map') + 500);
+  for (const needle of ["setQ('')", 'setBudget(0)', 'setOnly(true)', "setSort('featured')", 'setLimit(48)', 'aria-pressed={category===c'])
+    assert.ok(persona.includes(needle), needle);
+  const css = fs.readFileSync(new URL('../src/styles/app.css', import.meta.url), 'utf8');
+  assert.ok(css.includes('.personas button.active'), 'persona active style');
+});
