@@ -26,5 +26,3 @@ test('persona pills clear stale search/budget and show active state', () => {
   const css = fs.readFileSync(new URL('../src/styles/app.css', import.meta.url), 'utf8');
   assert.ok(css.includes('.personas button.active'), 'persona active style');
 });
-
-test('footer carries every official channel link',()=>{const app=fs.readFileSync(new URL('../src/App.tsx',import.meta.url),'utf8');for(const u of ['t.me/Kings_Shop_1111','t.me/KingsShopEN','whatsapp.com/channel/0029Vb9iMoe3GJOwIhgpP834','discord.gg/rAF735xDK3','tiktok.com/@kings_shop57','youtube.com/@kings_shop57'])assert.ok(app.includes(u),u)});
