@@ -292,3 +292,1356 @@ html[data-theme="dark"] .bottom .active{color:#ffd34d}
 .skeleton{min-height:190px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
 @media(max-width:760px){.skeletons{grid-template-columns:repeat(2,minmax(0,1fr))}.skeleton{min-height:210px}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none!important}.hero,.sheet,.sheetWrap .scrim,.skeleton::after{animation:none!important}button:active,.btn:active,.row:hover{transform:none!important}}
+
+/* 2026-12-24 dynamic spotlight/popular/quick-nav (KryptoMate-inspired, native, no library) */
+.spotlight,.popular{margin:.4rem 0 1rem}
+.spotHead{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:.4rem 0 .6rem}
+.spotHead h2{font-size:1.35rem;margin:0;letter-spacing:-.02em}
+.spotNav{display:flex;gap:.4rem}.spotNav button{width:44px;height:44px;border-radius:999px;font-size:1.35rem;line-height:1}
+.spotTrack{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:.25rem}
+.spotTrack::-webkit-scrollbar,.popTrack::-webkit-scrollbar,.quickCats::-webkit-scrollbar{display:none}
+.spotSlide{scroll-snap-align:start;flex:0 0 100%;display:grid;grid-template-columns:minmax(150px,38%) 1fr;gap:1rem;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:1rem;box-shadow:0 10px 30px #141b2a10;min-height:210px}
+.spotImg{width:100%;height:190px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px}
+.spotCat{display:inline-flex;background:#fff3cf;color:#7a5200;border:1px solid #f0d47c;border-radius:999px;padding:.2rem .65rem;font-size:.8rem;font-weight:750}
+.spotBody h3{font-size:1.35rem;line-height:1.35;margin:.55rem 0 .3rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.spotBody p{color:var(--muted);margin:.2rem 0 .7rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.spotFoot{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}.spotFoot bdi{font-size:1.45rem;font-weight:900;margin-inline-end:auto}
+[dir="rtl"] .spotDots{display:flex;justify-content:center;gap:.35rem;margin-top:.45rem}
+.spotDots button{width:26px;height:26px;min-height:26px;border-radius:999px;padding:0;border:0;background:transparent;position:relative}
+.spotDots button::after{content:"";position:absolute;inset:9px 3px;border-radius:999px;background:var(--line)}
+.spotDots button.active::after{background:var(--gold)}
+.quickCats{display:flex;gap:.5rem;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:.35rem .05rem .7rem;margin:0 -.05rem}
+.quickCats button{flex:0 0 auto;scroll-snap-align:start;border-radius:999px;padding:.55rem 1rem;font-weight:750;min-height:44px}
+.quickCats button.active{background:var(--gold);color:#201600;border-color:var(--gold)}
+.popTrack{display:flex;gap:.7rem;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:.15rem .05rem .6rem}
+.popCard{position:relative;scroll-snap-align:start;flex:0 0 172px;display:flex;flex-direction:column;gap:.4rem;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:.7rem;box-shadow:0 4px 16px #141b2a08}
+.popCard .rank{position:absolute;top:.55rem;inset-inline-start:.55rem;z-index:1;width:30px;height:30px;display:grid;place-items:center;border-radius:999px;background:#141b2a;color:#ffd34d;font-weight:900}
+.popCard img{width:100%;height:112px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:13px;padding:5px}
+.popCard h3{font-size:.92rem;line-height:1.4;margin:0;min-height:3.9em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.popCard small{color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.popFoot{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-top:auto}
+.popFoot bdi{font-weight:900;font-size:1.02rem}.popCard .gold.btn{width:100%;min-height:44px}
+/* title truncation fix + equal card heights */
+.rows{align-items:stretch}.row{height:100%}
+.info h3{font-size:.95rem;line-height:1.42;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;min-height:4.26em}
+html[data-theme="dark"] .spotSlide,html[data-theme="dark"] .popCard{background:var(--panel);border-color:var(--line);box-shadow:0 8px 24px #0006}
+html[data-theme="dark"] .spotCat{background:#2a2110;color:#ffd34d;border-color:#6b5416}
+html[data-theme="dark"] html[data-theme="dark"] .quickCats button.active{background:var(--gold);color:#201600}
+@media(prefers-reduced-motion:no-preference){
+  .spotSlide,.popCard{transition:transform .18s ease,border-color .18s ease}
+ @media(hover:hover){.popCard:hover{transform:translateY(-3px)}}
+}
+@media(prefers-reduced-motion:reduce){
+ .spotTrack,.popTrack,.quickCats{scroll-behavior:auto!important}
+  .spotSlide,.popCard{transition:none!important;transform:none!important}
+}
+@media(max-width:760px){
+ .spotHead h2{font-size:1.18rem}
+ .spotSlide{grid-template-columns:118px 1fr;gap:.7rem;padding:.7rem;border-radius:17px;min-height:178px}
+ .spotImg{height:150px;border-radius:13px}
+ .spotBody h3{font-size:1.02rem;margin:.4rem 0 .2rem}
+ .spotBody p{font-size:.82rem;-webkit-line-clamp:2;margin-bottom:.5rem}
+ .spotCat{font-size:.7rem;padding:.12rem .5rem}
+ .spotFoot{gap:.4rem}.spotFoot bdi{font-size:1.12rem;width:100%}
+ .spotFoot button,.spotFoot a{min-height:44px;padding:.4rem .7rem;font-size:.88rem}
+ .popCard{flex-basis:154px;padding:.6rem;border-radius:16px}
+ .popCard img{height:96px}
+ .info h3{font-size:.88rem;line-height:1.42;-webkit-line-clamp:3;min-height:4.26em}
+ .rows{gap:.55rem}.row{height:100%}
+}
+@media(max-width:380px){
+ .spotSlide{grid-template-columns:96px 1fr}
+ .spotImg{height:132px}
+ .popCard{flex-basis:142px}
+ .info h3{font-size:.84rem}
+}
+html{overflow-anchor:none}
+
+/* langfix 2026-12-24: bidi-safe titles, discount badges, untruncated details */
+.info h3,.popCard h3,.sheet h2{unicode-bidi:plaintext}
+.spotBody h3,.spotBody p{unicode-bidi:isolate;text-align:start}
+.info p{-webkit-line-clamp:3}
+.info small{-webkit-line-clamp:3}
+.badges{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem}
+.badge{font-size:.72rem;font-weight:700;padding:.22rem .55rem;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
+.badge.sale{color:#fff;background:#b91c1c;border-color:#b91c1c}
+.badge.web{color:#8a6100;border-color:#e8b93e88;background:#e8b93e22}
+.badge.discord{color:#5865f2;border-color:#5865f266;background:#5865f214}
+.badge.vip{color:#7c3aed;border-color:#7c3aed55;background:#7c3aed14}
+html[data-theme="dark"] .badge.web{color:#ffd34d}
+html[data-theme="dark"] .badge.discord{color:#a5b4fc}
+html[data-theme="dark"] .badge.vip{color:#c4b5fd}
+.priceBlock{display:inline-flex;align-items:baseline;gap:.45rem;flex-wrap:wrap}
+.oldPrice{color:var(--muted);text-decoration:line-through;font-size:.82em;font-weight:600}
+.spotBody .badges,.popCard .badges{margin:.35rem 0}
+.popCard .badge{font-size:.64rem;padding:.16rem .42rem}
+.sheet pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+
+/* Smart layered categories + card formatting fix 2026-12-24 */
+.catGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:14px 0}
+.catCard{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:16px;border:1px solid var(--border,#e5e7eb);background:var(--surface,#fff);color:inherit;cursor:pointer;min-height:96px}
+.catCard.active{border-color:#d4a017;box-shadow:0 0 0 2px rgba(212,160,23,.35)}
+.catIcon{font-size:26px;line-height:1}
+.catCard b{font-size:.92rem;text-align:center}
+.catCard small{opacity:.65;font-size:.78rem}
+.crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0;font-size:.9rem}
+.crumbs button{background:none;border:0;color:#b8860b;cursor:pointer;font:inherit;padding:4px}
+.subChips{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:none}
+.subChips button{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid var(--border,#e5e7eb);background:var(--surface,#fff);color:inherit;cursor:pointer;min-height:40px}
+.subChips button.active{background:#f5c542;border-color:#f5c542;color:#111;font-weight:700}
+.card h3,.popCard h3{line-height:1.45;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.card p{line-height:1.6;overflow-wrap:anywhere}
+[dir="rtl"] .card,[dir="rtl"] .popCard{text-align:right}
+@media(max-width:560px){.catGrid{grid-template-columns:repeat(3,1fr)}.catCard{min-height:88px;padding:10px 4px}}
+
+/* 2026-12-24 Ali: thermal gradient degrees on white/black base + gifts + compact cards */
+:root{--bg:#ffffff;--panel:#ffffff;--panel2:#f7f7f8;--line:#e4e4e7;--text:#0a0a0b;--muted:#52525b;--thermal:linear-gradient(90deg,#2563eb,#06b6d4,#22c55e,#eab308,#f97316,#dc2626);--warm:linear-gradient(135deg,#facc15,#f97316);--cool:linear-gradient(135deg,#2563eb,#06b6d4)}
+html[data-theme="dark"]{--bg:#000000;--panel:#0c0c0e;--panel2:#161618;--line:#2a2a2e;--text:#ffffff;--muted:#c9c9cf}
+body{background:var(--bg)}
+.topbar{background:#000;color:#fff;border-bottom:3px solid transparent;border-image:var(--thermal) 1}
+html[data-theme="dark"] .topbar{background:#000}
+header{background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.gold,.cats button.active,.personas button.active,.quickCats button.active,.subChips button.active{background:var(--warm);color:#160a00;border-color:transparent}
+.spotHead h2,.sectionHead h2{position:relative;padding-bottom:.3rem}
+.spotHead h2::after,.sectionHead h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:64px;height:4px;border-radius:999px;background:var(--thermal)}
+.eyebrow{background:#fff;border:1px solid var(--line);color:var(--text)}
+html[data-theme="dark"] .eyebrow{background:#111;color:#fff}
+/* spotlight RTL overflow fix */
+.spotTrack{scroll-snap-type:x mandatory;padding:.15rem .1rem .35rem}
+.spotSlide{flex:0 0 calc(100% - 2px);min-width:0;grid-template-columns:minmax(120px,36%) minmax(0,1fr);overflow:hidden}
+.spotBody{min-width:0;overflow:hidden}
+.spotBody h3,.spotBody p,.info h3,.info p,.popCard h3{overflow-wrap:anywhere;unicode-bidi:isolate;text-align:start}
+.spotImg{min-width:0}
+.spotDots button.active::after{background:var(--thermal)}
+/* compact single-line combined discount badge */
+.badges{flex-wrap:nowrap;margin-top:.35rem;max-width:100%}
+.badge.combined{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.68rem;font-weight:800;padding:.22rem .55rem;border-radius:999px;background:linear-gradient(90deg,#dbeafe,#fee2e2,#fef9c3,#ffedd5);color:#111;border:1px solid #e4e4e7}
+html[data-theme="dark"] .badge.combined{background:linear-gradient(90deg,#172554,#450a0a,#422006,#431407);color:#fff;border-color:#3f3f46}
+.info p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5;margin:.25rem 0}
+.info small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+/* placeholder brand tile (no crown placeholder) */
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;background:linear-gradient(145deg,hsl(var(--hue) 85% 92%),hsl(calc(var(--hue) + 60) 85% 82%));color:#111;border:1px solid var(--line);text-align:center;padding:.4rem}
+.tile b{font-size:1.6rem;line-height:1;letter-spacing:.04em}
+.tile small{font-size:.68rem;font-weight:700;opacity:.75;white-space:normal}
+.popTile{width:100%;height:112px;border-radius:13px}
+html[data-theme="dark"] .tile{background:linear-gradient(145deg,hsl(var(--hue) 70% 22%),hsl(calc(var(--hue) + 60) 70% 14%));color:#fff}
+/* category layers: thermal degree per card, no visible scrollbars */
+.catCard{position:relative;overflow:hidden;background:var(--panel);border-color:var(--line)}
+.catCard::before{content:"";position:absolute;inset-inline:0;top:0;height:5px;background:var(--thermal);background-size:900% 100%}
+.catGrid .catCard:nth-child(1)::before{background-position:0% 0}.catGrid .catCard:nth-child(2)::before{background-position:12% 0}.catGrid .catCard:nth-child(3)::before{background-position:25% 0}.catGrid .catCard:nth-child(4)::before{background-position:37% 0}.catGrid .catCard:nth-child(5)::before{background-position:50% 0}.catGrid .catCard:nth-child(6)::before{background-position:62% 0}.catGrid .catCard:nth-child(7)::before{background-position:75% 0}.catGrid .catCard:nth-child(8)::before{background-position:87% 0}.catGrid .catCard:nth-child(9)::before{background-position:100% 0}
+.catCard.active{border-color:#f97316;box-shadow:0 0 0 2px #f9731655}
+.subChips,.cats,.quickCats,.popTrack,.spotTrack{scrollbar-width:none;-ms-overflow-style:none}
+.subChips::-webkit-scrollbar,.cats::-webkit-scrollbar{display:none}
+.subChips button{background:var(--panel);border-color:var(--line);color:var(--text)}
+.subChips button small{opacity:.65;font-weight:700}
+/* gifts section */
+.gifts{margin:.4rem 0 1rem}
+.giftNote{color:var(--muted);font-size:.88rem}
+.giftGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.giftCard{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;text-align:start;padding:1rem;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--text);min-height:112px;transition:transform .18s ease,border-color .18s ease}
+.giftCard span{font-size:1.7rem;line-height:1}
+.giftCard b{font-size:1.02rem}.giftCard small{color:var(--muted);line-height:1.45}
+.giftCard.warm{border-top:5px solid #f97316}.giftCard.hot{border-top:5px solid #dc2626}.giftCard.cool{border-top:5px solid #2563eb}
+@media(hover:hover){.giftCard:hover,.catCard:hover{transform:translateY(-3px)}}
+@media(max-width:760px){
+ .spotSlide{grid-template-columns:104px minmax(0,1fr);gap:.65rem;padding:.65rem;min-height:0}
+ .spotImg{height:128px}
+ .spotBody h3{font-size:.98rem;-webkit-line-clamp:2}
+ .spotBody p{font-size:.8rem}
+ .giftGrid{grid-template-columns:1fr 1fr 1fr;gap:.45rem}
+ .giftCard{padding:.65rem;min-height:96px;border-radius:15px}
+ .giftCard span{font-size:1.35rem}.giftCard b{font-size:.85rem}.giftCard small{font-size:.72rem}
+ .giftNote{display:none}
+ .badge.combined{font-size:.62rem;padding:.18rem .45rem}
+ .tile b{font-size:1.3rem}.popTile{height:96px}
+}
+@media(max-width:380px){.spotSlide{grid-template-columns:88px minmax(0,1fr)}.spotImg{height:112px}}
+@media(prefers-reduced-motion:reduce){.giftCard,.catCard{transition:none!important;transform:none!important}}
+
+/* 2026-12-24 Ali: consistent image frames, uncropped, thermal border */
+.thumb,.popCard img,.spotImg,.sheetImg,.popTile,.tile{
+ aspect-ratio:4/3;width:100%;height:auto;object-fit:contain;object-position:center;
+ padding:4px;border-radius:14px;
+ border:2px solid transparent;
+ background:linear-gradient(#ffffff,#ffffff) padding-box,var(--thermal) border-box;
+}
+html[data-theme="dark"] .thumb,html[data-theme="dark"] .popCard img,html[data-theme="dark"] .spotImg,html[data-theme="dark"] .sheetImg{
+ background:linear-gradient(#ffffff,#ffffff) padding-box,var(--thermal) border-box;
+}
+.tile{background:linear-gradient(145deg,hsl(var(--hue) 85% 92%),hsl(calc(var(--hue) + 60) 85% 82%)) padding-box,var(--thermal) border-box}
+html[data-theme="dark"] .tile{background:linear-gradient(145deg,hsl(var(--hue) 70% 22%),hsl(calc(var(--hue) + 60) 70% 14%)) padding-box,var(--thermal) border-box}
+.spotImg{aspect-ratio:1/1;align-self:center}
+.sheetImg{aspect-ratio:16/10;max-height:320px}
+@media(max-width:760px){
+ .thumb,.tile{aspect-ratio:4/3}
+ .popCard img,.popTile{aspect-ratio:4/3;height:auto}
+ .spotImg{aspect-ratio:4/5;height:auto;max-height:150px}
+}
+.activeChips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.activeChips button{border-radius:999px;padding:6px 12px;border:1px solid var(--border,#ddd);background:linear-gradient(90deg,rgba(59,130,246,.14),rgba(249,115,22,.16));color:inherit;cursor:pointer}.activeChips .clearAll{background:#111;color:#fff}
+.related{margin:16px 0}.relatedGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.relatedGrid button{text-align:start;border-radius:14px;padding:12px;border:1px solid var(--border,#ddd);background:var(--card,#fff);color:inherit;cursor:pointer;display:grid;gap:6px;transition:transform .18s ease,box-shadow .18s ease}.relatedGrid button:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.relatedGrid button{transition:none}}
+.island{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:60;background:#050505;color:#fff;border-radius:999px;padding:6px;box-shadow:0 12px 34px rgba(0,0,0,.28);max-width:min(94vw,560px);transition:all .32s cubic-bezier(.2,.9,.25,1.2)}
+.islandPill{display:flex;gap:10px;align-items:center;background:transparent;color:#fff;border:0;cursor:pointer;padding:6px 14px;font:inherit;white-space:nowrap}
+.islandDot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#f97316);box-shadow:0 0 0 4px rgba(56,189,248,.18)}
+.island.open{border-radius:26px;padding:10px 14px}
+.islandBody{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:8px 2px 2px}
+.islandBody button,.islandBody a{background:#1c1c1e;color:#fff;border:1px solid #333;border-radius:999px;padding:7px 12px;text-decoration:none;cursor:pointer}
+.islandNote{width:100%;text-align:center;font-size:.82rem;opacity:.85}
+@media(prefers-reduced-motion:reduce){.island{transition:none}}
+/* whole-card click + product page + bundles/visa/combo (2026-12-24) */
+.cardLink,.miniCard{cursor:pointer}
+.cardLink:active{transform:scale(.995)}
+.sectionNote{color:var(--muted);margin:.2rem 0 .7rem;max-width:46rem}
+.comboSec ol{padding-inline-start:1.4rem;display:grid;gap:.35rem}
+.productPage{width:min(860px,100%)}
+.pageCrumbs{margin-bottom:.4rem}
+.pageSummary{color:var(--muted);margin:.2rem 0 .6rem}
+.gallery{display:grid;gap:.5rem;margin:.8rem 0}
+.gallery .sheetImg{margin:0;aspect-ratio:16/10;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+.sheetTile{display:grid;place-items:center;gap:.3rem;aspect-ratio:16/10;border-radius:16px;border:1px solid var(--line);font-size:2.4rem}
+.galThumbs{display:flex;gap:.5rem}
+.galThumbs button{padding:3px;border-radius:10px;background:var(--panel)}
+.galThumbs button.active{border-color:var(--gold);outline:2px solid var(--gold)}
+.galThumbs img{width:64px;height:44px;object-fit:contain;background:#fff;border-radius:7px;display:block}
+.relatedGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}
+.relatedCard{display:grid;gap:.35rem;text-align:start;align-content:start;padding:.6rem;border-radius:14px}
+.relatedCard img{width:100%;height:84px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px}
+.relatedCard .tile{display:grid;place-items:center;height:84px;border-radius:10px;font-size:1.4rem}
+.relatedCard b{font-size:.88rem;line-height:1.4}
+@media(max-width:760px){.productPage{max-height:94dvh}.gallery .sheetImg{aspect-ratio:4/3}}
+
+/* 2026-12-24 Ali screenshot fix: island below header + sheet RTL/no-clip */
+:root{--header-h:66px}
+.island{position:sticky;top:calc(var(--header-h) + 8px);left:auto;transform:none;z-index:40;
+ width:fit-content;max-width:min(94vw,560px);margin:8px auto 0;padding:4px}
+.island.open{width:min(94vw,560px)}
+.islandPill{gap:8px;padding:4px 12px;min-height:40px}
+.sheetWrap{z-index:80}
+.sheet{width:min(860px,100vw);max-width:100vw;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;
+ scroll-padding-bottom:104px;padding:1.25rem;padding-bottom:1rem}
+.sheet h2{unicode-bidi:isolate;text-align:start;overflow-wrap:anywhere;word-break:break-word;padding-inline-end:3.4rem}
+.pageSummary,.sheet p,.sheet pre,.facts dd,.crumbs{unicode-bidi:isolate;text-align:start;overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.sheet .close{margin-inline-start:.5rem;position:relative;z-index:2}
+.facts{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.relatedGrid{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))}
+.gallery,.gallery .sheetImg,.sheetTile{max-width:100%;min-width:0}
+.sheet>.gold.btn{position:sticky;bottom:calc(.75rem + env(safe-area-inset-bottom));z-index:3;width:100%;
+ margin-top:1rem;box-shadow:0 0 0 12px var(--panel),0 -8px 24px rgba(0,0,0,.12)}
+@media(max-width:760px){
+ :root{--header-h:62px}
+ .island{margin-top:6px;max-width:calc(100vw - 16px)}
+ .islandPill{gap:6px;padding:3px 10px;font-size:.86rem;max-width:calc(100vw - 24px)}
+ .islandPill b,.islandPill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .sheet{width:100dvw;max-width:100dvw;max-height:94dvh;border-inline:0;border-radius:18px 18px 0 0;
+  padding:1rem max(1rem,env(safe-area-inset-right)) 1rem max(1rem,env(safe-area-inset-left))}
+ .sheet h2{font-size:1.35rem;line-height:1.45}
+}
+
+/* 2026-12-24 Ali: separate views/pages + responsive all screens */
+.entryGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr));gap:.7rem;margin:1rem 0 2rem}
+.entryCard{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:1.1rem .6rem;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-weight:800;min-height:96px}
+.entryCard span{font-size:1.8rem;line-height:1}
+.pageGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:.8rem;margin:.8rem 0 1.4rem}
+.pageGrid .popCard{width:auto;min-width:0}
+.seeAll{background:none;border:0;color:#b45309;font-weight:800;cursor:pointer}
+html[data-theme="dark"] .seeAll{color:#fbbf24}
+.productMain{width:min(920px,calc(100% - 2rem));margin:auto}
+.productPage{width:100%;max-width:100%;max-height:none;overflow:visible;border-radius:20px;margin:1rem 0 7rem;animation:none}
+.backBtn{float:none;font-size:1rem;font-weight:800;border-radius:999px;padding:.45rem 1rem;margin-bottom:.6rem}
+.sheet>.gold.btn{bottom:calc(.75rem + env(safe-area-inset-bottom))}
+@media(max-width:760px){
+ .entryGrid{grid-template-columns:repeat(3,1fr);gap:.45rem}
+ .entryCard{min-height:82px;padding:.7rem .3rem;font-size:.85rem}.entryCard span{font-size:1.45rem}
+ .pageGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+ .productMain{width:calc(100% - 1rem)}
+ .productPage{border-radius:18px;margin:.6rem 0 6.5rem}
+ .sheet>.gold.btn{bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){.pageGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.entryGrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:761px) and (max-width:1100px){main{width:min(980px,calc(100% - 2rem))}.pageGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1800px){main{width:min(1560px,calc(100% - 4rem))}.productMain{width:min(1080px,calc(100% - 4rem))}body{font-size:18px}}
+@media(min-width:2560px){main{width:min(1900px,calc(100% - 6rem))}body{font-size:21px}.pageGrid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
+@media(orientation:landscape) and (max-height:500px){
+ :root{--header-h:54px}.hero{padding:.7rem 0 .4rem}h1{font-size:1.6rem}
+ .island{margin-top:4px}.spotImg{max-height:110px}
+ .bottom>*{min-height:48px}
+}
+/* 2026-12-24 Ali: no empty space / tight layout */
+.catalog,.rows,.hero{min-height:0!important}
+main{display:block}
+.hero{padding:1rem 0 .6rem;gap:.8rem}
+.spotlight,.popular,.gifts{margin:.35rem 0 .7rem}
+.catGrid{margin:.6rem 0}
+.entryGrid{margin:.6rem 0 1rem}
+.catalog{padding:.6rem 0 1.2rem}
+.how,.account{margin:.7rem 0}
+footer{margin-top:1rem;padding-top:1.4rem}
+.productPage{margin:.6rem 0 5.5rem}
+.island{margin-top:6px}
+section:empty{display:none}
+@media(max-width:760px){
+ .hero{padding:.7rem 0 .45rem}
+ .spotlight,.popular,.gifts{margin:.25rem 0 .55rem}
+ .catGrid{margin:.45rem 0;gap:.45rem}
+ .entryGrid{margin:.45rem 0 .8rem}
+ footer{padding-bottom:5.5rem}
+}
+/* 2026-12-24 Ali screenshots: no horizontal clip in grids, island clear of header */
+:root{--header-h:72px}
+@media(max-width:760px){:root{--header-h:78px}}
+@media(orientation:landscape) and (max-height:500px){:root{--header-h:64px}}
+.pageGrid .popCard{flex:none;width:100%;max-width:100%;overflow:hidden;min-width:0}
+.pageGrid .popCard img,.pageGrid .popTile{max-width:100%}
+.pageGrid .popCard h3,.pageGrid .popCard small{min-height:0}
+.popFoot{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:space-between;min-width:0}
+.popFoot bdi{white-space:nowrap}
+.badges,.badge.combined{max-width:100%}
+html,body{overflow-x:hidden}
+
+/* 2026-12-24 Ali: smooth lightweight animation (transform/opacity only) */
+@media(prefers-reduced-motion:no-preference){
+ .island{transition:border-radius .28s cubic-bezier(.22,1,.36,1),padding .28s cubic-bezier(.22,1,.36,1),width .28s cubic-bezier(.22,1,.36,1)}
+ .reveal{transition:opacity .32s ease-out,transform .32s cubic-bezier(.22,1,.36,1)}
+ .row,.popCard,.spotSlide,.giftCard,.catCard,.entryCard{transition:transform .18s cubic-bezier(.22,1,.36,1),border-color .18s ease}
+ button,.btn{transition:transform .12s ease-out,background-color .16s ease,border-color .16s ease,color .16s ease}
+ .hero{animation-duration:.38s}
+ .sheet{animation-duration:.26s}
+ .spotTrack,.popTrack,.cats,.quickCats,.subChips{scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+}
+.row,.popCard{content-visibility:auto;contain-intrinsic-size:auto 220px}
+.thumb,.popCard img,.spotImg{content-visibility:auto}
+@media(max-width:760px){
+ header,.bottom{backdrop-filter:blur(8px)}
+ .bg i{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .island,.reveal,.row,.popCard,.spotSlide,.giftCard,.catCard,.entryCard,button,.btn{transition:none!important}
+ .spotTrack,.popTrack,.cats,.quickCats,.subChips{scroll-behavior:auto!important}
+}
+.featuresBox{margin:18px 0;padding:16px;border:1px solid var(--border,#e5e7eb);border-radius:16px;background:var(--surface,#fff)}
+.featuresBox ul{margin:8px 0;padding-inline-start:18px;line-height:1.9}
+.whyChoose{line-height:1.8}
+.compareTable{display:grid;gap:6px;overflow-x:auto}
+.compareRow{display:grid;grid-template-columns:minmax(140px,2fr) 90px 90px minmax(120px,1.4fr);gap:8px;align-items:center;text-align:start;padding:10px;border:1px solid var(--border,#e5e7eb);border-radius:12px;background:transparent;width:100%}
+.compareRow.head{font-weight:700;border:0}
+.compareRow.current{outline:2px solid #f59e0b}
+.compareNote{opacity:.85;line-height:1.7}
+@media(max-width:640px){.compareRow{grid-template-columns:minmax(120px,2fr) 76px 76px minmax(100px,1.2fr);font-size:.9em}}
+
+/* 2026-12-24 Ali: discount badge must be clearly visible */
+.row,.spotSlide{position:relative}
+.saleFlag{position:absolute;top:.55rem;inset-inline-end:.55rem;z-index:3;display:inline-flex;align-items:center;min-height:28px;padding:.18rem .6rem;border-radius:999px;background:#dc2626;color:#fff;border:2px solid #fff;box-shadow:0 4px 14px #dc262655;font-size:.82rem;font-weight:900;line-height:1;letter-spacing:.01em;pointer-events:none}
+.saleFlag.verified{background:linear-gradient(90deg,#dc2626,#ea580c);font-size:.92rem;padding:.24rem .7rem}
+.badge.combined{font-size:.78rem;padding:.32rem .7rem;background:#fef3c7;color:#7c2d12;border:1.5px solid #f59e0b}
+html[data-theme="dark"] .badge.combined{background:#451a03;color:#fde68a;border-color:#f59e0b}
+.popCard .badge.combined{font-size:.72rem}
+@media(max-width:760px){.saleFlag{top:.45rem;inset-inline-end:.45rem;font-size:.76rem;min-height:26px;padding:.16rem .52rem}.saleFlag.verified{font-size:.86rem}.badge.combined{font-size:.72rem;padding:.28rem .6rem}}
+
+/* 2026-12-24 Ali screenshot: calm professional palette — white/black, gold accent only */
+:root{--bg:#fafafa;--panel:#ffffff;--panel2:#f4f4f5;--line:#e4e4e7;--text:#111113;--muted:#5f5f66;--gold:#d9a514;--gold2:#b8860b;--thermal:linear-gradient(90deg,#d9a514,#d9a514);--warm:#f5c542;--cool:#f5c542}
+html[data-theme="dark"]{--bg:#0a0a0b;--panel:#141416;--panel2:#1c1c1f;--line:#2c2c30;--text:#ffffff;--muted:#bdbdc4;--gold:#f5c542}
+body{background:var(--bg);color:var(--text)}
+.topbar{background:#111113;color:#fff;border-bottom:2px solid var(--gold);border-image:none}
+.gold,.cats button.active,.personas button.active,.quickCats button.active,.subChips button.active{background:#f5c542;color:#1a1400;border-color:#f5c542}
+.spotHead h2::after,.sectionHead h2::after{background:var(--gold);width:44px;height:3px}
+.spotDots button.active::after{background:var(--gold)}
+.catCard::before,.giftCard.warm,.giftCard.hot,.giftCard.cool{border-top:3px solid var(--gold)}
+.catCard::before{background:var(--gold);background-size:auto}
+.catCard.active{border-color:var(--gold);box-shadow:0 0 0 2px #d9a51433}
+.thumb,.popCard img,.spotImg,.sheetImg,.popTile,.tile{border:1px solid var(--line);background:#fff}
+.tile,html[data-theme="dark"] .tile{background:#f4f4f5;color:#111113}
+html[data-theme="dark"] .tile{background:#1c1c1f;color:#fff}
+.badge.combined{background:#fff8e1;color:#5c4500;border:1px solid #ecd28a}
+html[data-theme="dark"] .badge.combined{background:#2a2110;color:#fde68a;border-color:#8a6d1f}
+.badge.sale{background:#111113;border-color:#111113;color:#f5c542}
+.badge.web,.badge.discord,.badge.vip{color:#5c4500;border-color:#ecd28a;background:#fff8e1}
+html[data-theme="dark"] .badge.web,html[data-theme="dark"] .badge.discord,html[data-theme="dark"] .badge.vip{color:#fde68a;background:#2a2110;border-color:#8a6d1f}
+.saleFlag,.saleFlag.verified{background:#111113;color:#f5c542;border:2px solid #f5c542;box-shadow:0 4px 14px #0003}
+.activeChips button{background:#fff8e1;border-color:#ecd28a;color:#5c4500}
+html[data-theme="dark"] .activeChips button{background:#2a2110;color:#fde68a}
+.islandDot{background:var(--gold);box-shadow:0 0 0 4px #d9a51422}
+.seeAll{color:#8a6100}html[data-theme="dark"] .seeAll{color:#f5c542}
+.compareRow.current{outline-color:var(--gold)}
+.featuresBox,.compareRow{border-color:var(--line);background:var(--panel)}
+.eyebrow,.spotCat{background:#fff8e1;color:#5c4500;border-color:#ecd28a}
+html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .spotCat{background:#2a2110;color:#fde68a;border-color:#8a6d1f}
+
+/* Steam-inspired sale presentation (honest data only) */
+.saleFlag.verified{background:#b91c1c;color:#ffffff;border:0;border-radius:3px;box-shadow:none;font-size:1rem;padding:.35rem .55rem}
+.saleBanner{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;background:#1b2838;color:#fff;border-radius:6px;padding:.7rem .9rem;margin:.7rem 0}
+.saleBanner b{background:#b91c1c;color:#ffffff;padding:.3rem .5rem;border-radius:3px;font-size:1.15rem}
+.saleBanner s{color:#8f98a3}.saleBanner strong{color:#ffffff;font-size:1.2rem}
+.tagChips{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0}.tagChips span{background:var(--surface2,#eef1f4);border:1px solid var(--border);border-radius:3px;padding:.25rem .55rem;font-size:.85rem}
+.priceBlock{display:inline-flex;gap:.45rem;align-items:baseline;flex-wrap:wrap}
+
+/* 2026-12-24 Ali: broke-site fix — cards never clip text horizontally */
+.row,.popCard,.spotSlide{overflow:hidden;min-width:0;max-width:100%}
+.info,.spotBody{min-width:0;max-width:100%}
+.info h3,.info p,.info small,.popCard h3,.popCard small{max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+.name{min-width:0}.name h3{min-width:0}
+.badges{overflow:hidden;max-width:100%}
+.badge.combined{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.buy,.buy div{min-width:0;max-width:100%}
+
+/* 2026-12-24 CLS/a11y: reserved spotlight space + focusable skip target */
+.spotSlideSkeleton{min-height:210px;background:linear-gradient(100deg,var(--panel) 40%,#00000008 50%,var(--panel) 60%);background-size:200% 100%;animation:spotShimmer 1.4s ease-in-out infinite}
+@keyframes spotShimmer{from{background-position:180% 0}to{background-position:-20% 0}}
+@media(max-width:760px){.spotSlideSkeleton{min-height:178px}}
+@media(prefers-reduced-motion:reduce){.spotSlideSkeleton{animation:none}}
+#catalog:focus{outline:none}
+#catalog:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+
+/* 2026-12-24 Ali Steam deal strip: red -X% | navy/black old/new | red Add to Cart, contiguous */
+.steamDeal{display:flex;align-items:stretch;width:fit-content;max-width:100%;border-radius:3px;overflow:hidden;box-shadow:0 2px 8px #0003;font-variant-numeric:tabular-nums;line-height:1.15;margin-top:auto}
+.steamPct{display:flex;align-items:center;background:#b91c1c;color:#ffffff;font-weight:900;font-size:1.35rem;padding:.35rem .5rem;letter-spacing:-.02em;white-space:nowrap}
+.steamPrices{display:flex;flex-direction:column;justify-content:center;background:#000;color:#fff;padding:.25rem .55rem;text-align:right;white-space:nowrap}
+.steamPrices s{color:#8f98a3;font-size:.72rem;line-height:1.1;text-decoration:line-through}
+.steamPrices bdi{color:#fff;font-weight:800;font-size:.95rem;line-height:1.15}
+.steamCart{display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#dc2626,#991b1b);color:#fff;font-weight:800;padding:.35rem .8rem;white-space:nowrap;text-decoration:none;min-height:44px}
+.steamCart:hover,.steamCart:focus-visible{background:linear-gradient(180deg,#ef4444,#b91c1c);color:#fff;text-decoration:none}
+.cartShort{display:none}
+.steamDeal.large{margin:.6rem 0 .2rem}
+.steamDeal.large .steamPct{font-size:1.9rem;padding:.45rem .7rem}
+.steamDeal.large .steamPrices{padding:.35rem .8rem}
+.steamDeal.large .steamPrices s{font-size:.85rem}
+.steamDeal.large .steamPrices bdi{font-size:1.3rem}
+.steamDeal.large .steamCart{font-size:1.05rem;padding:.45rem 1.2rem}
+.saleNote{color:#b91c1c;font-weight:800;margin:.35rem 0}
+html[data-theme="dark"] .saleNote{color:#ffffff}
+.detailsBtn{align-self:flex-start;min-height:40px;padding:.3rem .7rem;font-size:.86rem}
+.popCard .steamDeal{width:100%}
+.popCard .steamPct{font-size:1rem;padding:.3rem .35rem}
+.popCard .steamPrices{padding:.2rem .35rem}
+.popCard .steamPrices s{font-size:.62rem}
+.popCard .steamPrices bdi{font-size:.78rem}
+.popCard .steamCart{flex:1;min-width:0;padding:.3rem .25rem;font-size:.82rem}
+.popCard .cartLong{display:none}
+.popCard .cartShort{display:inline}
+.spotFoot .steamDeal{margin-top:0;margin-inline-end:auto}
+.buy .steamDeal{margin-top:0}
+.steamSticky{background:linear-gradient(180deg,#dc2626,#991b1b);color:#fff;border-color:transparent;font-weight:900}
+.steamSticky:hover{color:#fff;text-decoration:none}
+.sheet>.steamSticky{position:sticky;bottom:calc(.75rem + env(safe-area-inset-bottom));z-index:3;width:100%;box-shadow:0 -8px 20px #ffffff}
+html[data-theme="dark"] .sheet>.steamSticky{box-shadow:0 -8px 20px #141c29}
+@media(max-width:760px){
+ .sheet>.steamSticky{bottom:calc(72px + env(safe-area-inset-bottom))}
+ .spotFoot .steamPct{font-size:1.05rem;padding:.3rem .4rem}
+ .spotFoot .steamPrices{padding:.2rem .4rem}
+ .spotFoot .steamPrices bdi{font-size:.85rem}
+ .spotFoot .steamCart{padding:.3rem .5rem;font-size:.88rem}
+ .spotFoot .cartLong{display:none}
+ .spotFoot .cartShort{display:inline}
+ .buy .steamDeal{width:100%}
+ .buy .steamCart{flex:1}
+ .steamDeal.large{width:100%}
+ .steamDeal.large .steamCart{flex:1}
+}
+@media(max-width:380px){
+ .popCard .steamPct{font-size:.85rem;padding:.25rem .28rem}
+ .popCard .steamPrices{padding:.18rem .28rem}
+ .popCard .steamPrices bdi{font-size:.7rem}
+ .popCard .steamCart{font-size:.74rem;padding:.25rem .15rem}
+}
+
+/* 2026-12-24 Ali: logo+name always visible, click home, tidy header bar */
+header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;min-height:64px;padding:.45rem max(1rem,calc((100% - 1180px)/2));background:color-mix(in srgb,var(--panel) 94%,transparent);border-bottom:1px solid var(--line);box-shadow:0 6px 22px #0000000d}
+.brand{display:inline-flex;align-items:center;gap:.65rem;min-width:0;color:var(--text);text-decoration:none}
+.brand:hover{text-decoration:none}.brand:hover .brandName{color:var(--gold2)}
+.brand img{width:40px;height:40px;flex:0 0 40px;border-radius:11px;object-fit:cover;box-shadow:0 3px 10px #0003}
+.brandName{display:inline!important;visibility:visible!important;opacity:1!important;font-size:1.22rem;font-weight:900;letter-spacing:-.02em;white-space:nowrap;color:var(--text)}
+header nav{display:flex;justify-content:center;align-items:center;gap:.35rem;margin:0;min-width:0}
+header nav a{padding:.45rem .7rem;border-radius:999px;color:var(--muted);font-weight:700;white-space:nowrap}
+header nav a:hover{background:var(--panel2);color:var(--text);text-decoration:none}
+header .tools{display:flex;align-items:center;gap:.45rem;justify-self:end}
+header .tools button{min-height:40px;border-radius:999px;padding:.35rem .75rem;white-space:nowrap}
+@media(max-width:860px){header{grid-template-columns:auto 1fr auto;gap:.55rem;padding-inline:.75rem}header nav{display:none}.brandName{font-size:1.08rem}.brand img{width:36px;height:36px;flex-basis:36px}}
+@media(max-width:430px){header{gap:.4rem;min-height:58px;padding:.35rem .55rem}.brand{gap:.45rem}.brandName{display:inline!important;font-size:.98rem}.brand img{width:34px;height:34px;flex-basis:34px;border-radius:9px}header .tools{gap:.3rem}header .tools button{font-size:.76rem;padding:.28rem .5rem;min-height:38px}}
+@media(max-width:340px){.brandName{font-size:.9rem}header .tools button{font-size:.7rem;padding-inline:.4rem}}
+/* steam strip inside catalogue .buy: beat legacy .buy div grid, compact like popCard */
+.buy .steamDeal{display:flex;width:100%}
+.buy .steamPct{font-size:1rem;padding:.3rem .35rem}
+.buy .steamPrices{padding:.2rem .35rem}
+.buy .steamPrices s{font-size:.62rem}
+.buy .steamPrices bdi{font-size:.78rem;width:auto}
+.buy .steamCart{flex:1;min-width:0;padding:.3rem .25rem;font-size:.82rem}
+.buy .cartLong{display:none}
+.buy .cartShort{display:inline}
+.spotFoot .steamPrices bdi{width:auto}
+@media(min-width:761px){
+ .buy .steamDeal{width:fit-content}
+ .buy .steamPct{font-size:1.2rem}
+ .buy .steamPrices bdi{font-size:.9rem}
+ .buy .cartLong{display:inline}
+ .buy .cartShort{display:none}
+}
+/* narrow-card steam strip: no clipped cart label */
+.buy .steamPct,.popCard .steamPct{font-size:.92rem;padding:.28rem .3rem}
+.buy .steamPrices,.popCard .steamPrices{padding:.18rem .3rem}
+.buy .steamPrices s,.popCard .steamPrices s{font-size:.58rem}
+.buy .steamPrices bdi,.popCard .steamPrices bdi{font-size:.72rem}
+.buy .steamCart,.popCard .steamCart{font-size:.78rem;padding:.25rem .15rem}
+@media(max-width:380px){
+ .buy .steamPct,.popCard .steamPct{font-size:.8rem;padding:.22rem .24rem}
+ .buy .steamPrices,.popCard .steamPrices{padding:.15rem .22rem}
+ .buy .steamPrices s,.popCard .steamPrices s{font-size:.54rem}
+ .buy .steamPrices bdi,.popCard .steamPrices bdi{font-size:.66rem}
+ .buy .steamCart,.popCard .steamCart{font-size:.7rem;padding:.2rem .1rem}
+}
+@media(max-width:380px){.buy .curWord,.popCard .curWord{display:none}}
+
+/* Confirmed-purchase toast: product only, no customer/order details */
+.purchaseToast{position:fixed;z-index:60;inset-inline-start:max(1rem,env(safe-area-inset-left));bottom:calc(1rem + env(safe-area-inset-bottom));width:min(340px,calc(100vw - 2rem));padding:.85rem;background:var(--panel);color:var(--text);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;box-shadow:0 18px 48px #0003}
+.purchaseHead{display:flex;align-items:center;gap:.75rem;padding-inline-end:2rem}
+.purchaseHead img,.purchaseIcon{width:52px;height:52px;flex:0 0 52px;border-radius:10px;object-fit:contain;background:var(--panel2)}
+.purchaseIcon{display:grid;place-items:center;font-size:1.5rem}
+.purchaseHead small{display:block;color:var(--muted);font-weight:700}
+.purchaseHead b{display:block;line-height:1.35}
+.purchaseClose{position:absolute;inset-inline-end:.45rem;top:.45rem;width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;font-size:1.25rem;line-height:1}
+.purchaseBuy{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:.75rem;border-radius:9px;background:#991b1b;color:#fff;font-weight:900}
+.purchaseBuy:hover{text-decoration:none;filter:brightness(1.07)}
+@media(max-width:760px){.purchaseToast{bottom:calc(68px + env(safe-area-inset-bottom));inset-inline:.75rem;width:auto}}
+@media(prefers-reduced-motion:no-preference){.purchaseToast{animation:purchaseIn .35s ease-out}@keyframes purchaseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+
+/* Ali 2026-12-24: product image only — no visible image box/frame */
+img.thumb,.popCard>img,.spotImg,.sheetImg,.gallery .sheetImg,.relatedCard img,.galThumbs img,.purchaseHead img,
+html[data-theme="dark"] img.thumb,html[data-theme="dark"] .popCard>img,html[data-theme="dark"] .spotImg,html[data-theme="dark"] .sheetImg,html[data-theme="dark"] .gallery .sheetImg,html[data-theme="dark"] .relatedCard img,html[data-theme="dark"] .galThumbs img,html[data-theme="dark"] .purchaseHead img{
+ background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;outline:0
+}
+
+
+/* Ali 2026-12-24: discount red adapts to site theme, Kings Shop logo and product icon.
+   Logo harmony = gold edge + navy/black price block. Product harmony = --icon-hue
+   sampled from the loaded icon; dealAccent() keeps the discount itself in the red
+   family (343°..13°) while nudging hue/saturation per product. */
+@property --deal-l{syntax:"<percentage>";inherits:true;initial-value:43%}
+@property --deal-l2{syntax:"<percentage>";inherits:true;initial-value:34%}
+@property --deal-soft-l{syntax:"<percentage>";inherits:true;initial-value:94%}
+@property --deal-note-l{syntax:"<percentage>";inherits:true;initial-value:34%}
+:root{--deal-hue:358;--icon-hue:45;--deal-sat:82%;--deal-l:43%;--deal-l2:34%;--deal-soft-l:94%;--deal-note-l:34%;--deal-ink:#7f1d1d;--deal-price-bg:#111827;--deal-price-old:#cbd5e1;--deal-ring:#d9a514}
+html[data-theme="dark"]{--deal-l:46%;--deal-l2:38%;--deal-soft-l:18%;--deal-note-l:72%;--deal-ink:#fecaca;--deal-price-bg:#05070d;--deal-price-old:#aeb6c2;--deal-ring:#f5c542}
+.steamDeal,.badges,.saleNote,.steamSticky,.purchaseToast{transition:--deal-l .3s ease,--deal-l2 .3s ease,--deal-soft-l .3s ease,--deal-note-l .3s ease}
+.steamDeal{border:1px solid color-mix(in srgb,var(--deal-ring) 58%,hsl(var(--deal-hue) var(--deal-sat) var(--deal-l2)));box-shadow:0 3px 12px hsl(var(--icon-hue) 72% 42%/.20),0 2px 7px #0003}
+.steamPct{background:linear-gradient(135deg,hsl(var(--deal-hue) var(--deal-sat) calc(var(--deal-l) + 5%)),hsl(var(--deal-hue) var(--deal-sat) var(--deal-l2)));color:#fff;text-shadow:0 1px 2px #0008;box-shadow:inset 0 -3px 0 var(--deal-ring),inset 0 1px 0 hsl(var(--icon-hue) 85% 72%/.55)}
+.steamPrices{background:linear-gradient(180deg,var(--deal-price-bg),#000);color:#fff}
+.steamPrices s{color:var(--deal-price-old)}
+.steamPrices bdi{color:#fff}.steamPrices .curWord{color:var(--deal-ring)}
+.steamCart,.steamSticky,.purchaseBuy{background:linear-gradient(180deg,hsl(var(--deal-hue) var(--deal-sat) var(--deal-l)),hsl(var(--deal-hue) var(--deal-sat) var(--deal-l2)));color:#fff;box-shadow:inset 0 1px 0 hsl(var(--icon-hue) 85% 72%/.45),inset 0 -2px 0 color-mix(in srgb,var(--deal-ring) 72%,transparent)}
+.steamCart:hover,.steamCart:focus-visible,.steamSticky:hover,.purchaseBuy:hover{background:linear-gradient(180deg,hsl(var(--deal-hue) var(--deal-sat) calc(var(--deal-l) + 2%)),hsl(var(--deal-hue) var(--deal-sat) calc(var(--deal-l2) + 3%)));color:#fff;text-decoration:none;filter:saturate(1.08)}
+.steamCart:focus-visible,.steamSticky:focus-visible,.purchaseBuy:focus-visible{outline:3px solid var(--deal-ring);outline-offset:2px}
+.badges .badge.combined{background:linear-gradient(90deg,hsl(var(--deal-hue) var(--deal-sat) var(--deal-soft-l)),color-mix(in srgb,hsl(var(--deal-hue) var(--deal-sat) var(--deal-soft-l)) 72%,var(--deal-ring) 28%));color:var(--deal-ink);border:1px solid hsl(var(--deal-hue) var(--deal-sat) 62%/.72);box-shadow:inset 3px 0 0 hsl(var(--icon-hue) 78% 52%/.75)}
+html[data-theme="dark"] .badges .badge.combined{background:linear-gradient(90deg,hsl(var(--deal-hue) var(--deal-sat) var(--deal-soft-l)),color-mix(in srgb,hsl(var(--deal-hue) var(--deal-sat) var(--deal-soft-l)) 82%,var(--deal-ring) 18%));color:var(--deal-ink);border-color:hsl(var(--deal-hue) var(--deal-sat) 58%/.8)}
+.saleFlag,.saleFlag.verified{background:linear-gradient(135deg,hsl(var(--deal-hue) var(--deal-sat) calc(var(--deal-l) + 4%)),hsl(var(--deal-hue) var(--deal-sat) var(--deal-l2)));color:#fff;border:1px solid var(--deal-ring);box-shadow:0 4px 14px hsl(var(--deal-hue) var(--deal-sat) var(--deal-l2)/.38)}
+.saleBanner{background:linear-gradient(90deg,var(--deal-price-bg),hsl(var(--deal-hue) var(--deal-sat) var(--deal-l2)))}
+.saleBanner b{background:hsl(var(--deal-hue) var(--deal-sat) var(--deal-l));color:#fff;box-shadow:inset 0 -2px 0 var(--deal-ring)}
+.saleBanner strong{color:#fff}
+.saleNote,html[data-theme="dark"] .saleNote{color:hsl(var(--deal-hue) var(--deal-sat) var(--deal-note-l))}
+.purchaseToast{border-top-color:hsl(var(--deal-hue) var(--deal-sat) var(--deal-l));box-shadow:0 18px 48px hsl(var(--icon-hue) 70% 40%/.22),0 18px 48px #0003}
+@media(prefers-reduced-motion:reduce){.steamDeal,.badges,.saleNote,.steamSticky,.purchaseToast{transition:none}}
+
+/* Ali 2026-12-24: comparison must read clearly on mobile — cards, never a squeezed table */
+.compareBox{min-width:0;max-width:100%}
+.compareTable{min-width:0;max-width:100%;overflow-x:visible}
+.compareRow{min-width:0;box-sizing:border-box}
+.compareRow>span{min-width:0;overflow-wrap:anywhere;word-break:break-word;line-height:1.55}
+@media(max-width:700px){
+ .featuresBox{padding:14px 12px;overflow:hidden}
+ .compareTable{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;overflow:visible}
+ .compareRow.head{display:none}
+ .compareRow:not(.head){
+  display:grid;width:100%;max-width:100%;min-height:0;padding:13px 14px;gap:10px 14px;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"name name" "price duration" "warranty warranty";
+  align-items:start;text-align:start;border-radius:14px;font-size:1rem;
+ }
+ .compareRow:not(.head)>span{display:block;min-width:0;max-width:100%}
+ .compareRow:not(.head)>span:nth-child(1){grid-area:name;font-weight:800;font-size:1.02rem;line-height:1.55;padding-bottom:9px;border-bottom:1px solid var(--line)}
+ .compareRow:not(.head)>span:nth-child(2){grid-area:price;font-weight:900;font-size:1.08rem}
+ .compareRow:not(.head)>span:nth-child(3){grid-area:duration;font-weight:700}
+ .compareRow:not(.head)>span:nth-child(4){grid-area:warranty;color:var(--muted);padding-top:9px;border-top:1px solid var(--line)}
+ .compareRow:not(.head)>span:nth-child(n+2)::before{display:block;margin-bottom:3px;color:var(--muted);font-size:.78rem;font-weight:800;line-height:1.35}
+ html[lang="ar"] .compareRow:not(.head)>span:nth-child(2)::before{content:"السعر"}
+ html[lang="ar"] .compareRow:not(.head)>span:nth-child(3)::before{content:"المدة"}
+ html[lang="ar"] .compareRow:not(.head)>span:nth-child(4)::before{content:"الضمان"}
+ html[lang="en"] .compareRow:not(.head)>span:nth-child(2)::before{content:"Price"}
+ html[lang="en"] .compareRow:not(.head)>span:nth-child(3)::before{content:"Duration"}
+ html[lang="en"] .compareRow:not(.head)>span:nth-child(4)::before{content:"Warranty"}
+ .compareRow.current{outline:2px solid var(--gold);outline-offset:0;box-shadow:0 0 0 3px #d9a51422}
+ .compareNote{font-size:.94rem;line-height:1.75}
+}
+@media(max-width:360px){
+ .compareRow:not(.head){padding:12px;gap:9px 10px}
+ .compareRow:not(.head)>span:nth-child(2){font-size:1rem}
+}
+
+/* Ali 2026-12-24: tidy product page, all fields follow language */
+.productMain{min-width:0;max-width:100%;overflow-x:clip}
+.productPage{box-sizing:border-box;width:min(920px,100%);max-width:100%;margin-inline:auto;padding:clamp(14px,3vw,28px);display:flex;flex-direction:column;gap:14px;overflow-wrap:anywhere}
+.productPage>*{min-width:0;max-width:100%}
+.productPage h2{margin:0;line-height:1.35}.pageSummary{margin:0;line-height:1.8;color:var(--muted)}
+.productPage .steamDeal{width:100%;box-sizing:border-box;flex-wrap:wrap}
+.productPage .badges,.productPage .tagChips{display:flex;flex-wrap:wrap;gap:8px}
+.productPage .compareBox{box-sizing:border-box;width:100%;margin:0}
+.productPage .gallery{width:100%}.productPage .sheetImg{max-width:100%;height:auto;object-fit:contain}
+.productPage .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.productPage .facts>div{box-sizing:border-box;min-width:0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.productPage .facts dt{font-size:.82rem;font-weight:800;color:var(--muted);margin-bottom:4px}
+.productPage .facts dd{margin:0;line-height:1.65;font-weight:700}
+.detailCard{box-sizing:border-box;width:100%;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.detailCard h3{margin:0 0 10px}.detailCard p{margin:0 0 10px;line-height:1.85}.detailCard p:last-child{margin-bottom:0}
+.productPage .featuresBox,.productPage .related{box-sizing:border-box;width:100%;margin:0}
+.productPage .relatedGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.productPage .relatedCard{min-width:0;overflow-wrap:anywhere}
+.productPage .sheetActions{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:560px){.productPage .facts{grid-template-columns:minmax(0,1fr)}.productPage .relatedGrid{grid-template-columns:minmax(0,1fr)}.detailCard{padding:14px 12px}}
+
+/* 2026-12-24 Ali: animation pack — discount first, then cards/buttons/nav.
+   Native CSS only, transform/opacity/filter, no layout shift, no library.
+   Proposal: discount pops once + a light shine sweeps every ~4.5s; cards lift
+   and product images zoom gently on hover; buttons/chips press with a spring;
+   island breathes subtly; purchase toast slides in and its buy button pulses
+   twice; bottom-nav active tab gets a gold dot that scales in. */
+@media(prefers-reduced-motion:no-preference){
+ .steamDeal{position:relative;transition:transform .22s cubic-bezier(.2,.9,.25,1.35),box-shadow .22s ease}
+ .steamDeal:hover,.steamDeal:focus-within{transform:translateY(-2px) scale(1.015);box-shadow:0 8px 20px #b91c1c33}
+ .steamPct{position:relative;overflow:hidden;animation:ksDealPop .55s cubic-bezier(.2,1.4,.35,1) both}
+ .steamPct::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,#ffffff70 50%,transparent 75%);transform:translateX(-130%) skewX(-12deg);animation:ksDealShine 4.5s ease-in-out 1.2s infinite;pointer-events:none}
+ @keyframes ksDealPop{0%{opacity:0;transform:scale(.72)}65%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+ @keyframes ksDealShine{0%,72%{transform:translateX(-130%) skewX(-12deg)}88%,100%{transform:translateX(130%) skewX(-12deg)}}
+ .steamCart,.purchaseBuy,.steamSticky{transition:transform .18s cubic-bezier(.2,.9,.25,1.35),filter .18s ease}
+ .steamCart:hover,.purchaseBuy:hover,.steamSticky:hover{filter:brightness(1.09)}
+ .steamCart:active,.purchaseBuy:active,.steamSticky:active{transform:scale(.96)}
+ .badges .badge{animation:ksBadgeIn .45s cubic-bezier(.2,1.35,.35,1) both}
+ .badges .badge:nth-child(2){animation-delay:.07s}.badges .badge:nth-child(3){animation-delay:.14s}
+ @keyframes ksBadgeIn{from{opacity:0;transform:translateY(5px) scale(.92)}to{opacity:1;transform:none}}
+ .row,.popCard,.relatedCard,.catCard,.giftCard{transition:transform .24s cubic-bezier(.2,.85,.3,1.15),box-shadow .24s ease,border-color .24s ease}
+ .row:hover,.popCard:hover,.relatedCard:hover,.catCard:hover,.giftCard:hover{transform:translateY(-3px)}
+ .thumb img,.popTile img,.spotImg img,.sheetImg img,.relatedCard img{transition:transform .45s cubic-bezier(.2,.8,.25,1)}
+ .row:hover .thumb img,.popCard:hover .popTile img,.spotSlide:hover .spotImg img,.relatedCard:hover img{transform:scale(1.045)}
+ button,.btn,.chip,.cats button,.subChips button,.tagChips button{transition:transform .16s cubic-bezier(.2,.9,.25,1.4),background-color .18s ease,border-color .18s ease,color .18s ease}
+ button:active,.btn:active{transform:scale(.965)}
+ .cats .active,.subChips .active,.tagChips .active{animation:ksChipPop .32s cubic-bezier(.2,1.45,.35,1) both}
+ @keyframes ksChipPop{0%{transform:scale(.92)}65%{transform:scale(1.06)}100%{transform:scale(1)}}
+ .brand img{transition:transform .3s cubic-bezier(.2,1.35,.35,1)}
+ .brand:hover img,.brand:focus-visible img{transform:rotate(-5deg) scale(1.08)}
+ .islandPill{animation:ksIslandIn .5s cubic-bezier(.2,1.3,.35,1) both}
+ @keyframes ksIslandIn{from{opacity:0;transform:translateY(-8px) scale(.94)}to{opacity:1;transform:none}}
+ .purchaseToast{animation:purchaseIn .42s cubic-bezier(.2,1.25,.35,1) both}
+ .purchaseBuy{animation:ksBuyPulse .7s ease-in-out .55s 2}
+ @keyframes ksBuyPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+ .bottom .active{position:relative}
+ .bottom .active::after{content:"";position:absolute;bottom:5px;inset-inline-start:50%;width:5px;height:5px;margin-inline-start:-2.5px;border-radius:50%;background:var(--gold);animation:ksDotIn .3s cubic-bezier(.2,1.5,.35,1) both}
+ @keyframes ksDotIn{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+ .heroActions .btn,.trust>*,.how{animation:ksRiseSoft .5s ease-out both}
+ .trust>*:nth-child(2){animation-delay:.06s}.trust>*:nth-child(3){animation-delay:.12s}.trust>*:nth-child(4){animation-delay:.18s}
+ @keyframes ksRiseSoft{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){
+ .steamDeal,.steamPct,.steamPct::after,.badges .badge,.row,.popCard,.relatedCard,.catCard,.giftCard,.thumb img,.popTile img,.spotImg img,.sheetImg img,.relatedCard img,.brand img,.islandPill,.purchaseBuy,.bottom .active::after,.heroActions .btn,.trust>*,.how{animation:none!important;transition:none!important;transform:none!important}
+}
+
+/* History + notifications (Ali 2026-12-24) */
+.bellBtn{position:relative}
+.bellBadge{position:absolute;top:-6px;inset-inline-end:-6px;background:#c81e1e;color:#fff;border-radius:999px;min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;padding:0 4px}
+.notifList{display:grid;gap:10px}
+.notifCard{display:flex;gap:12px;align-items:flex-start;background:var(--card,#fff);border:1px solid var(--border,#e5e0d5);border-radius:14px;padding:14px;cursor:pointer}
+.notifCard.unread{border-inline-start:4px solid #c81e1e}
+.notifCard.read{opacity:.75}
+.notifIcon{font-size:22px;line-height:1}
+.notifCard p{margin:4px 0 0}
+.notifDot{margin-inline-start:auto;width:10px;height:10px;border-radius:50%;background:#c81e1e;flex:none;margin-top:6px}
+
+/* 2026-12-24 Ali: design v2 — visible improvement, compact hero, readable cards */
+.hero{position:relative;overflow:hidden;margin-top:.7rem;padding:1.35rem 1.25rem 1.15rem;border-radius:22px;background:linear-gradient(145deg,#111827,#1f2937 62%,#3a2d08);color:#fff;box-shadow:0 16px 38px #1118272b}
+.hero::after{content:"";position:absolute;inset:auto -18% -55% auto;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#f5c54255,transparent 68%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero .eyebrow{display:inline-flex;background:#f5c542;color:#1a1400;border:0;border-radius:999px;padding:.28rem .7rem;font-size:.82rem;font-weight:900}
+.hero h1{color:#fff;font-size:clamp(1.75rem,7vw,3.2rem);line-height:1.28;margin:.65rem 0 .45rem;max-width:15ch}
+.hero p{color:#e5e7eb;font-size:.98rem;line-height:1.75;margin:.35rem 0}
+.heroActions{display:grid;grid-template-columns:1.25fr 1fr;gap:.6rem;margin-top:.9rem}
+.heroActions .btn,.heroActions a{min-height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-weight:900}
+.heroActions a{border:1px solid #ffffff55;color:#fff;background:#ffffff14}
+.trust{display:flex;gap:.45rem;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:.8rem;padding-bottom:.15rem}
+.trust::-webkit-scrollbar{display:none}
+.trust>*{flex:0 0 auto;background:#ffffff16;border:1px solid #ffffff2e;color:#fff;border-radius:999px;padding:.32rem .65rem;font-size:.8rem;font-weight:750;white-space:nowrap}
+.spotSlide{border-radius:20px;box-shadow:0 12px 32px #11182714;border-color:#e7e2d4}
+.spotBody h3{-webkit-line-clamp:2;font-size:1.18rem}
+.spotBody p{-webkit-line-clamp:2}
+.spotFoot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:.5rem}
+.spotFoot .steamDeal{width:100%;min-width:0}
+.spotFoot .detailsBtn{align-self:stretch;border-radius:10px;font-weight:800}
+.bottom{inset-inline:.65rem;bottom:calc(.55rem + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 14px 34px #0003;padding-bottom:0}
+.bottom>*{min-height:54px;font-weight:800}
+.bottom .active{background:#f5c542;color:#1a1400}
+.bottom .active::after{display:none}
+@media(max-width:760px){
+ .hero{padding:1.05rem .95rem .95rem;border-radius:19px}
+ .hero h1{font-size:1.72rem;max-width:16ch}
+ .hero p{font-size:.9rem;line-height:1.7}
+ .spotSlide{grid-template-columns:104px minmax(0,1fr);gap:.75rem;padding:.8rem;min-height:0}
+ .spotImg{height:128px}
+ .spotBody h3{font-size:1.02rem;line-height:1.4}
+ .spotBody p{font-size:.8rem}
+ .spotFoot{grid-template-columns:minmax(0,1fr)}
+ .spotFoot .detailsBtn{min-height:40px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero{animation:ksHeroIn .55s cubic-bezier(.2,.9,.25,1) both}
+ .hero::after{animation:ksGlow 5s ease-in-out infinite alternate}
+ @keyframes ksHeroIn{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
+ @keyframes ksGlow{from{transform:translate(0,0) scale(1);opacity:.75}to{transform:translate(-22px,-14px) scale(1.12);opacity:1}}
+ .spotSlide{animation:ksCardIn .5s cubic-bezier(.2,.9,.25,1) both}
+ @keyframes ksCardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+ .steamPct::after{animation-duration:3.6s}
+}
+@media(prefers-reduced-motion:reduce){.hero,.hero::after,.spotSlide{animation:none!important}}
+.hero>div{min-width:0;max-width:100%}
+.hero h1,.hero p{max-width:100%;overflow-wrap:break-word}
+.heroActions{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.heroActions>*{min-width:0;white-space:nowrap}
+@media(max-width:760px){.hero h1{max-width:100%}.heroActions .btn,.heroActions a{font-size:.92rem;padding-inline:.5rem}}
+
+
+/* Ali 2026-12-24: RTL/LTR correctness layer.
+   Arabic is a true RTL layout and English a true LTR layout: logical
+   start/end everywhere, directional icons mirrored in JSX, mixed
+   Arabic/Latin product text isolated so prices, percentages, codes
+   and Latin names cannot jump across a line. */
+html[dir="rtl"] body,html[dir="ltr"] body{text-align:start}
+:where(h1,h2,h3,h4,p,li,dt,dd,summary,label,button,a,.badge,.tagChips>span,.compareRow>span,.notifCard b,.crumbs,.facts dd,.detailCard p){unicode-bidi:plaintext}
+:where(.info,.popCard,.spotBody,.productPage,.notifCard,.compareRow,.detailCard,.facts,.badges,.entryCard,.giftCard,.relatedCard){text-align:start}
+input:not([type="checkbox"]),textarea{text-align:start}
+select{text-align:start;padding-inline:.7rem 2rem}
+bdi,.priceBlock,.oldPrice,.steamPct,.deviceCode bdi,.bellBadge{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.steamDeal{direction:inherit}
+.steamPrices{text-align:end}
+.steamPct{direction:ltr}
+.crumbSep{display:inline-block;unicode-bidi:isolate}
+.spotTrack,.popTrack,.quickCats,.cats,.subChips,.trust{direction:inherit;scroll-padding-inline:.5rem;overscroll-behavior-inline:contain}
+header{padding-inline:max(1rem,env(safe-area-inset-left),env(safe-area-inset-right))}
+footer{padding-inline:max(1rem,calc((100% - 1180px)/2),env(safe-area-inset-left),env(safe-area-inset-right))}
+html[dir="rtl"] .badges .badge.combined{box-shadow:inset -3px 0 0 hsl(var(--icon-hue) 78% 52%/.75)}
+html[dir="rtl"] .hero::after{inset:auto auto -55% -18%}
+html[dir="rtl"] .bg{background:radial-gradient(circle at 15% -10%,#3a2d0c 0,transparent 34%),linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:auto,44px 44px,44px 44px}
+@media(prefers-reduced-motion:no-preference){
+ html[dir="rtl"] .steamPct::after{transform:translateX(130%) skewX(12deg);animation-name:ksDealShineRtl}
+ @keyframes ksDealShineRtl{0%,72%{transform:translateX(130%) skewX(12deg)}88%,100%{transform:translateX(-130%) skewX(12deg)}}
+ html[dir="rtl"] .skeleton::after{transform:translateX(100%);animation-name:ks-shimmer-rtl}
+ @keyframes ks-shimmer-rtl{to{transform:translateX(-100%)}}
+}
+
+/* 2026-12-24 Ali: design v3 — professional storefront, replaces v2 dark hero.
+   Light calm surface, gold as accent only, no gradient blob, no clipped chips,
+   spotlight image uncropped with price visible, quiet cards and bottom nav. */
+.hero{margin-top:.6rem;padding:1.15rem 1.1rem 1rem;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:18px;background:var(--panel);color:var(--text);box-shadow:0 6px 24px #141b2a0d}
+.hero::after{display:none}
+.hero .eyebrow{display:block;background:none;border:0;border-radius:0;padding:0;color:var(--gold2,#9a6b00);font-size:.8rem;font-weight:800;letter-spacing:.01em}
+.hero h1{color:var(--text);font-size:clamp(1.5rem,5.6vw,2.6rem);line-height:1.35;margin:.45rem 0 .4rem;max-width:22ch;font-weight:900}
+.hero p{color:var(--muted);font-size:.93rem;line-height:1.75;margin:0;max-width:46rem}
+.heroActions{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:.85rem}
+.heroActions .btn{min-height:48px;border-radius:12px;background:var(--gold);color:#1a1400;font-weight:900;border:1px solid var(--gold2,#c9971f)}
+.heroActions a{min-height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--panel);color:var(--text);border:1px solid var(--line);font-weight:800}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;overflow:visible;margin-top:.7rem;padding:0}
+.trust>*{flex:none;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:.42rem .6rem;font-size:.78rem;font-weight:700;white-space:normal;text-align:center;line-height:1.45}
+.spotlight{margin-top:1.1rem}
+.spotHead h2{font-size:1.15rem;margin:0}
+.spotSlide{border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 6px 24px #141b2a0d;padding:.9rem;gap:.9rem;align-items:start;min-height:0}
+.spotImg{width:100%;height:150px;object-fit:contain;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+.spotCat{background:transparent;border:1px solid var(--line);color:var(--muted);font-size:.75rem}
+.spotBody h3{font-size:1.12rem;line-height:1.4;margin:.45rem 0 .25rem;-webkit-line-clamp:2}
+.spotBody p{font-size:.86rem;line-height:1.65;color:var(--muted);-webkit-line-clamp:2;margin:0 0 .55rem}
+.spotFoot{display:flex;gap:.5rem;align-items:stretch}
+.spotFoot .steamDeal{flex:1 1 auto;width:auto}
+.spotFoot .detailsBtn{flex:0 0 auto;border-radius:10px;font-weight:800;padding-inline:.9rem}
+.row,.popCard,.relatedCard,.catCard,.giftCard{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 14px #141b2a08}
+.popCard img,.row .thumb{background:transparent;border:0;box-shadow:none;object-fit:contain}
+.bottom{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 28px #141b2a1f}
+.bottom .active{background:transparent;color:var(--text);box-shadow:inset 0 -3px 0 var(--gold)}
+.bottom .active::after{display:block;background:var(--gold)}
+html[data-theme="dark"] .hero,html[data-theme="dark"] .spotSlide,html[data-theme="dark"] .row,html[data-theme="dark"] .popCard{box-shadow:none}
+html[data-theme="dark"] .hero .eyebrow{color:var(--gold)}
+@media(max-width:760px){
+ .hero{padding:1rem .9rem .9rem;border-radius:16px}
+ .hero h1{font-size:1.42rem;max-width:100%}
+ .hero p{font-size:.88rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .spotSlide{grid-template-columns:96px minmax(0,1fr);gap:.75rem;padding:.8rem}
+ .spotImg{height:96px}
+ .spotBody h3{font-size:1rem}
+ .spotBody p{font-size:.8rem}
+ .spotFoot{grid-column:1/-1}
+ .spotFoot .detailsBtn{min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero{animation:ksRiseSoft .45s ease-out both}
+ .spotSlide{animation:ksRiseSoft .45s ease-out both}
+}
+/* design v3 header: brand name never clipped on mobile */
+.brand{flex:0 0 auto;min-width:0}
+.brandName{white-space:nowrap}
+.tools{min-width:0}
+@media(max-width:760px){
+ header{gap:.4rem}
+ .brand{gap:.35rem;font-size:.95rem}
+ .brand img{width:32px;height:32px}
+ .tools{gap:.3rem}
+ .tools button{padding:.35rem .5rem;font-size:.82rem;white-space:nowrap}
+}
+
+/* Ali 2026-12-24: no empty red space after «اطلب».
+   The cart segment is exactly as wide as its label; any spare strip
+   width belongs to the price segment, never to the order button. */
+.steamDeal .steamPrices{flex:1 1 auto;min-width:0}
+.steamDeal .steamCart{flex:0 0 auto;width:auto;padding-inline:.65rem}
+.buy .steamCart,.popCard .steamCart{padding-inline:.5rem}
+.steamDeal.large .steamCart{padding-inline:1rem}
+
+/* Ali 2026-12-24: hovering/focusing the price turns that same price
+   segment into the order action. The whole strip is one bot link, so
+   touch/keyboard users get the same destination without a second,
+   always-visible order segment or any layout shift. */
+.steamDeal{color:inherit;text-decoration:none;cursor:pointer;min-height:44px}
+.steamDeal:hover{color:inherit;text-decoration:none}
+.steamDeal:focus-visible{outline:3px solid var(--deal-ring,var(--gold));outline-offset:2px}
+.steamPrices{position:relative;display:block;overflow:hidden;flex:1 1 auto;min-inline-size:7.5rem;padding:0}
+.steamPriceValues{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:.25rem .55rem;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.85,.3,1)}
+.steamOrder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-inline:.45rem;background:linear-gradient(180deg,hsl(var(--deal-hue) var(--deal-sat) var(--deal-l)),hsl(var(--deal-hue) var(--deal-sat) var(--deal-l2)));color:#fff;font-weight:900;font-size:.92rem;line-height:1;white-space:nowrap;opacity:0;transform:translateY(105%);transition:opacity .18s ease,transform .22s cubic-bezier(.2,.85,.3,1);pointer-events:none}
+.steamDeal.large .steamPrices{min-inline-size:9.5rem}
+.steamDeal.large .steamPriceValues{min-height:54px;padding:.35rem .8rem}
+.steamDeal.large .steamOrder{font-size:1.05rem}
+.buy .steamPrices,.popCard .steamPrices{flex:1 1 auto;min-inline-size:5.6rem;padding:0}
+.buy .steamPriceValues,.popCard .steamPriceValues{padding:.18rem .3rem}
+.spotFoot .steamPrices{padding:0}
+.spotFoot .steamPriceValues{padding:.2rem .4rem}
+@media(min-width:761px){.buy .steamPrices{min-inline-size:7.5rem}}
+@media(max-width:760px){.spotFoot .steamPrices{min-inline-size:5.6rem}}
+@media(hover:hover) and (pointer:fine){
+ .steamDeal:hover .steamPriceValues{opacity:0;transform:translateY(-105%)}
+ .steamDeal:hover .steamOrder{opacity:1;transform:none}
+}
+.steamDeal:focus-visible .steamPriceValues,.steamDeal:active .steamPriceValues{opacity:0;transform:translateY(-105%)}
+.steamDeal:focus-visible .steamOrder,.steamDeal:active .steamOrder{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+ .steamPriceValues,.steamOrder{transition:none!important}
+}
+
+/* Ali 2026-12-24: Eneba-style confirmed-purchase notice + price notices
+   only for new products / actual selling-price changes. Compact card in
+   the inline-start corner (mirrors correctly in RTL/LTR), product image,
+   current price and Buy now. No customer/location/time detail. */
+.notifRule{margin:.25rem 0 1rem;color:var(--muted);line-height:1.7}
+.notifGroup{margin-top:1.1rem}
+.notifGroup>h3{margin:0 0 .6rem;font-size:1rem}
+.purchaseToast{width:min(360px,calc(100vw - 1.5rem));padding:.7rem;border-radius:16px;overflow:hidden}
+.purchaseToast::after{content:"";position:absolute;inset-inline:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--gold),hsl(var(--deal-hue) var(--deal-sat) var(--deal-l)));transform-origin:inline-start}
+.purchaseHead{width:100%;display:flex;align-items:center;gap:.7rem;padding:0;padding-inline-end:2rem;background:none;border:0;color:inherit;text-align:start;cursor:pointer;font:inherit}
+.purchaseHead img,.purchaseIcon{width:56px;height:56px;flex:0 0 56px}
+.purchaseHead small{color:hsl(var(--deal-hue) var(--deal-sat) var(--deal-note-l));font-size:.78rem}
+.purchaseHead b{font-size:.95rem}
+.purchasePrice{display:block;margin-top:.15rem;font-weight:900;color:hsl(var(--deal-hue) var(--deal-sat) var(--deal-note-l))}
+.purchaseBuy{min-height:42px;margin-top:.65rem;border-radius:10px}
+@media(max-width:760px){.purchaseToast{inset-inline:.75rem auto;width:min(340px,calc(100vw - 1.5rem));bottom:calc(68px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:no-preference){
+ .purchaseToast{animation:purchaseIn .38s cubic-bezier(.2,1.15,.35,1) both}
+ .purchaseToast::after{animation:purchaseProgress 10s linear both}
+ @keyframes purchaseProgress{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+}
+@media(prefers-reduced-motion:reduce){.purchaseToast,.purchaseToast::after{animation:none!important}}
+
+/* Ali 2026-12-24: fix notifications + products.
+   Notification cards show the product image, keep title/price readable,
+   and product price strips no longer stretch into a huge empty black
+   block or squeeze the currency word against the number. */
+.notifCard{align-items:center;min-height:84px}
+.notifCard:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.notifImg{width:64px;height:64px;flex:0 0 64px;object-fit:contain;border-radius:12px}
+.notifText{min-width:0;flex:1 1 auto}
+.notifText b{display:block;line-height:1.45;overflow-wrap:anywhere}
+.notifText p{color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
+.steamDeal{width:fit-content;max-width:100%}
+.steamDeal .steamPrices{flex:0 1 auto}
+.steamPriceValues{align-items:flex-start;text-align:start}
+.steamPriceValues>s,.steamPriceValues>bdi{display:inline-flex;align-items:baseline;gap:.28rem;white-space:nowrap}
+.steamDeal.large{width:min(100%,22rem)}
+.buy .steamDeal,.popCard .steamDeal,.spotFoot .steamDeal{width:fit-content;max-width:100%}
+@media(max-width:760px){
+ .notifCard{gap:10px;padding:12px}
+ .notifImg{width:56px;height:56px;flex-basis:56px}
+ .steamDeal.large{width:min(100%,20rem)}
+}
+/* 320px header: tools (bell/theme/language/install) must never clip off-screen */
+@media(max-width:760px){.tools{flex-wrap:wrap;justify-content:flex-end}}
+@media(max-width:430px){
+ header{gap:.3rem;padding-inline:.45rem}
+ .brand{gap:.3rem}
+ .brand img{width:28px;height:28px}
+ .brandName{font-size:.9rem}
+ .tools{flex-wrap:wrap;justify-content:flex-end;gap:.25rem}
+ .tools button{padding:.3rem .42rem;font-size:.82rem;white-space:nowrap}
+}
+.notifPrice{flex:0 0 auto;white-space:nowrap;font-size:1rem;color:#b91c1c;background:#fff1f2;border:1px solid #fecdd3;border-radius:999px;padding:.35rem .6rem}
+html[data-theme="dark"] .notifPrice{background:#3b1116;border-color:#7f1d1d;color:#fecdd3}
+.steamDeal.large{width:fit-content;max-width:100%}
+.steamDeal.large .steamPrices{min-inline-size:7.25rem}
+.steamPriceValues>s,.steamPriceValues>bdi{gap:.45rem;unicode-bidi:isolate}
+@media(max-width:760px){.steamDeal.large{width:fit-content;max-width:100%}.notifPrice{font-size:.9rem;padding:.3rem .5rem}}
+.steamDeal.large .steamPrices{min-inline-size:8.75rem}
+.steamDeal.large .steamPriceValues{padding-inline:.6rem}
+.steamPriceValues>s,.steamPriceValues>bdi{flex:none;gap:.35rem}
+.buy .steamPrices,.popCard .steamPrices{min-inline-size:6.75rem}
+.steamPriceValues .priceNum{direction:ltr;unicode-bidi:isolate}
+.steamPriceValues .curWord{margin-inline-start:.15rem}
+
+
+/* Ali 2026-12-24: no dedicated notifications page — bell popover + purchase toast only. */
+.notifBackdrop{position:fixed;inset:0;z-index:70;width:100%;height:100%;min-height:0;padding:0;background:transparent;border:0;border-radius:0;cursor:default}
+.notifPanel{position:fixed;z-index:71;top:calc(var(--header-h,72px) + 8px + env(safe-area-inset-top));inset-inline-end:max(1rem,env(safe-area-inset-right));width:min(400px,calc(100vw - 1rem));max-height:min(72dvh,640px);overflow:auto;overscroll-behavior:contain;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 64px #0004;padding:1rem;text-align:start}
+.notifPanelHead{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.notifPanelHead h2{margin:0;font-size:1.08rem;line-height:1.4}
+.notifPanelActions{display:flex;align-items:center;gap:.4rem;flex:none}
+.notifPanelActions .seeAll{white-space:nowrap}
+.notifClose{width:40px;height:40px;min-height:40px;padding:0;border-radius:999px;font-size:1.35rem;line-height:1}
+.notifPanel .notifRule{margin:.45rem 0 .8rem;font-size:.9rem}
+.notifPanel .notifGroup{margin-top:.9rem}
+.notifPanel .notifCard{min-height:72px;padding:.7rem;gap:.7rem;border-radius:14px;background:var(--panel2);border-color:var(--line)}
+.notifPanel .notifImg{width:48px;height:48px;flex-basis:48px}
+.notifPanel .notifText b{font-size:.94rem}
+.notifPanel .notifText p{font-size:.86rem}
+.notifPanel .notifPrice{font-size:.82rem;padding:.25rem .45rem}
+.notifEmpty{color:var(--muted);margin:.8rem 0}
+.notifPanel .shareNote{margin:.9rem 0 0;font-size:.88rem;line-height:1.6}
+@media(max-width:760px){.notifPanel{top:calc(var(--header-h,78px) + 8px + env(safe-area-inset-top));inset-inline:.5rem;width:auto;max-height:calc(100dvh - 132px);padding:.85rem}.notifPanel .notifCard{padding:.65rem}.notifPanel .notifImg{width:44px;height:44px;flex-basis:44px}}
+@media(prefers-reduced-motion:no-preference){.notifPanel{animation:notifPanelIn .22s ease-out both;transform-origin:top center}@keyframes notifPanelIn{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:none}}}
+@media(prefers-reduced-motion:reduce){.notifPanel{animation:none!important}}
+
+
+/* Ali 2026-12-24 correction: price/discount segment opens the product
+   page; only the explicit Order segment opens the bot. No hover swap
+   that makes the price look like the order action. */
+.steamDeal{cursor:default}
+.steamPriceButton{display:flex;align-items:stretch;flex:0 1 auto;min-width:0;min-height:44px;padding:0;border:0;border-radius:0;background:transparent;color:inherit;cursor:pointer;text-align:inherit}
+.steamPriceButton:hover .steamPrices{filter:brightness(1.18)}
+.steamPriceButton:active .steamPrices{filter:brightness(1.28)}
+.steamPrices{position:static;overflow:visible;flex:0 1 auto;min-inline-size:0}
+.steamPriceValues{opacity:1!important;transform:none!important;transition:none}
+.steamCart{flex:0 0 auto;width:auto;min-width:0;padding-inline:.65rem;background:linear-gradient(180deg,hsl(var(--deal-hue) var(--deal-sat) var(--deal-l)),hsl(var(--deal-hue) var(--deal-sat) var(--deal-l2)));color:#fff}
+.steamCart:hover,.steamCart:active{filter:brightness(1.12);color:#fff;text-decoration:none}
+.steamDeal.large .steamCart{flex:0 0 auto;padding-inline:1rem}
+.buy .steamCart,.popCard .steamCart,.spotFoot .steamCart{flex:0 0 auto}
+.buy .steamPrices,.popCard .steamPrices,.spotFoot .steamPrices{min-inline-size:0}
+.steamPriceButton:focus-visible,.steamCart:focus-visible{outline:3px solid var(--deal-ring,var(--gold));outline-offset:-3px;position:relative;z-index:1}
+.priceButton{border:0;background:transparent;color:inherit;cursor:pointer;padding:.2rem .1rem;min-height:44px;text-align:inherit}
+.priceButton:hover{text-decoration:underline;text-underline-offset:3px}
+.priceButton:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:430px){
+ .buy .steamCart,.popCard .steamCart{padding-inline:.32rem}
+ .buy .steamPriceValues,.popCard .steamPriceValues{padding-inline:.28rem}
+}
+@media(max-width:360px){
+ .buy .steamPct,.popCard .steamPct{font-size:.76rem;padding-inline:.2rem}
+ .buy .steamCart,.popCard .steamCart{font-size:.68rem;padding-inline:.22rem}
+ .buy .steamPriceValues,.popCard .steamPriceValues{padding-inline:.2rem}
+}
+.productPage .steamDeal{width:fit-content;max-width:100%;flex-wrap:nowrap}
+.steamDeal.large .steamPrices{min-inline-size:0}
+.steamDeal.large .steamCart{padding-inline:.75rem}
+
+/* Ali 2026-12-24: price card repair. The black price segment — not an
+   empty gap and not the order button — absorbs spare strip width, and
+   «جنيه» always stays on the same line as its number. */
+.steamDeal{width:100%;max-width:100%}
+.spotFoot .steamDeal{flex:1 1 auto;width:auto}
+.buy .steamDeal,.popCard .steamDeal{width:100%}
+.steamPriceButton{flex:1 1 auto;min-width:0}
+.steamPrices{flex:1 1 auto;min-inline-size:0}
+.steamPriceValues{align-items:center;text-align:center}
+.steamPriceValues>s,.steamPriceValues>bdi{display:flex;flex-wrap:nowrap;align-items:baseline;justify-content:center;gap:.3rem;width:max-content;max-width:100%;white-space:nowrap}
+.steamPriceValues .priceNum,.steamPriceValues .curWord{flex:none;white-space:nowrap}
+.steamCart{flex:0 0 auto}
+.steamDeal.large{width:min(100%,22rem)}
+.productPage .steamDeal{width:min(100%,22rem)}
+@media(max-width:760px){
+ .buy .steamPct,.popCard .steamPct{font-size:.88rem;padding-inline:.28rem}
+ .buy .steamPrices s,.popCard .steamPrices s{font-size:.6rem}
+ .buy .steamPrices bdi,.popCard .steamPrices bdi{font-size:.8rem}
+ .buy .steamCart,.popCard .steamCart{font-size:.78rem;padding-inline:.38rem}
+ .spotFoot .steamPrices bdi{font-size:.95rem}
+}
+@media(max-width:380px){
+ .buy .curWord,.popCard .curWord{display:inline}
+ .buy .steamPct,.popCard .steamPct{font-size:.78rem;padding-inline:.2rem}
+ .buy .steamPrices bdi,.popCard .steamPrices bdi{font-size:.72rem}
+ .buy .steamCart,.popCard .steamCart{font-size:.7rem;padding-inline:.26rem}
+}
+
+/* Ali 2026-12-24 screenshot: header install button + Dynamic Island
+   count must never clip. The install button only exists after
+   beforeinstallprompt, so the tools column must be allowed to shrink
+   and wrap inside the remaining header width instead of growing the
+   grid track off-screen. When it wraps to a second row, --header-h
+   grows with it so the sticky island/notification panel stay clear. */
+header{grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto);max-width:100vw}
+header .tools{min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
+header .tools button{flex:0 1 auto;max-width:100%}
+.island{width:fit-content;max-width:calc(100vw - 16px);margin-inline:auto;overflow:visible}
+.islandPill{width:100%;max-width:100%;box-sizing:border-box;justify-content:center}
+.islandPill b,.islandPill span{flex:0 0 auto;white-space:nowrap;overflow:visible;text-overflow:clip}
+@media(max-width:760px){
+ header{grid-template-columns:auto minmax(0,1fr)}
+ header .tools{justify-self:stretch;justify-content:flex-end}
+ :root{--header-h:64px}
+}
+@media(max-width:560px){
+ header{gap:.35rem;padding-inline:.55rem}
+ .brand{gap:.35rem}.brand img{width:32px;height:32px;flex-basis:32px}.brandName{font-size:.95rem}
+ header .tools{gap:.28rem}
+ header .tools button{font-size:.78rem;padding:.3rem .48rem;min-height:38px}
+ .islandPill{gap:.45rem;padding-inline:.8rem;font-size:.88rem}
+}
+@media(max-width:360px){
+ .brandName{font-size:.88rem}
+ header .tools button{font-size:.74rem;padding-inline:.4rem}
+ .islandPill{font-size:.82rem;padding-inline:.65rem}
+}
+.steamDeal .steamPrices,.buy .steamPrices,.popCard .steamPrices,.spotFoot .steamPrices{flex:1 1 auto;min-inline-size:0}
+.steamDeal .steamPriceButton{flex:1 1 auto;min-width:0}
+.buy .steamDeal .steamPriceButton,.popCard .steamDeal .steamPriceButton,.spotFoot .steamDeal .steamPriceButton{padding:0}
+
+@media(max-width:430px){
+ :root{--header-h:112px}
+ header{grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "tools";row-gap:.3rem}
+ header .brand{grid-area:brand;justify-self:start}
+ header .tools{grid-area:tools;justify-self:stretch;justify-content:flex-end}
+}
+
+/* 2026-12-24 rest-of-website audit fixes (all pages, ar/en, light/dark).
+   Desktop hero fills its card; mobile header is one compact row even with
+   Install; counts stay visible; badges wrap instead of ellipsising;
+   placeholder tiles are quiet; bottom-nav underline stays inside its tab. */
+.hero{display:block}
+.hero .eyebrow{background:none}
+@media(min-width:761px){.heroActions,.trust{max-width:760px}}
+.giftNote{display:inline}
+.spotHead{flex-wrap:wrap;gap:.35rem .75rem}
+@media(max-width:760px){.giftNote{display:inline;font-size:.82rem}}
+.badges .badge.combined{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.5;text-align:center}
+.tagChips span{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:.32rem .65rem;font-weight:700}
+html[data-theme="dark"] .tagChips span{background:#1c2432;color:#f4f1e8;border-color:#334155}
+.productPage .backBtn{align-self:flex-start;width:auto;min-width:0;padding:.5rem 1.1rem}
+.discountLines{display:grid;gap:.35rem;line-height:1.8}
+.bottom .active{box-shadow:none;position:relative}
+.bottom .active::after{content:"";position:absolute;bottom:4px;inset-inline:22%;width:auto;height:3px;margin:0;border-radius:999px;background:var(--gold)}
+.tile,.popTile,.sheetTile{background:transparent;border:0;box-shadow:none;color:var(--muted)}
+.tile b{color:var(--gold2)}
+html[data-theme="dark"] .tile,html[data-theme="dark"] .popTile,html[data-theme="dark"] .sheetTile{background:transparent;color:var(--muted)}
+.how ol{list-style:none;counter-reset:ksStep;padding:0;margin:.6rem 0;display:grid;gap:.7rem}
+.how ol li{counter-increment:ksStep;position:relative;padding-inline-start:2.5rem;line-height:1.8}
+.how ol li::before{content:counter(ksStep);position:absolute;inset-inline-start:0;top:.15rem;width:1.8rem;height:1.8rem;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:#1a1400;font-weight:900;font-size:.9rem}
+.payGrid article{display:grid;align-content:start;gap:.35rem;min-height:0}
+.payGrid article h3{margin:0;text-align:start}
+.payGrid article p{margin:0;line-height:1.7}
+.notifCount{display:inline-flex;align-items:center;margin-inline-start:.45rem;background:#c81e1e;color:#fff;border-radius:999px;padding:.12rem .55rem;font-size:.78rem;font-weight:900;white-space:nowrap;vertical-align:middle}
+.notifPanelHead{flex-wrap:wrap}
+.notifPanel{top:calc(var(--header-h,66px) + 46px)}
+.subChips{scroll-padding-inline:.5rem}
+@media(max-width:760px){
+ :root{--header-h:58px}
+ header{grid-template-columns:auto minmax(0,1fr);grid-template-areas:none;row-gap:0;min-height:58px;padding:.35rem .55rem;gap:.4rem}
+ header .brand{grid-area:auto;justify-self:start;gap:.35rem}
+ header .tools{grid-area:auto;justify-self:end;flex-wrap:nowrap;gap:.28rem}
+ header .tools button{font-size:.8rem;padding:.32rem .5rem;min-height:40px}
+ .brand img{width:30px;height:30px;flex-basis:30px}
+ .brandName{font-size:.94rem}
+ .toolLabel{display:none}
+ .notifPanel{top:calc(var(--header-h,58px) + 46px);max-height:calc(100dvh - 190px)}
+}
+@media(max-width:360px){
+ .brandName{font-size:.86rem}
+ .brand img{width:27px;height:27px;flex-basis:27px}
+ header .tools{gap:.22rem}
+ header .tools button{font-size:.75rem;padding-inline:.4rem}
+}
+
+.hero{max-width:none}
+html[data-theme="dark"] .hero .eyebrow{background:transparent;border:0}
+.notifPanelActions{margin-inline-start:auto}
+.sectionHead p{font-size:.92rem}
+
+/* Ali 2026-12-24 mobile whole-site repair: duplication, gaps, wrong/
+   clipped text, broken card beside the logo, page moving right-left.
+   One compact first screen: short topbar, one-row header with the full
+   Install label, island without the repeated shop name, short hero.
+   Horizontal scrollers contain their overscroll so a swipe on a row
+   never drags the whole page sideways. */
+html,body{overflow-x:clip;overscroll-behavior-x:none;max-width:100%}
+body{width:100%}
+.app{overflow-x:clip;max-width:100%}
+img,video{max-width:100%}
+.spotTrack,.popTrack,.cats,.subChips,.quickCats,.trust,.compareTable{overscroll-behavior-inline:contain;scrollbar-width:none}
+.spotTrack::-webkit-scrollbar,.popTrack::-webkit-scrollbar,.cats::-webkit-scrollbar,.subChips::-webkit-scrollbar,.quickCats::-webkit-scrollbar,.trust::-webkit-scrollbar{display:none}
+.topbar{text-align:center;line-height:1.45}
+header .installBtn{white-space:nowrap}
+header .langBtn{min-width:44px;font-weight:800}
+.bottom{box-sizing:border-box;max-width:calc(100% - 1rem)}
+.purchaseToast{box-sizing:border-box}
+@media(max-width:760px){
+ .topbar{font-size:.8rem;padding:.4rem .6rem}
+ header{min-height:56px;padding:.35rem .55rem;gap:.4rem}
+ .brand{gap:.35rem}.brand img{width:30px;height:30px;flex-basis:30px}.brandName{font-size:.94rem}
+ header .tools{gap:.25rem;flex-wrap:nowrap}
+ header .tools button{min-height:40px;padding:.3rem .45rem;font-size:.8rem}
+ header .installBtn{padding-inline:.55rem;font-size:.8rem}
+ main{width:calc(100% - 1rem)}
+ .island{margin-top:.45rem}
+ .islandPill{gap:.45rem;padding:.35rem .85rem;font-size:.86rem;min-height:40px}
+ .hero{margin-top:.55rem;padding:.95rem .9rem .85rem;border-radius:16px}
+ .hero .eyebrow{margin:0;font-size:.84rem;line-height:1.5}
+ .hero h1{font-size:1.48rem;line-height:1.45;margin:.35rem 0}
+ .hero p{margin:.4rem 0;font-size:.95rem;line-height:1.7}
+ .heroActions{margin-top:.7rem;gap:.5rem}
+ .heroActions>*{flex:1 1 0;text-align:center;justify-content:center}
+ .trust{margin-top:.65rem;gap:.45rem;flex-wrap:wrap;overflow:visible}
+ .trust>*{white-space:normal;text-align:center;line-height:1.5;padding:.35rem .6rem}
+ .spotlight,.popular,.catGrid,.gifts,.catalog,.how,.account{margin-top:1rem}
+ .spotHead{margin-bottom:.5rem}
+ .sectionHead p{margin:.3rem 0;line-height:1.6}
+ .bottom{inset-inline:.5rem;bottom:calc(.5rem + env(safe-area-inset-bottom))}
+ .purchaseToast{inset-inline:.5rem auto;width:calc(100% - 1rem);max-width:340px}
+ .notifPanel{inset-inline:.5rem;width:auto}
+ footer{padding-bottom:5.5rem}
+}
+@media(max-width:360px){
+ .brandName{font-size:.86rem}
+ .brand img{width:27px;height:27px;flex-basis:27px}
+ header .tools{gap:.2rem}
+ header .tools button{padding-inline:.38rem;font-size:.76rem}
+ header .installBtn{padding-inline:.45rem}
+ .hero h1{font-size:1.32rem}
+}
+@media(max-width:360px){
+ header{padding-inline:.4rem;gap:.3rem}
+ .brand{gap:.28rem}.brand img{width:24px;height:24px;flex-basis:24px}.brandName{font-size:.78rem}
+ header .tools{gap:.2rem}
+ header .tools button{min-height:38px;padding:.28rem .38rem;font-size:.74rem}
+ header .langBtn{min-width:38px}
+ header .installBtn{padding-inline:.42rem;font-size:.74rem}
+}
+
+/* Ali 2026-12-24 22:36: price cards were still cramped/unreadable.
+   Mobile product cards now use two clear rows: discount + old/new price,
+   then a full-width Order button. Currency is shown once, beside the
+   final price; the old price is number-only and struck through. */
+@media(max-width:760px){
+ .buy .steamDeal,.popCard .steamDeal{flex-direction:column;align-items:stretch;width:100%;overflow:hidden}
+ .buy .steamPriceButton,.popCard .steamPriceButton{width:100%;min-height:54px;align-items:stretch}
+ .buy .steamPct,.popCard .steamPct{flex:0 0 52px;display:grid;place-items:center;font-size:1rem;padding-inline:.25rem}
+ .buy .steamPrices,.popCard .steamPrices{display:flex;align-items:center;justify-content:center;min-height:54px;padding-inline:.35rem}
+ .buy .steamPriceValues,.popCard .steamPriceValues{display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:.45rem;width:100%}
+ .buy .steamPriceValues>s,.popCard .steamPriceValues>s{font-size:.78rem;line-height:1.2}
+ .buy .steamPriceValues>s .curWord,.popCard .steamPriceValues>s .curWord{display:none}
+ .buy .steamPriceValues>bdi,.popCard .steamPriceValues>bdi{font-size:1.08rem;line-height:1.2;font-weight:900}
+ .buy .steamCart,.popCard .steamCart{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;font-size:.98rem;padding-inline:.6rem}
+ .buy .cartShort,.popCard .cartShort{display:none}
+ .buy .cartLong,.popCard .cartLong{display:inline}
+ .spotFoot .steamDeal{flex-wrap:wrap}
+ .spotFoot .steamPriceButton{flex:1 1 100%;min-height:54px}
+ .spotFoot .steamPct{flex:0 0 56px;display:grid;place-items:center;font-size:1rem}
+ .spotFoot .steamPrices{display:flex;align-items:center;justify-content:center;min-height:54px}
+ .spotFoot .steamPriceValues{display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:.5rem}
+ .spotFoot .steamPriceValues>s{font-size:.82rem}
+ .spotFoot .steamPriceValues>s .curWord{display:none}
+ .spotFoot .steamPriceValues>bdi{font-size:1.18rem;font-weight:900}
+ .spotFoot .steamCart{flex:1 1 100%;min-height:46px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+}
+@media(max-width:360px){
+ .buy .steamPct,.popCard .steamPct{flex-basis:46px;font-size:.92rem}
+ .buy .steamPriceValues,.popCard .steamPriceValues{gap:.32rem}
+ .buy .steamPriceValues>s,.popCard .steamPriceValues>s{font-size:.72rem}
+ .buy .steamPriceValues>bdi,.popCard .steamPriceValues>bdi{font-size:.98rem}
+}
+@media(max-width:760px){
+ .buy .steamPrices,.popCard .steamPrices,.spotFoot .steamPrices{padding-inline:.65rem;overflow:hidden}
+ .buy .steamPriceValues,.popCard .steamPriceValues,.spotFoot .steamPriceValues{width:auto;max-width:100%;gap:.55rem}
+ .buy .steamPriceValues>bdi,.popCard .steamPriceValues>bdi,.spotFoot .steamPriceValues>bdi{display:flex;align-items:baseline;gap:.3rem;white-space:nowrap}
+ .buy .steamPriceValues>s,.popCard .steamPriceValues>s,.spotFoot .steamPriceValues>s{white-space:nowrap;opacity:.82}
+}
+@media(max-width:760px){
+ .buy .steamPct,.popCard .steamPct{flex-basis:44px;font-size:.9rem}
+ .buy .steamPrices,.popCard .steamPrices{padding-inline:.35rem}
+ .buy .steamPriceValues,.popCard .steamPriceValues{gap:.38rem}
+ .buy .steamPriceValues>s,.popCard .steamPriceValues>s{font-size:.7rem}
+ .buy .steamPriceValues>bdi,.popCard .steamPriceValues>bdi{font-size:1rem;gap:.22rem}
+ .buy .curWord,.popCard .curWord{font-size:.72rem;font-weight:800}
+}
+/* Spotlight price bar must stay compact on desktop too: no stretched
+   black segment with old/new prices pulled apart. */
+.spotFoot .steamDeal{width:fit-content;max-width:min(100%,26rem)}
+.spotFoot .steamPriceButton{flex:0 1 auto}
+.spotFoot .steamPrices{flex:0 1 auto;padding-inline:.7rem}
+.spotFoot .steamPriceValues{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05rem}
+.spotFoot .steamCart{flex:0 0 auto}
+.steamDeal{gap:0}
+.spotFoot .steamDeal{flex:0 1 auto}
+.spotFoot .steamPrices{flex:0 1 auto}
+
+/* Ali 2026-12-24 22:45: old price above, new price exactly below it,
+   order is the last step. */
+@media(max-width:760px){
+ .buy .steamPriceButton,.popCard .steamPriceButton,.spotFoot .steamPriceButton{min-height:58px}
+ .buy .steamPrices,.popCard .steamPrices,.spotFoot .steamPrices{min-height:58px;padding-inline:.45rem}
+ .buy .steamPriceValues,.popCard .steamPriceValues,.spotFoot .steamPriceValues{flex-direction:column;align-items:center;justify-content:center;gap:.02rem;width:100%}
+ .buy .steamPriceValues>s,.popCard .steamPriceValues>s,.spotFoot .steamPriceValues>s{font-size:.74rem;line-height:1.15}
+ .buy .steamPriceValues>bdi,.popCard .steamPriceValues>bdi,.spotFoot .steamPriceValues>bdi{font-size:1.08rem;line-height:1.15}
+}
+
+/* Gemini before/after review 2026-12-24: keep Ali vertical order, clarify old-price strike, currency spacing, soften frame. */
+@media(max-width:760px){
+ .buy .steamDeal,.popCard .steamDeal,.spotFoot .steamDeal{border-color:rgba(201,162,39,.45);box-shadow:none}
+ .buy .steamPriceValues>s,.popCard .steamPriceValues>s,.spotFoot .steamPriceValues>s{color:#d7dbe0;opacity:1;font-size:.8rem;font-weight:700;text-decoration-thickness:2px;text-decoration-color:#f3f4f6}
+ .buy .steamPriceValues>bdi,.popCard .steamPriceValues>bdi,.spotFoot .steamPriceValues>bdi{gap:.42rem}
+ .buy .steamPriceValues .curWord,.popCard .steamPriceValues .curWord,.spotFoot .steamPriceValues .curWord{font-size:.78em}
+}
+
+/* Gemini re-review: final touch — unmistakable old-price strike + fixed currency spacing. */
+@media(max-width:760px){
+ .buy .steamPriceButton,.popCard .steamPriceButton,.spotFoot .steamPriceButton{min-height:64px}
+ .buy .steamPrices,.popCard .steamPrices,.spotFoot .steamPrices{min-height:64px}
+ .buy .steamPriceValues>s,.popCard .steamPriceValues>s,.spotFoot .steamPriceValues>s{font-size:.86rem;color:#eef1f4;text-decoration-thickness:3px;text-decoration-color:#ff6b6b}
+ .buy .steamPriceValues>bdi,.popCard .steamPriceValues>bdi,.spotFoot .steamPriceValues>bdi{gap:.65rem}
+ .buy .steamPriceValues .curWord,.popCard .steamPriceValues .curWord,.spotFoot .steamPriceValues .curWord{margin-inline-start:.15rem;padding-inline-start:.15rem}
+}
+
+/* Support + clearer ordering (AbuSmra suggestion, 2026-12-24) */
+.supportGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1rem}
+.supportGrid article{border:1px solid var(--line);border-radius:16px;padding:1rem;background:var(--panel);display:grid;align-content:start;gap:.55rem}
+.supportGrid h3,.supportGrid p{margin:0}.supportGrid p{line-height:1.7;color:var(--muted)}
+.supportGrid .btn{justify-self:start;min-height:44px;display:inline-flex;align-items:center}
+.supportCta{margin:1rem 0 0}.supportCta .btn{min-height:48px}
+.supportSafety{border:1px solid #f59e0b;background:#fff8e1;color:#5c4500;border-radius:14px;padding:.9rem 1rem;line-height:1.8}
+html[data-theme="dark"] .supportSafety{background:#2a2110;color:#fde68a}
+@media(max-width:760px){.supportGrid{grid-template-columns:1fr}.supportGrid .btn{width:100%;justify-content:center}.bottom>*{font-size:.82rem;padding-inline:.15rem}}
+@media(max-width:760px){.bottom{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* Gemini re-review fix: five bottom-nav items must never wrap. */
+@media(max-width:760px){
+ .bottom{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:54px;grid-auto-flow:column;flex-wrap:nowrap}
+ .bottom>*{min-width:0;width:100%;height:54px;min-height:54px;padding-inline:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:380px){.bottom>*{font-size:.72rem;padding-inline:0}}
+@media(max-width:340px){.bottom>*{font-size:.67rem;letter-spacing:-.01em}}
+
+/* Ali 2026-12-24 23:33 screenshots: header never clips, island never
+   covers scrolled content, Spotlight price/order full width, popular
+   titles equal height, product image only, old price fully readable. */
+@media(max-width:760px){
+ header{grid-template-columns:auto minmax(0,1fr);gap:.35rem;padding-inline:.5rem}
+ .brand{flex:0 0 auto;min-width:max-content;gap:.32rem}
+ .brand img{width:28px;height:28px;flex-basis:28px}
+ .brandName{font-size:.9rem;letter-spacing:-.03em}
+ header .tools{min-width:0;justify-self:end;gap:.22rem;flex-wrap:nowrap}
+ header .tools button{min-height:38px;padding:.28rem .42rem;font-size:.76rem}
+ header .langBtn{min-width:40px}
+ header .installBtn{padding-inline:.48rem;font-size:.76rem}
+ .island{position:relative;top:auto;z-index:1;margin-top:.45rem}
+ .spotFoot{grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:.45rem;width:100%}
+ .spotFoot .steamDeal{flex-direction:column;align-items:stretch;width:100%;max-width:100%;overflow:hidden}
+ .spotFoot .steamPriceButton{flex:0 0 auto;width:100%;min-height:64px}
+ .spotFoot .steamCart{flex:0 0 auto;width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+ .spotFoot .detailsBtn{width:100%;min-height:44px}
+ .popCard h3{font-size:.9rem;line-height:1.5;min-height:4.5em;-webkit-line-clamp:3;overflow-wrap:break-word;word-break:normal}
+ .popCard small{line-height:1.55;min-height:3.1em}
+}
+@media(max-width:380px){
+ .brand img{width:25px;height:25px;flex-basis:25px}
+ .brandName{font-size:.82rem}
+ header .tools{gap:.16rem}
+ header .tools button{padding-inline:.34rem;font-size:.72rem}
+ header .installBtn{padding-inline:.4rem;font-size:.72rem}
+}
+@media(min-width:761px){.spotFoot{grid-column:2;width:100%}.spotFoot .steamDeal{flex-direction:column;align-items:stretch;width:100%}.spotFoot .steamCart{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center}.spotFoot .detailsBtn{width:100%;min-height:44px}}
+.steamPrices{overflow:visible}
+.steamPriceValues>s{position:relative;text-decoration:none;padding-inline:.18em;white-space:nowrap;overflow:visible}
+.steamPriceValues>s::after{content:"";position:absolute;inset-inline:-.05em;top:54%;height:2px;border-radius:2px;background:#ff6b6b;pointer-events:none}
+img.thumb,.thumb,.popTile,.tile,.popCard img,.spotImg,.relatedCard img,.galThumbs img,.purchaseHead img,.sheetImg,.gallery img{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;outline:0!important;object-fit:contain}
+html[data-theme="light"] img.thumb,html[data-theme="light"] .popCard img,html[data-theme="light"] .spotImg,html[data-theme="light"] .relatedCard img,html[data-theme="light"] .galThumbs img,html[data-theme="light"] .purchaseHead img{mix-blend-mode:multiply}
+section[id],.spotlight,.popular{scroll-margin-top:72px}
+.steamPriceButton{display:flex;align-items:stretch;background:var(--deal-price-bg);border:0;padding:0;overflow:hidden}
+.steamPriceButton .steamPrices{flex:1 1 auto;min-width:0}
+.steamPriceButton .steamPct{flex:0 0 auto;justify-content:center}
+.steamPriceValues{align-items:center;text-align:center}
+.steamPriceValues>bdi{justify-content:center;text-align:center}
+.island{margin-top:.6rem}
+@media(max-width:760px){.island{margin-top:.55rem}}
+.steamPriceValues{width:100%}
+.steamPriceValues>bdi{width:100%;justify-content:center}
+
+/* Gemini reject + Ali bell/refresh 2026-12-24 23:43.
+   Toast compact, price block centred without crowding, no cut card,
+   badge RTL, bell neutral and clear of brand, no refresh jump. */
+html{scrollbar-gutter:stable}
+body{background:var(--bg)}
+header{min-height:56px}
+.island{min-height:48px}
+.islandPill{min-height:48px;min-width:min(240px,72vw);justify-content:center}
+.spotSlide{min-height:340px}
+.popCard{contain-intrinsic-size:auto 430px}
+footer{padding-top:2rem;padding-bottom:calc(7rem + env(safe-area-inset-bottom))}
+.footBrand strong{font-size:1.6rem;letter-spacing:-.02em}
+.purchaseToast{width:min(300px,calc(100vw - 1rem));max-width:300px;padding:.55rem;bottom:calc(74px + env(safe-area-inset-bottom));inset-inline:.5rem auto}
+.purchaseHead{gap:.5rem}
+.purchaseHead img,.purchaseIcon{width:40px;height:40px;flex-basis:40px}
+.purchaseBuy{min-height:40px;padding:.4rem .7rem}
+.badge.combined{unicode-bidi:plaintext}
+.steamPriceButton{width:100%}
+.steamPct{flex:0 0 50px;min-width:50px;padding-inline:.2rem;font-size:.95rem}
+.steamPrices{flex:1 1 auto;min-width:0;padding-inline:.4rem}
+.steamPriceValues{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.steamPriceValues>s,.steamPriceValues>bdi{width:100%;display:flex;align-items:baseline;justify-content:center;gap:.28rem;text-align:center}
+.steamPriceValues>s .curWord{display:none}
+.steamPriceValues>bdi .curWord{margin:0;padding:0;font-size:.72em}
+@media(max-width:760px){
+ header{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.4rem;padding-inline:.55rem}
+ .brand{flex:none;min-width:max-content;position:relative;z-index:2}
+ header .tools{justify-self:end;min-width:0;gap:.25rem;flex-wrap:nowrap}
+ header .tools button{flex:none;min-height:40px}
+ .bellBtn{width:40px;height:40px;padding:0;display:grid;place-items:center;color:var(--text);background:var(--panel);transform:none!important;animation:none!important}
+ .bellBtn .bellIcon{display:block;transform:none!important;animation:none!important}
+ .bellBtn[aria-expanded="true"]{background:var(--panel2);border-color:var(--line);color:var(--text);box-shadow:none}
+ .bellBtn:focus-visible{outline:2px solid var(--muted);outline-offset:1px;box-shadow:none}
+ .bellBtn:active{transform:none!important;background:var(--panel2)}
+ .bellBadge{top:1px;inset-inline-end:1px;min-width:16px;height:16px;font-size:10px}
+ .themeToggle,.langBtn{width:40px;padding-inline:0}
+ header .installBtn{padding-inline:.5rem;font-size:.76rem}
+ .popTrack{padding-inline:.1rem;scroll-padding-inline:.1rem}
+ .popCard{flex:0 0 calc((100% - .7rem)/2);max-width:calc((100% - .7rem)/2)}
+ .spotFoot .steamDeal{width:100%;max-width:100%}
+ .spotFoot .steamPriceButton,.buy .steamPriceButton,.popCard .steamPriceButton{min-height:56px}
+ .spotFoot .steamPrices,.buy .steamPrices,.popCard .steamPrices{min-height:56px}
+ .spotFoot .steamCart,.buy .steamCart,.popCard .steamCart{min-height:46px}
+}
+@media(max-width:380px){
+ .brand{gap:.3rem}.brand img{width:24px;height:24px;flex-basis:24px}.brandName{font-size:.8rem}
+ header .tools{gap:.18rem}.bellBtn,.themeToggle,.langBtn{width:36px;height:40px}
+ header .installBtn{font-size:.7rem;padding-inline:.38rem}
+ .steamPct{flex-basis:46px;min-width:46px;font-size:.88rem}
+}
+.islandPill{min-width:0}
+.steamPriceValues>s,.steamPriceValues>bdi{width:fit-content;max-width:100%}
+.steamPriceValues{align-items:center!important}
+.steamPriceValues>s,.steamPriceValues>bdi{margin-inline:auto}
+@media(max-width:340px){
+ header{padding-inline:.4rem;gap:.25rem}
+ .brand{gap:.25rem}.brand img{width:22px;height:22px;flex-basis:22px}.brandName{font-size:.76rem}
+ header .tools{gap:.15rem}
+ .bellBtn,.themeToggle,.langBtn{width:34px}
+ header .installBtn{font-size:.68rem;padding-inline:.32rem}
+}
+
+/* islandOverlap fix 2026-12-25: on <=760px the island is in normal
+   flow (relative) directly above <main>, under the sticky 56px header.
+   Landing on #catalog with the old 72px scroll-margin scrolled the
+   island exactly underneath the sticky header (island 0..56 = header
+   0..56), so it vanished behind it on 11/22 devices. Reserve header
+   (56) + island (56) + gaps so anchor landing keeps the island fully
+   visible below the header; manual scrolling still passes under it. */
+@media(max-width:760px){
+ section[id],.spotlight,.popular{scroll-margin-top:136px}
+}
