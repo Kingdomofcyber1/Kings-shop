@@ -79,7 +79,7 @@ def publish(dry_run=False):
   if rel not in desired: stage(rel,src_bytes=b'{}')
  # redirects old
  red='<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../website/"><link rel="canonical" href="https://kingdomofcyber1.github.io/Kings-shop/website/"><title>Kings Shop</title><script>location.replace("../website/"+location.search+location.hash)</script></head><body><a href="../website/">Kings Shop</a></body></html>'
- for old in ['website-prototype','website-v2-app']:
+ for old in ['website-prototype','website-v2-app','website-v2']:
   stage(old+'/index.html',src_bytes=red.encode())
  # source/docs (no node_modules/dist/data images bulk? include source)
  for base in ['src','server','python','scripts','tests','docs','cpp','csharp','supabase','public']:
