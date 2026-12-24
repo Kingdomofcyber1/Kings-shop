@@ -122,3 +122,173 @@ footer{color:var(--muted)}footer a{color:#526078}
 /* PageSpeed CLS fix: reserve catalogue space before data renders */
 .catalog{min-height:900px}.rows{min-height:620px}
 @media(max-width:760px){.catalog{min-height:1400px}.rows{min-height:900px}.hero{min-height:420px}}
+
+/* 2026-12-24 Ali phone screenshot: compact 2-column mobile catalogue */
+.info h3,.info p,.info small{unicode-bidi:plaintext;text-align:start}
+@media(max-width:760px){
+ header{flex-wrap:nowrap;padding:.4rem .55rem;gap:.35rem}
+ .brand{font-size:.92rem;gap:.3rem}.brand img{width:26px;height:26px}
+ .tools{order:initial;width:auto;margin-inline-start:auto;gap:.3rem}
+ .tools button{min-height:38px;padding:.25rem .5rem;font-size:.8rem;white-space:nowrap}
+ main{width:calc(100% - .8rem)}
+ .rows{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;min-height:0}
+ .catalog{min-height:0}
+ .row{display:flex;flex-direction:column;gap:.45rem;padding:.55rem;border-radius:14px;min-width:0}
+ .thumb,.mark{width:100%;height:96px;flex:none;border-radius:10px;padding:5px}
+ .mark{display:grid;place-items:center;font-size:2rem}
+ .info{min-width:0;flex:1}
+ .name{align-items:flex-start;gap:.35rem}
+ .dot{margin-top:.45rem}
+ .info h3{font-size:.92rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+ .info p{display:none}
+ .info small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.74rem;line-height:1.45;margin-top:.25rem}
+ .buy{flex-direction:column;align-items:stretch;gap:.45rem;padding-top:.5rem;margin-top:auto}
+ .buy bdi{font-size:1.08rem;line-height:1.2}
+ .buy div{display:grid;grid-template-columns:38px 1fr;gap:.4rem;flex-wrap:nowrap}
+ .buy div button,.buy div a{min-height:40px;padding:.3rem .45rem;font-size:.86rem}
+ .buy .gold.btn{grid-column:1/-1;order:-1;margin:0;width:100%}
+}
+@media(max-width:360px){
+ .rows{gap:.45rem}.row{padding:.45rem}.thumb,.mark{height:82px}
+ .info h3{font-size:.86rem}.tools button{font-size:.74rem;padding-inline:.4rem}
+}
+
+/* Gemini review 2026-12-24: compact filters, 2-line titles, 44px targets */
+.info h3{unicode-bidi:isolate}
+@media(max-width:760px){
+ .filters{grid-template-columns:1fr 1fr;gap:.45rem;padding:.55rem}
+ .filters label{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:.2rem;font-size:.84rem;min-height:0}
+ .filters label:first-child{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
+ .filters select{width:100%;min-height:42px;padding:.35rem .5rem}
+ .thumb,.mark{height:auto;aspect-ratio:4/3}
+ .info h3{-webkit-line-clamp:2;min-height:2.8em}
+ .buy div button,.buy div a{min-height:44px}
+ .info small{color:#475569}
+}
+.btn,.btn:hover{text-decoration:none}
+
+
+/* 2026-12-24 Ali: professional storefront polish */
+:root{--bg:#f5f6f8;--panel:#fff;--panel2:#f3f5f8;--line:#e2e7ef;--text:#141b2a;--muted:#5b6779;--gold:#f5c542;--radius:16px}
+body{font-size:16px;letter-spacing:0}
+.topbar{background:#141b2a;color:#fff;text-align:center;font-size:.82rem;font-weight:650;padding:.42rem 1rem}
+header{padding:.65rem max(1.2rem,calc((100% - 1180px)/2));box-shadow:0 1px 0 var(--line),0 8px 24px #141b2a08}
+.brand{font-size:1.25rem;letter-spacing:-.02em}.brand img{width:38px;height:38px;border-radius:10px}
+header nav{gap:1.4rem;font-weight:650}.tools button{border-radius:999px;padding-inline:.9rem}
+main{width:min(1180px,100% - 2.5rem)}
+.hero{padding:2.6rem 0 1.6rem;gap:2rem}
+.eyebrow{display:inline-flex;background:#fff3cf;color:#7a5200;border:1px solid #f0d47c;border-radius:999px;padding:.25rem .7rem;font-size:.85rem}
+h1{font-size:clamp(2.35rem,5vw,4rem);letter-spacing:-.035em;line-height:1.22;margin:.8rem 0 .6rem}
+.hero p{font-size:1.08rem;max-width:38rem}
+.heroActions a{min-height:50px;border-radius:12px;padding-inline:1.3rem;font-weight:800}
+.trust{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1.2rem}.trust span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.42rem .75rem;color:#344054;font-size:.88rem;font-weight:700}
+.featured{border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:20px;padding:1.4rem;box-shadow:0 18px 45px #141b2a12}
+.featured span{font-size:.82rem;font-weight:800;color:#7a5200;text-transform:uppercase;letter-spacing:.04em}
+.catalog{padding:1.4rem 0 3rem}.sectionHead{align-items:center;margin-bottom:.4rem}.sectionHead h2{font-size:1.8rem;letter-spacing:-.025em;margin:.2rem 0}
+.search{min-width:min(420px,100%)}.search span{font-weight:750}.search input{border-radius:14px;padding:.9rem 1rem;box-shadow:0 2px 10px #141b2a08}
+.cats{gap:.55rem;padding:1rem 0}.cats button{border-radius:999px;padding:.55rem 1rem;font-weight:700}
+.filters{border-radius:16px;padding:.85rem 1rem;background:#fff}
+.rows{gap:.9rem;margin-top:1rem}
+.row{border-radius:18px;padding:1rem;box-shadow:0 3px 14px #141b2a07;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.row:hover{transform:translateY(-2px);box-shadow:0 14px 32px #141b2a12;border-color:#cbd5e3}
+.thumb,.mark{border-radius:14px;background:#f8f9fb}
+.info h3{font-size:1.02rem;letter-spacing:-.01em}.buy bdi{color:#141b2a;font-size:1.3rem}
+.buy button,.buy a{border-radius:11px;font-weight:750}
+.how,.account{border-radius:20px;padding:1.6rem;margin:1.2rem 0;box-shadow:0 3px 14px #141b2a06}
+.how h2,.account h2{font-size:1.55rem;letter-spacing:-.025em;margin-top:0}
+.payGrid{gap:.8rem}.payGrid article{border-radius:14px;padding:1rem;background:#fbfcfe}
+.account{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:2rem;align-items:center}.account h2,.account p{grid-column:1}.account .btn{grid-column:2;grid-row:1/4;min-height:52px;border-radius:13px;padding-inline:1.4rem;font-weight:850;white-space:nowrap}
+footer{display:grid;grid-template-columns:minmax(240px,1fr) auto;gap:1rem 3rem;background:#141b2a;color:#cbd5e3;margin-top:2.5rem;padding:2.4rem max(1.2rem,calc((100% - 1180px)/2)) 2.4rem;border:0}
+.footBrand strong{color:#fff;font-size:1.35rem}.footBrand p{margin:.45rem 0 0;max-width:30rem}
+.footLinks{display:flex;gap:.7rem 1.3rem;flex-wrap:wrap;align-content:start}.footLinks a{color:#e6ebf2;font-weight:700;min-height:44px;display:flex;align-items:center}
+.footNote{grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:1rem;color:#9fb0c3}
+.bottom{box-shadow:0 -8px 28px #141b2a14}.bottom>*{font-weight:750}.bottom .active{color:#7a5200}
+@media(max-width:760px){
+ .topbar{font-size:.74rem;padding:.38rem .6rem}
+ header{padding:.55rem .75rem}.brand{font-size:1.05rem}.brand img{width:32px;height:32px}
+ main{width:calc(100% - 1.1rem)}
+ .hero{padding:1.25rem 0 .8rem;gap:1rem}h1{font-size:2rem}.hero p{font-size:1rem}
+ .trust{gap:.4rem}.trust span{font-size:.78rem;padding:.35rem .6rem}
+ .featured{padding:1.05rem;border-radius:16px}
+ .sectionHead h2{font-size:1.45rem}.search input{padding:.8rem .9rem}
+ .cats{margin-inline:-.1rem;padding:.75rem .1rem}
+ .rows{gap:.65rem}.row{padding:.65rem;border-radius:15px}
+ .how,.account{padding:1.1rem;border-radius:16px}
+ .account{display:block}.account .btn{width:100%;margin-top:.8rem}
+ footer{grid-template-columns:1fr;padding:1.7rem 1rem 7rem;gap:.8rem}.footLinks{gap:.2rem 1rem}
+}
+
+
+/* Gemini professional review 2026-12-24 */
+.hero{grid-template-columns:1fr;padding:2rem 0 1.2rem;max-width:820px}
+h1{font-size:clamp(2.1rem,4vw,3.25rem)}
+.filters{padding:.65rem .9rem}
+.deviceCode{color:var(--muted);font-size:.88rem;margin:.5rem 0}.deviceCode summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.deviceCode p{margin:.2rem 0;font-family:ui-monospace,monospace}
+@media(max-width:760px){.hero{padding:1rem 0 .7rem}h1{font-size:1.85rem}.filters{padding:.55rem}}
+
+/* 2026-12-24 Ali: dark/light mode (default light, saved choice) */
+.themeToggle{min-height:44px;min-width:44px}
+html[data-theme="dark"]{--bg:#0d1118;--panel:#161d29;--panel2:#1e2736;--line:#344256;--text:#f4f7fb;--muted:#b8c4d6;--gold:#f5c542;--gold2:#d9a514;--green:#4ade80;color-scheme:dark}
+html[data-theme="dark"] body{background:var(--bg);color:var(--text)}
+html[data-theme="dark"] .topbar{background:#05080d;color:#f4f7fb}
+html[data-theme="dark"] header{background:#111824ee;border-bottom-color:var(--line);box-shadow:0 1px 0 var(--line),0 8px 24px #0008}
+html[data-theme="dark"] .brand,html[data-theme="dark"] header nav a:hover{color:var(--text)}
+html[data-theme="dark"] header nav a,html[data-theme="dark"] .hero p,html[data-theme="dark"] .sectionHead p,html[data-theme="dark"] .info p,html[data-theme="dark"] .sheet pre,html[data-theme="dark"] .shareNote,html[data-theme="dark"] .deviceCode{color:var(--muted)}
+html[data-theme="dark"] button{background:var(--panel2);color:var(--text);border-color:var(--line)}
+html[data-theme="dark"] button:hover{border-color:#5b6f8c}
+html[data-theme="dark"] a{color:#ffd34d}
+html[data-theme="dark"] :focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+html[data-theme="dark"] .gold,html[data-theme="dark"] .cats button.active,html[data-theme="dark"] .personas button.active{background:var(--gold);color:#201600;border-color:var(--gold)}
+html[data-theme="dark"] .eyebrow{background:#2a2110;color:#ffd34d;border-color:#6b5416}
+html[data-theme="dark"] .trust span{background:var(--panel);border-color:var(--line);color:#dbe6f4}
+html[data-theme="dark"] .featured,html[data-theme="dark"] .how,html[data-theme="dark"] .account,html[data-theme="dark"] .filters,html[data-theme="dark"] .empty{background:var(--panel);border-color:var(--line);box-shadow:none}
+html[data-theme="dark"] .search input,html[data-theme="dark"] select{background:#0f1622;color:var(--text);border-color:#465873}
+html[data-theme="dark"] .search input::placeholder{color:#93a4bb}
+html[data-theme="dark"] .row{background:var(--panel);border-color:var(--line);box-shadow:0 3px 14px #0006}
+html[data-theme="dark"] .row:hover{background:#1a2333;border-color:#4a5d78}
+html[data-theme="dark"] .thumb{background:#fff;border-color:#344256;object-fit:contain}
+html[data-theme="dark"] .mark{background:#2a2110;border-color:#6b5416;color:#ffd34d}
+html[data-theme="dark"] .info small,html[data-theme="dark"] .facts dt{color:#a9b8cc}
+html[data-theme="dark"] .dot{background:#64748b}html[data-theme="dark"] .dot.on{background:var(--green)}
+html[data-theme="dark"] .bigPrice,html[data-theme="dark"] .buy bdi{color:#ffd34d}
+html[data-theme="dark"] .payGrid article,html[data-theme="dark"] .facts>div{background:#111927;border-color:var(--line)}
+html[data-theme="dark"] .sheet{background:#141c29;color:var(--text);border-color:var(--line)}
+html[data-theme="dark"] .sheetImg{background:#fff;border-color:var(--line);object-fit:contain}
+html[data-theme="dark"] .scrim{background:#000c}
+html[data-theme="dark"] .sheet>.gold.btn{box-shadow:0 -8px 20px #141c29}
+html[data-theme="dark"] .regionNote,html[data-theme="dark"] .stale{background:#2a2110;border-color:#8a6d1f;color:#ffe8a3}
+html[data-theme="dark"] .error{color:#fda4af}
+html[data-theme="dark"] footer{background:#080c12;color:#b8c4d6}
+html[data-theme="dark"] .footLinks a{color:#e6ebf2}
+html[data-theme="dark"] .bottom{background:#111824ee;border-top-color:var(--line);box-shadow:0 -8px 28px #0009}
+html[data-theme="dark"] .bottom>*{color:#b8c4d6;background:transparent;border:0}
+html[data-theme="dark"] .bottom .active{color:#ffd34d}
+@media(max-width:760px){.tools button{min-height:44px}.themeToggle{padding-inline:.55rem}}
+@media(max-width:430px){.brand span{display:none}.tools button{font-size:.78rem;padding-inline:.45rem}}
+
+.communityLinks{display:flex;flex-wrap:wrap;gap:.6rem}.communityLinks a{min-height:44px}
+@media(max-width:760px){#community{order:7}}
+
+/* 2026-12-24 Ali: lightweight native animation, no library */
+@media(prefers-reduced-motion:no-preference){
+ .hero{animation:ks-rise .45s ease-out both}
+ @keyframes ks-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ .reveal{opacity:0;transform:translateY(12px);transition:opacity .38s ease-out,transform .38s ease-out}
+ .reveal.in{opacity:1;transform:none}
+ button,.btn{transition:transform .14s ease,background-color .18s ease,border-color .18s ease,color .18s ease}
+ button:active,.btn:active{transform:scale(.97)}
+ .row{transition:transform .18s ease,border-color .18s ease,background-color .18s ease}
+ @media(hover:hover){.row:hover{transform:translateY(-2px)}}
+ .sheetWrap .scrim{animation:ks-fade .22s ease-out both}
+ .sheet{animation:ks-sheet .3s ease-out both}
+ @keyframes ks-fade{from{opacity:0}to{opacity:1}}
+ @keyframes ks-sheet{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+ .skeleton{position:relative;overflow:hidden}
+ .skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,#ffffff55 50%,transparent 80%);transform:translateX(-100%);animation:ks-shimmer .9s ease-in-out 2}
+ @keyframes ks-shimmer{to{transform:translateX(100%)}}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+}
+.skeletons{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.55rem;margin-top:1rem}
+.skeleton{min-height:190px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+@media(max-width:760px){.skeletons{grid-template-columns:repeat(2,minmax(0,1fr))}.skeleton{min-height:210px}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none!important}.hero,.sheet,.sheetWrap .scrim,.skeleton::after{animation:none!important}button:active,.btn:active,.row:hover{transform:none!important}}

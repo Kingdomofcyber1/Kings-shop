@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build lazy WebP product-image files + small manifest.
+"""Build Base64 WebP image chunks + small chunk manifest (text-only publish).
 
 Sources, in order:
 1. Existing Gemini-approved AR/EN poster data in public/data/images/*.json.
@@ -13,6 +13,8 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "public/images"
 OUT.mkdir(parents=True, exist_ok=True)
+for stale in OUT.glob("*.webp"):
+    stale.unlink()
 manifest = {}
 
 def save(img, name):
@@ -29,7 +31,7 @@ def save(img, name):
     bg.paste(img, mask=img.getchannel("A"))
     path = OUT / name
     bg.save(path, "WEBP", quality=72, method=6)
-    return "data:image/webp;base64,"+base64.b64encode(path.read_bytes()).decode()
+    return "./images/"+name
 
 # 1) Already-approved posters.
 for f in sorted((ROOT / "public/data/images").glob("*.json")):
@@ -71,29 +73,48 @@ for prod in idx['products']:
         if base in manifest:
             manifest[pid]=manifest[base]; break
 
-# Split the data-URI manifest into <900KB chunks. A single multi-MB
-# images.json exceeded the GitHub push limit, leaving the live site stale.
-# images.json is now a small index; the app merges the chunks (and still
-# accepts the old flat manifest shape as a fallback).
+# Text-only publish route: GitHub push-files connector accepts UTF-8
+# text only, so binary images/*.webp can never be pushed through it.
+# Publish Base64 WebP data URIs in data/images-NN.json chunks instead;
+# App.tsx fetches chunks in parallel and merges each as it arrives.
+# WebP files stay local build artifacts only (never in publish set).
 for old in (ROOT / "public/data").glob("images-*.json"):
     old.unlink()
-chunks, cur, cur_size = [], {}, 2
+compact = {}
 for pid in sorted(manifest):
     entry = manifest[pid]
-    if entry.get("ar") == entry.get("en"):
-        entry = {"ar": entry["ar"]}
-    size = len(json.dumps({pid: entry}, ensure_ascii=False)) + 1
-    if cur and cur_size + size > 850_000:
+    compact[pid] = {"ar": entry["ar"]} if entry.get("ar") == entry.get("en") else entry
+referenced = {url.rsplit("/", 1)[-1] for entry in compact.values() for url in entry.values()}
+for orphan in OUT.glob("*.webp"):
+    if orphan.name not in referenced:
+        orphan.unlink()
+def data_uri(url):
+    raw = (OUT / url.rsplit("/", 1)[-1]).read_bytes()
+    return "data:image/webp;base64," + base64.b64encode(raw).decode()
+chunks, cur, cur_size = [], {}, 2
+for pid in sorted(compact):
+    entry = {lang: data_uri(url) for lang, url in compact[pid].items()}
+    size = len(json.dumps({pid: entry}, separators=(",", ":"))) + 1
+    if cur and cur_size + size > 750000:
         chunks.append(cur); cur, cur_size = {}, 2
     cur[pid] = entry; cur_size += size
 if cur:
     chunks.append(cur)
-names = []
-for i, chunk in enumerate(chunks, 1):
-    name = f"images-{i:02d}.json"; names.append(name)
+chunk_names = []
+# product id -> chunk position, so the browser fetches only the
+# chunks containing visible products instead of all ~10MB at once.
+chunk_index = {}
+for i, chunk in enumerate(chunks):
+    name = f"images-{i + 1:02d}.json"; chunk_names.append(name)
+    for pid in chunk:
+        chunk_index[pid] = i
     (ROOT / "public/data" / name).write_text(
-        json.dumps(chunk, ensure_ascii=False, sort_keys=True))
-(ROOT / "public/data/images.json").write_text(json.dumps(
-    {"count": len(manifest), "chunks": names},
-    ensure_ascii=False, sort_keys=True))
-print(f"product images manifest: {len(manifest)} products in {len(names)} chunks")
+        json.dumps(chunk, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
+manifest_path = ROOT / "public/data/images.json"
+manifest_path.write_text(json.dumps(
+    {"count": len(compact), "chunks": chunk_names, "index": chunk_index},
+    ensure_ascii=False, sort_keys=True, separators=(",", ":")))
+files = list(OUT.glob("*.webp"))
+print(f"product images manifest: {len(compact)} products, {len(chunk_names)} base64 chunks, "
+      f"{sum((ROOT/'public/data'/n).stat().st_size for n in chunk_names)} chunk bytes, "
+      f"{len(files)} local-only webp files, {manifest_path.stat().st_size} manifest bytes")

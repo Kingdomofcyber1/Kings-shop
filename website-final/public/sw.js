@@ -1,1 +1,15 @@
-const C='ks-v3-20261223';self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith(fetch(e.request).then(r=>{const x=r.clone();caches.open(C).then(c=>c.put(e.request,x));return r}).catch(()=>caches.match(e.request)))});
+const C='ks-v5-20261224-security';
+self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{
+ const u=new URL(e.request.url);
+ if(e.request.method!=='GET'||u.origin!==location.origin||e.request.headers.has('range'))return;
+ // Network-first for freshness. Cache only successful static assets/images;
+ // catalogue/detail JSON is never cached, so stale prices cannot be served
+ // offline and the cache cannot grow with every data publish.
+ const cacheable=/\.(?:html|css|js|webmanifest|svg|png|webp)$/.test(u.pathname)||u.pathname.endsWith('/');
+ e.respondWith(fetch(e.request).then(r=>{
+  if(cacheable&&r.status===200&&r.type==='basic'){const x=r.clone();caches.open(C).then(c=>c.put(e.request,x)).catch(()=>{})}
+  return r;
+ }).catch(()=>cacheable?caches.match(e.request):Promise.reject(new Error('offline'))));
+});
