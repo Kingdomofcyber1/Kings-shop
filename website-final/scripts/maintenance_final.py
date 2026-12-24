@@ -49,7 +49,7 @@ def publish():
  # SOURCE files for build_product_images; the app loads only
  # data/images.json chunks, so never publish the source store)
  for src in (ROOT/'dist').rglob('*'):
-  if src.is_file() and src.suffix not in {'.png','.webp'} and 'data/images/' not in str(src.relative_to(ROOT/'dist')):
+  if src.is_file() and (src.suffix not in {'.png','.webp'} or str(src.relative_to(ROOT/'dist')).startswith('icons/')) and 'data/images/' not in str(src.relative_to(ROOT/'dist')):
    stage('website/'+str(src.relative_to(ROOT/'dist')),src_path=src)
  # Orphan cleanup: push-files cannot delete, so overwrite stale
  # image chunks / poster-source files left in the publish copy
@@ -65,13 +65,20 @@ def publish():
  # source/docs (no node_modules/dist/data images bulk? include source)
  for base in ['src','server','python','scripts','tests','docs','cpp','csharp','supabase','public']:
   for src in (ROOT/base).rglob('*'):
-   if src.is_file() and 'data/images' not in str(src) and '__pycache__' not in src.parts and src.suffix not in {'.webp','.png','.pyc'}:
+   if src.is_file() and 'data/images' not in str(src) and '__pycache__' not in src.parts and (src.suffix not in {'.webp','.png','.pyc'} or 'public/icons/' in str(src)):
     stage('website-final/'+base+'/'+str(src.relative_to(ROOT/base)),src_path=src)
  for f in ['index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts','README-FINAL.md','GEMINI-MERGE-BRIEF.md']:
   src=ROOT/f
   if src.exists():
    stage('website-final/'+f,src_path=src)
- changed=sorted(set(changed)); print('changed',len(changed),changed[:20])
+ def priority(rel):
+  if rel=='website/data/index.json': return (0,rel)
+  if rel.startswith('website/data/details-'): return (1,rel)
+  if rel=='website/data/images.json': return (2,rel)
+  if rel.startswith('website/data/images-'): return (3,rel)
+  if rel.startswith('website/assets/') or rel=='website/index.html': return (4,rel)
+  return (5,rel)
+ changed=sorted(set(changed),key=priority); print('changed',len(changed),changed[:20])
  if not changed: state_path.write_text(json.dumps({**pushed,**desired},sort_keys=True))
  if changed:
   chunks=[];cur=[];size=0
@@ -82,12 +89,13 @@ def publish():
   if cur: chunks.append(cur)
   for chunk in chunks:
    mf=pathlib.Path(f'/tmp/ks-final-manifest-{os.getpid()}.bin');mf.write_bytes(b'\0'.join(x.encode() for x in chunk)+b'\0')
-   for attempt in (1,2):
-    try:
-     must(['/opt/hatch/bin/github','push-files','--owner','Kingdomofcyber1','--repo','Kings-shop','--branch','main','--message','Merge Kings Shop website into one canonical site','--source-dir',str(PUB),'--paths-file',str(mf)],timeout=300);break
-    except subprocess.TimeoutExpired:
-     print('push-files timeout, retry',attempt,chunk);time.sleep(15)
-     if attempt==2: raise
+   try:
+    must(['/opt/hatch/bin/github','push-files','--owner','Kingdomofcyber1','--repo','Kings-shop','--branch','main','--message','Merge Kings Shop website into one canonical site','--source-dir',str(PUB),'--paths-file',str(mf)],timeout=300)
+   except subprocess.TimeoutExpired:
+    # The connector write may still land. Never retry the identical
+    # write in this run; reconcile remote head/blobs before a new run.
+    print('push-files timeout; outcome pending, reconcile before retry',chunk)
+    raise SystemExit(75)
    for rel in chunk: pushed[rel]=desired[rel]
    state_path.write_text(json.dumps(pushed,sort_keys=True))
  for i in range(18):

@@ -51,3 +51,74 @@ h1{line-height:1.35;padding-block:.15em}.hero{align-items:start}
 @media(max-width:760px){header{flex-wrap:wrap}.tools{order:3;width:100%;justify-content:flex-end}main{width:calc(100% - 1rem)}.hero{padding:1rem 0 .6rem;gap:.8rem}h1{font-size:1.85rem;line-height:1.4}.featured{padding:.9rem}.row{grid-template-columns:52px 1fr;gap:.8rem;padding:.9rem}.thumb,.mark{width:52px;height:52px}.info h3{font-size:1rem;line-height:1.45}.info p{-webkit-line-clamp:2}.buy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:.6rem}.cats{padding-bottom:.6rem}.sheet{padding:1rem}.bigPrice{font-size:1.7rem}}
 
 .regionNote{border:1px solid #e8b93e88;background:#e8b93e14;border-radius:10px;padding:.8rem 1rem;color:var(--text);font-weight:650}
+.stale{display:flex;gap:.7rem;align-items:center;justify-content:space-between;border:1px solid var(--gold);border-radius:var(--radius);padding:.7rem 1rem;margin:1rem 0;background:#2a2110;color:#f4e3b2}.stale button{flex:none}@media(max-width:760px){.stale{align-items:stretch;flex-direction:column}}
+
+/* 2026-12-24: budget+sort always visible (no hidden details) */
+.filters{grid-template-columns:auto 1fr 1fr}
+@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}.filters select{width:100%}}
+
+/* 2026-12-24 Ali screenshot: images must never crop */
+.row{grid-template-columns:104px minmax(0,1fr) auto;align-items:center}
+.thumb{width:104px;height:104px;object-fit:contain;object-position:center;padding:6px;background:#0f1218;border-radius:12px}
+.mark{width:104px;height:104px}
+@media(max-width:760px){.row{grid-template-columns:88px minmax(0,1fr);gap:.75rem;padding:.8rem}.thumb,.mark{width:88px;height:88px}.buy{grid-column:1/-1}}
+@media(max-width:380px){.row{grid-template-columns:76px minmax(0,1fr)}.thumb,.mark{width:76px;height:76px}}
+
+/* 2026-12-24 Ali: colors/contrast repair */
+:root{--bg:#0b0e14;--panel:#161c26;--panel2:#1e2634;--line:#46536a;--text:#ffffff;--muted:#dbe4f0;--gold:#ffd34d;--gold2:#f2b705;--green:#4ade80}
+body{background:linear-gradient(180deg,#0b0e14,#101722)}
+.row{background:linear-gradient(145deg,#182131,#121926);box-shadow:0 6px 22px #0006}
+.info p,.sectionHead p,.hero p{color:#e3ebf5}.info small{color:#c4d0df}
+.filters,.featured,.how,.account{background:#161c26}
+button{background:#1e2634;color:#fff}.cats button.active,.personas button.active{background:#ffd34d;color:#161006;border-color:#ffd34d;font-weight:800}
+.gold{background:#ffd34d;color:#161006}
+.search input,select{background:#101722;color:#fff;border-color:#46536a}
+.thumb{background:#ffffff}
+
+/* 2026-12-24 Ali maintenance: simple light design */
+:root{--bg:#f6f7f9;--panel:#ffffff;--panel2:#f1f4f8;--line:#dfe5ee;--text:#172033;--muted:#526078;--gold:#f2c94c;--gold2:#d9a514;--green:#159947;--radius:14px;color-scheme:light}
+body{background:var(--bg);color:var(--text)}
+.bg{display:none}
+header{background:#ffffffee;border-bottom-color:var(--line);box-shadow:0 1px 8px #1720330d}
+.brand{color:var(--text)}header nav a{color:var(--muted)}header nav a:hover{color:var(--text)}
+button{background:#fff;color:var(--text);border-color:#d5dce7}button:hover{border-color:#aeb9ca}
+a{color:#8a6100}:focus-visible{outline-color:#b7791f}
+.gold,.cats button.active,.personas button.active{background:var(--gold);color:#201600;border-color:var(--gold)}
+.hero{padding:1.7rem 0 1.1rem;gap:1.2rem}h1{font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.3}.eyebrow{color:#8a6100}.hero p{color:var(--muted)}
+.featured,.how,.account,.filters{background:#fff;border-color:var(--line);box-shadow:none}.featured{border-top:3px solid var(--gold)}
+.bigPrice,.buy bdi{color:#8a6100}
+.search input,select{background:#fff;color:var(--text);border-color:#ccd5e2}
+.rows{gap:.55rem}.row{background:#fff;border-color:var(--line);box-shadow:none;padding:.8rem}.row:hover{background:#fbfcfe;border-color:#cbd5e3}
+.thumb{background:#fff;border-color:#e6eaf0}.mark{background:#fff7dd;border-color:#ecd28a;color:#8a6100}
+.info p,.sectionHead p,.hero p,.sheet pre{color:#526078}.info small{color:#6b7688}.dot{background:#b6bfcc}.dot.on{background:var(--green)}
+.payGrid article,.facts>div{background:#fbfcfe;border-color:var(--line)}.facts dt{color:#6b7688}
+.sheet{background:#fff;color:var(--text)}.sheetImg{background:#fff;border:1px solid var(--line)}.scrim{background:#17203366}
+.regionNote{background:#fff7dd;border-color:#ecd28a;color:#4d3a00}
+.stale{background:#fff7dd;color:#5c4500;border-color:#d9a514}.error{color:#b42318}
+.empty{background:#fff;border-color:#d9a514}.empty p{color:var(--muted)}
+footer{color:var(--muted)}footer a{color:#526078}
+.bottom{background:#ffffffee;border-top-color:var(--line)}.bottom>*{color:#526078}.bottom .active{color:#8a6100}
+@media(max-width:760px){.hero{padding:.8rem 0}.catalog{padding-top:.4rem}.row{padding:.75rem}.thumb,.mark{width:80px;height:80px}.row{grid-template-columns:80px minmax(0,1fr)}.buy{border-top-color:var(--line)}}
+@media(max-width:380px){.thumb,.mark{width:70px;height:70px}.row{grid-template-columns:70px minmax(0,1fr)}}
+
+/* Simple catalogue grid: scan many products without full-width empty rows */
+.personas{display:none}
+.hero{grid-template-columns:minmax(0,1fr) 300px}.featured{padding:1rem}.featured h2{font-size:1.05rem;margin:.2rem 0}.featured .bigPrice{font-size:1.55rem}
+.rows{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));align-items:stretch}
+.row{grid-template-columns:76px minmax(0,1fr);align-content:start;height:100%}
+.thumb,.mark{width:76px;height:76px}
+.info h3{font-size:1rem;line-height:1.45}.info p{-webkit-line-clamp:2}
+.buy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:.65rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;text-align:start}
+.buy div{margin:0;flex-wrap:wrap;justify-content:flex-end}
+.sheet>.gold.btn{position:sticky;bottom:0;width:100%;box-shadow:0 -8px 20px #ffffff}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.rows{grid-template-columns:1fr}.row{grid-template-columns:80px minmax(0,1fr)}.thumb,.mark{width:80px;height:80px}}
+@media(max-width:380px){.row{grid-template-columns:70px minmax(0,1fr)}.thumb,.mark{width:70px;height:70px}.buy{align-items:flex-start;flex-direction:column}.buy div{justify-content:flex-start}}
+
+/* Screenshot fixes 2026-12-24: price/buttons never split awkwardly */
+.buy{flex-direction:column;align-items:stretch}.buy bdi{white-space:nowrap;font-size:1.25rem}.buy div{display:flex;gap:.45rem;justify-content:flex-start;flex-wrap:nowrap}.buy .gold.btn{margin-inline-start:auto}
+.bigPrice{white-space:nowrap}
+@media(max-width:760px){.filters{display:grid;grid-template-columns:1fr;gap:.7rem}.filters label{display:flex;align-items:center;justify-content:space-between;gap:.7rem;width:100%;min-width:0}.filters select{flex:1;width:auto;min-width:0}.buy{flex-direction:row;align-items:center}.buy div{flex-wrap:wrap;justify-content:flex-end}.buy .gold.btn{margin-inline-start:0}}
+
+/* PageSpeed CLS fix: reserve catalogue space before data renders */
+.catalog{min-height:900px}.rows{min-height:620px}
+@media(max-width:760px){.catalog{min-height:1400px}.rows{min-height:900px}.hero{min-height:420px}}

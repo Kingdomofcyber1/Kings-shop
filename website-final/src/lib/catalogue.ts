@@ -1,4 +1,4 @@
-import type{Product,Lang}from'./types';
+import type{Product,Lang,Catalogue}from'./types';
 export const safeId=(id:string)=>id.replace(/[^A-Za-z0-9_-]/g,'').slice(0,120);
 export const isValidProductId=(id:string)=>/^[A-Za-z0-9_-]{1,120}$/.test(id);
 export const productShareUrl=(id:string,base:string)=>isValidProductId(id)?`${base.split(/[?#]/)[0]}?product=${encodeURIComponent(id)}`:base.split(/[?#]/)[0];
@@ -171,3 +171,30 @@ export function detailText(v:unknown,lang:Lang,fallback:string):string{const pic
 
 export const isSteamProduct=(p:Pick<Product,'id'|'name_ar'|'name_en'>)=>/(^|[-_])steam($|[-_])/i.test(p.id)||/\bsteam\b/i.test(p.name_en)||/ستيم/.test(p.name_ar);
 export const steamRegionNote=(lang:Lang)=>lang==='ar'?'تنبيه Steam: السعر المعروض لنسخة مصر/MENA فقط. قبل أي دفع، ابعت دولة حساب Steam (Store Country) بالظبط زي ما هي مكتوبة في Account Details، مش مكانك الحالي ولا دولة الـVPN. لو الدولة مختلفة، السعر ممكن يتغير أو Steam يمنع الهدية حسب المنطقة.':'Steam note: the shown price is for Egypt/MENA only; before any payment, send your Steam account country (Store Country) exactly as shown in Account Details, not your current location or VPN country. A different country may change the price or Steam may block the gift by region.';
+
+// Static JSON is a trust boundary: a partial/hostile publish must never
+// replace the last-good catalogue in the browser. Counts must agree with
+// the rows, ids are unique/allowlisted, and the order URL is pinned.
+export function validateCatalogue(d:unknown):Catalogue|null{
+ if(!d||typeof d!=='object'||Array.isArray(d))return null;
+ const c=d as Record<string,unknown>;
+ if(c.brand!=='Kings Shop'||c.order_url!=='https://t.me/kings_shop_helper_bot')return null;
+ if(!Array.isArray(c.products)||c.products.length<1||c.products.length>5000)return null;
+ if(c.product_count!==c.products.length)return null;
+ const ids=new Set<string>();let available=0;
+ const str=(v:unknown,max:number)=>typeof v==='string'&&v.length<=max;
+ for(const raw of c.products){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+  const x=raw as Record<string,unknown>;
+  if(typeof x.id!=='string'||!isValidProductId(x.id)||ids.has(x.id))return null;
+  ids.add(x.id);
+  if(!str(x.name_ar,300)||!str(x.name_en,300)||!str(x.summary_ar,2000)||(x.summary_en!==undefined&&!str(x.summary_en,2000)))return null;
+  if(!str(x.category,60)||!str(x.duration,120)||!str(x.account_type,160)||!str(x.warranty,500)||!str(x.added_ts,40))return null;
+  if(!(x.selling_price_egp===null||(typeof x.selling_price_egp==='number'&&Number.isFinite(x.selling_price_egp)&&x.selling_price_egp>=0&&x.selling_price_egp<=10000000)))return null;
+  if(typeof x.available!=='boolean')return null;
+  if(x.featured_rank!==undefined&&x.featured_rank!==null&&!(typeof x.featured_rank==='number'&&Number.isFinite(x.featured_rank)))return null;
+  if(x.available)available++;
+ }
+ if(c.available_count!==available)return null;
+ return d as Catalogue;
+}

@@ -1,5 +1,5 @@
 {
-  "background_color": "#0d0f12",
+  "background_color": "#f6f7f9",
   "dir": "rtl",
   "display": "standalone",
   "icons": [
@@ -8,6 +8,18 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ],
   "lang": "ar",
@@ -15,6 +27,6 @@
   "scope": "./",
   "short_name": "Kings Shop",
   "start_url": "./",
-  "theme_color": "#0d0f12",
+  "theme_color": "#f6f7f9",
   "description": "اشتراكات ذكاء اصطناعي وألعاب وبطاقات هدايا وشرائح eSIM، بالسعر والمدة والضمان قبل الدفع."
 }

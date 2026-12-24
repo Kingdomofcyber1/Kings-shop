@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kingdomofcyber1.github.io/Kings-shop/website/sitemap.xml
