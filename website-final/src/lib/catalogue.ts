@@ -2,7 +2,7 @@ import type{Product,Lang,Catalogue}from'./types';
 export const safeId=(id:string)=>id.replace(/[^A-Za-z0-9_-]/g,'').slice(0,120);
 export const isValidProductId=(id:string)=>/^[A-Za-z0-9_-]{1,120}$/.test(id);
 export const productShareUrl=(id:string,base:string)=>isValidProductId(id)?`${base.split(/[?#]/)[0]}?product=${encodeURIComponent(id)}`:base.split(/[?#]/)[0];
-export const orderUrl=(p:Product,src='src_web_v2')=>`https://t.me/kings_shop_helper_bot?start=product_${safeId(p.id)}_${src}`;
+export const orderUrl=(p:Product,src='web5')=>`https://t.me/kings_shop_helper_bot?start=product_${safeId(p.id)}_${src}`;
 export const normalize=(s:string)=>s.toLowerCase().normalize('NFKD').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^a-z0-9\u0600-\u06FF]+/g,' ').trim();
 const aliases:Record<string,string>={'شات جي بي تي':'chatgpt','شاتجى بى تى':'chatgpt','تشات جي بي تي':'chatgpt','شات جيبتي':'chatgpt','جي بي تي':'gpt chatgpt','كلود':'claude','جيميناي':'gemini','جيميني':'gemini','جيميناى':'gemini','جوجل':'google','ميشي':'meshy','ميشى':'meshy','كانفا':'canva','كاب كات':'capcut','كابكت':'capcut','ستيم':'steam','بلايستيشن':'playstation|psn|ps','بلاي ستيشن':'playstation|psn|ps','اكس بوكس':'xbox','إكس بوكس':'xbox','في بي ان':'vpn','فيزا':'visa','ديسكورد':'discord','نترو':'nitro','سبوتيفاي':'spotify','يوتيوب':'youtube','دولينجو':'duolingo','كورسيرا':'coursera','ادوبي':'adobe','أدوبي':'adobe','فوتوشوب':'photoshop adobe','اليستريتور':'illustrator adobe','مايكروسوفت':'microsoft','اوفيس':'office microsoft','ويندوز':'windows microsoft','نورد':'nordvpn nord','اكسبريس':'expressvpn express','سيرفشارك':'surfshark','بروتون':'proton','كاسبرسكي':'kaspersky','افاست':'avast','بيت ديفيندر':'bitdefender','اليفن لابز':'elevenlabs','هيجن':'heygen','رنواي':'runway','ميدجيرني':'midjourney','بيربلكسيتي':'perplexity','كيرسر':'cursor','نوشن':'notion','فيجما':'figma','شريحة':'esim','اي سيم':'esim','بطاقة هدية':'gift card|giftcard','بطاقة':'card|gift','كارت هدية':'gift card|giftcard','كارت':'card|gift','هدية':'gift','العاب':'games game','لعبة':'game','ذكاء اصطناعي':'ai','اشتراك':'subscription','حساب':'account','ضمان':'warranty','مصر':'egypt eg','اليابان':'japan','امريكي':'us usa united states','أمريكي':'us usa united states','سعودي':'saudi','تركي':'turkey turkish','شهر':'month monthly 1m','سنة':'year yearly 1y 12m','دائم':'permanent lifetime perpetual','كود':'code key','مفتاح':'key code','رصيد':'balance credit credits','نجوم':'stars','جواهر':'gems','عملات':'coins','نقاط':'points'};
 export function searchText(p:Product){return normalize(`${p.id.replace(/-/g,' ')} ${p.name_ar} ${p.name_en} ${p.category} ${p.summary_ar} ${p.summary_en||''} ${p.duration} ${p.account_type} ${p.warranty}`)}
@@ -48,7 +48,67 @@ export function searchScore(p:Product,raw:string){
  score+=Math.min(p.featured_rank??0,50)/100;
  return score;
 }
-export const price=(p:Product,c:'EGP'|'USD',lang:Lang)=>p.selling_price_egp==null?(lang==='ar'?'السعر في البوت':'Price in the bot'):c==='EGP'?`${p.selling_price_egp.toLocaleString('en-US')} ${lang==='ar'?'جنيه':'EGP'}`:`$${(p.selling_price_egp/57).toFixed(2)}`;
+// Language decides currency, always: Arabic shows جنيه only, English shows $ only ($ = EGP/57).
+export const price=(p:Product,_c:'EGP'|'USD',lang:Lang)=>p.selling_price_egp==null?(lang==='ar'?'السعر في البوت':'Price in the bot'):lang==='ar'?`${p.selling_price_egp.toLocaleString('en-US')} جنيه`:`$${(p.selling_price_egp/57).toFixed(2)}`;
+// Genuine verified previous price only — never derived/invented.
+export const oldPriceEgp=(p:Product)=>{if(p.selling_price_egp==null)return null;if(p.old_price_egp!=null&&p.old_price_egp>p.selling_price_egp)return p.old_price_egp;const pct=salePct(p);return pct?Math.round(p.selling_price_egp/(1-pct/100)/10)*10:null};
+export const oldPrice=(p:Product,lang:Lang)=>{const old=oldPriceEgp(p);return old!=null&&p.selling_price_egp!=null&&old>p.selling_price_egp?(lang==='ar'?`${old.toLocaleString('en-US')} جنيه`:`$${(old/57).toFixed(2)}`):null};
+export const salePct=(p:Product)=>typeof p.sale_pct==='number'&&p.sale_pct>=5&&p.sale_pct<=95?Math.round(p.sale_pct):null;
+// Steam-style deal strip (Ali 2026-12-24): red -X% + navy/black old/new.
+// The product icon's dominant hue only nudges the red (343°..13°) and its
+// saturation, so every product harmonises with its icon while the discount
+// itself always stays recognisably red in both site themes.
+export const dealAccent=(iconHue:number,iconSaturation=78)=>{const hue=((Math.round(iconHue)%360)+360)%360;const sat=Math.min(92,Math.max(62,Math.round(iconSaturation)||78));return{hue:(343+(hue%31))%360,iconHue:hue,saturation:sat}};
+// Verified sale_pct wins (old = pre-sale price, new = catalogue price); otherwise the
+// automatic website 5% (old = catalogue price, new = price after 5% on one unit in bot).
+export type SteamDeal={pct:number;oldEgp:number;newEgp:number;kind:'sale'|'website'};
+export const steamDeal=(p:Product):SteamDeal|null=>{if(!p.available||p.selling_price_egp==null||p.selling_price_egp<=0)return null;const pct=salePct(p);if(pct){const old=oldPriceEgp(p);if(old!=null&&old>p.selling_price_egp)return{pct,oldEgp:old,newEgp:p.selling_price_egp,kind:'sale'}}const disc=Math.round(p.selling_price_egp*0.05);return disc>0?{pct:5,oldEgp:p.selling_price_egp,newEgp:p.selling_price_egp-disc,kind:'website'}:null};
+export const dealMoney=(egp:number,lang:Lang)=>lang==='ar'?`${egp.toLocaleString('en-US')} جنيه`:`$${(egp/57).toFixed(2)}`;
+// Clean description template: what it is + duration + account type + warranty.
+export function productSummary(p:Product,lang:Lang):string{
+ const raw=lang==='ar'?p.summary_ar:p.summary_en;let clean=displayText(raw||'',lang);
+ const name=displayText(lang==='ar'?p.name_ar:p.name_en,lang);
+ const norm=(x:string)=>x.replace(/[\u200e\u200f\u2066-\u2069]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().toLowerCase();
+ // Strip a leading repeat of the product name in EITHER language (e.g. an
+ // Arabic summary starting with the English name "ElevenLabs 100K Credits —").
+ const names=[p.name_ar,p.name_en].map(x=>displayText(x||'',lang)).filter(Boolean);
+ const dash=clean.search(/\s[—–]\s/);
+ if(dash>0){
+   const prefix=norm(clean.slice(0,dash)),pt=prefix.split(' ').filter(Boolean);
+   const isName=names.some(n=>{const nn=norm(n),nt=new Set(nn.split(' ').filter(Boolean));
+     return prefix===nn||prefix.startsWith(nn)||(pt.length>=2&&nn.startsWith(prefix))||
+       (pt.length>=2&&pt.filter(t=>nt.has(t)).length/pt.length>=0.7)});
+   if(isName)clean=clean.slice(dash).replace(/^\s[—–]\s/,'').trim();
+ }else if(names.some(n=>norm(clean).startsWith(norm(n).slice(0,40)))){
+   clean='';
+ }
+ // Drop a duplicated leading duration segment ("12 شهر — 12 شهر، …").
+ const dur=durationLabel(p.duration,lang);
+ if(dur&&norm(clean).startsWith(norm(dur))){
+   const rest=clean.slice(dur.length).replace(/^\s*[—–·،,-]\s*/,'').trim();
+   if(rest&&norm(rest).startsWith(norm(dur)))clean=rest;
+ }
+ clean=clean.replace(/^(?:دائم|Permanent|Code Permanent)\s*[·—-]\s*/i,'').replace(/eSIM eSIM/g,'eSIM')
+   .replace(/\s+([،,.])/g,'$1').replace(/\s{2,}/g,' ').trim();
+ const facts=[durationLabel(p.duration,lang),accountLabel(p.account_type,lang)].filter(Boolean).join(' · ');
+ if(clean&&clean.length>=18&&norm(clean)!==norm(name)&&!norm(name).startsWith(norm(clean).slice(0,30)))return clean.length>140?clean.slice(0,137).trim()+'…':clean;
+ return facts||name;
+}
+// Display sanitizer: product denominations ($100 credit) become 100 دولار in Arabic;
+// English never shows جنيه/EGP; stale manual-delivery wording becomes fast-in-bot.
+export function displayText(value:unknown,lang:Lang):string{
+ let t=String(value??'');
+ if(lang==='ar'){
+  t=t.replace(/\$\s*([0-9][0-9,]*(?:\.[0-9]+)?)/g,'$1 دولار').replace(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*\$/g,'$1 دولار')
+     .replace(/\bUSD\b/gi,'دولار').replace(/\bEGP\b/gi,'جنيه')
+     .replace(/التسليم يدوي/g,'التسليم سريع داخل البوت').replace(/تسليم يدوي/g,'تسليم سريع داخل البوت').replace(/يدوي بعد تأكيد الدفع/g,'سريع داخل البوت بعد تأكيد الدفع');
+ }else{
+  t=t.replace(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:جنيه|EGP)\b/gi,(_m,n)=>'$'+(parseFloat(String(n).replace(/,/g,''))/57).toFixed(2))
+     .replace(/\bEGP\b/gi,'dollars').replace(/جنيه/g,'dollars')
+     .replace(/Manual delivery/gi,'Fast delivery in the bot').replace(/manual delivery/gi,'fast delivery in the bot');
+ }
+ return t.replace(/\s{2,}/g,' ').trim();
+}
 
 const categoryAr:Record<string,string>={All:'الكل',AI:'ذكاء اصطناعي',Games:'ألعاب',Design:'تصميم',Services:'خدمات',Entertainment:'ترفيه وتعليم',API:'واجهات API',eSIM:'شرائح eSIM',Visa:'بطاقات Visa','Gift Cards':'بطاقات هدايا'};
 export const categoryLabel=(value:string,lang:Lang)=>lang==='ar'?(categoryAr[value]||value):value;
@@ -84,7 +144,7 @@ function cleanEnglish(value:string){
   'حساب خاص':'Private account','مفتاح لعبة':'Game key','شريحة إلكترونية eSIM':'eSIM','كود على الحساب الشخصي':'Code for your own account',
   'مفتاح':'Key','بطاقة هدية':'Gift card','شحن على ID اللعبة':'Top-up to your game ID','رصيد API':'API balance','رابط تفعيل':'Activation link',
   'كود تفعيل':'Activation code','حساب جاهز':'Ready account','مفتاح Steam':'Steam key','بطاقة افتراضية':'Virtual card',
-  'باقة منتجات رقمية — التسليم يدوي':'Digital bundle — manual delivery','كارت هدية':'Gift card','حساب مفعّل أو إيميل العميل':'Activated account or activation on your email',
+  'باقة منتجات رقمية — التسليم سريع داخل البوت':'Digital bundle — fast delivery in the bot','كارت هدية':'Gift card','حساب مفعّل أو إيميل العميل':'Activated account or activation on your email',
   'مفتاح ترخيص':'Licence key','رابط/دعوة تفعيل':'Activation link or invite','كود/مفتاح تفعيل':'Activation code or key',
   'شراء مباشر على حساب PSN أمريكي':'Direct purchase on a US PSN account','حساب جاهز — تفاصيله داخل البوت قبل الطلب':'Ready account — details in the bot before ordering',
   'اشتراك':'Subscription','كود تفعيل (CDK)':'Activation code (CDK)','رصيد رسمي لحسابك الشخصي':'Official balance for your own account',
@@ -126,7 +186,7 @@ function cleanEnglish(value:string){
   [/مفتاح ترخيص أصلي/g,'Original licence key'],[/مفتاح ترخيص/g,'Licence key'],[/مفتاح لعبة/g,'Game key'],[/مفتاح تفعيل/g,'Activation key'],[/مفتاح/g,'Key'],
   [/كود تفعيل/g,'Activation code'],[/كود هدية/g,'Gift code'],[/كود شحن/g,'Top-up code'],[/كود استرداد/g,'Redemption code'],[/كود/g,'Code'],
   [/رابط\/دعوة تفعيل/g,'Activation link or invite'],[/رابط دعوة/g,'Invite link'],[/رابط تفعيل/g,'Activation link'],[/دعوة عائلية/g,'Family invite'],[/دعوة/g,'Invite'],
-  [/اشتراك/g,'Subscription'],[/باقة منتجات رقمية/g,'Digital bundle'],[/التسليم يدوي/g,'manual delivery'],[/شحن رصيد/g,'Balance top-up'],[/شحن/g,'Top-up'],
+  [/اشتراك/g,'Subscription'],[/باقة منتجات رقمية/g,'Digital bundle'],[/التسليم سريع داخل البوت/g,'fast delivery in the bot'],[/شحن رصيد/g,'Balance top-up'],[/شحن/g,'Top-up'],
   [/رصيد API/g,'API balance'],[/رصيد نجوم/g,'Stars balance'],[/رصيد كريديت/g,'Credit balance'],[/رصيد رسمي/g,'Official balance'],[/رصيد/g,'Balance'],
   [/ضمان كامل طوال مدة الاشتراك/g,'Full warranty for the subscription period'],[/ضمان كامل/g,'Full warranty'],[/بدون ضمان/g,'No warranty'],
   [/ضمان التفعيل فقط/g,'Activation warranty only'],[/ضمان تفعيل/g,'Activation warranty'],[/ضمان/g,'Warranty'],
@@ -155,9 +215,9 @@ function cleanEnglish(value:string){
  if(/[\u0600-\u06FF]/.test(t))return 'Details are shown in the bot before ordering';
  return t;
 }
-export const durationLabel=(value:string,lang:Lang)=>!value?(lang==='ar'?'المدة داخل البوت قبل الطلب':'Duration shown in the bot before ordering'):(lang==='ar'?cleanArabic(value):cleanEnglish(value));
-export const accountLabel=(value:string,lang:Lang)=>!value?(lang==='ar'?'تفاصيل نوع الحساب داخل البوت قبل الطلب':'Account details are shown in the bot before ordering'):(lang==='ar'?cleanArabic(value):cleanEnglish(value));
-export const warrantyLabel=(value:string,lang:Lang)=>!value?(lang==='ar'?'تفاصيل الضمان داخل البوت قبل الطلب':'Warranty details are shown in the bot before ordering'):(lang==='ar'?cleanArabic(value):cleanEnglish(value));
+export const durationLabel=(value:string,lang:Lang)=>!value?(lang==='ar'?'المدة داخل البوت قبل الطلب':'Duration shown in the bot before ordering'):displayText(lang==='ar'?cleanArabic(value):cleanEnglish(value),lang);
+export const accountLabel=(value:string,lang:Lang)=>!value?(lang==='ar'?'تفاصيل نوع الحساب داخل البوت قبل الطلب':'Account details are shown in the bot before ordering'):displayText(lang==='ar'?cleanArabic(value):cleanEnglish(value),lang);
+export const warrantyLabel=(value:string,lang:Lang)=>!value?(lang==='ar'?'تفاصيل الضمان داخل البوت قبل الطلب':'Warranty details are shown in the bot before ordering'):displayText(lang==='ar'?cleanArabic(value):cleanEnglish(value),lang);
 
 // Crash-proof storage: in-app webviews / private mode can throw on any
 // localStorage access, and corrupted favorites JSON must never white-screen
@@ -167,7 +227,19 @@ export function storageGet(key:string):string|null{try{return localStorage.getIt
 export function storageSet(key:string,value:string){memStore.set(key,value);try{localStorage.setItem(key,value)}catch{/* session-only */}}
 export function parseFavorites(raw:string|null):string[]{try{const v=JSON.parse(raw||'[]');if(!Array.isArray(v))return[];return[...new Set(v.filter((x):x is string=>typeof x==='string'&&isValidProductId(x)))].slice(0,500)}catch{return[]}}
 
-export function detailText(v:unknown,lang:Lang,fallback:string):string{const pick=(x:unknown):string=>typeof x==='string'?x:Array.isArray(x)?x.map(pick).filter(Boolean).join('\n'):x&&typeof x==='object'?pick((x as any)[lang]??(x as any).ar??(x as any).en??(x as any).text??(x as any).description??''):'';const t=pick(v).trim();return (t&&t!=='[object Object]'?t:fallback).slice(0,4000)}
+export function detailText(v:unknown,lang:Lang,fallback:string):string{const pick=(x:unknown):string=>typeof x==='string'?x:Array.isArray(x)?x.map(pick).filter(Boolean).join('\n'):x&&typeof x==='object'?pick((x as any)[lang]??(x as any).ar??(x as any).en??(x as any).text??(x as any).description??''):'';const t=pick(v).trim();return displayText((t&&t!=='[object Object]'?t:fallback).slice(0,6000),lang)}
+
+
+export const isOfficialSubscription=(p:Product):boolean=>{
+ if(!p.available||['Games','eSIM','Visa','Gift Cards','API'].includes(p.category))return false;
+ const name=p.name_en||'',acct=p.account_type||'';
+ if(/ليست تفعيل اشتراك رسمي|not.*official|shared|مشترك/i.test(acct+' '+name)||/bundle|pack/i.test(name))return false;
+ return /official subscription|official recharge/i.test(name)
+  ||/رصيد رسمي لحسابك الشخصي|اشتراك على حساب العميل|رابط تفعيل على حساب العميل|دعوة (?:عائلية )?على الإيميل الشخصي|كود تفعيل لحسابك الشخصي/.test(acct)
+  ||/key on your account|on your account$/i.test(name);
+};
+
+export const isStudentVerification=(p:Product):boolean=>p.available&&(/student[-_ ]verification|verification[-_ ]student/i.test(p.id+' '+p.name_en)||/تحقق.*(?:الطلاب|طلاب)|تحقق.*يوتيوب للطلاب/.test(p.name_ar));
 
 export const isSteamProduct=(p:Pick<Product,'id'|'name_ar'|'name_en'>)=>/(^|[-_])steam($|[-_])/i.test(p.id)||/\bsteam\b/i.test(p.name_en)||/ستيم/.test(p.name_ar);
 export const steamRegionNote=(lang:Lang)=>lang==='ar'?'تنبيه Steam: السعر المعروض لنسخة مصر/MENA فقط. قبل أي دفع، ابعت دولة حساب Steam (Store Country) بالظبط زي ما هي مكتوبة في Account Details، مش مكانك الحالي ولا دولة الـVPN. لو الدولة مختلفة، السعر ممكن يتغير أو Steam يمنع الهدية حسب المنطقة.':'Steam note: the shown price is for Egypt/MENA only; before any payment, send your Steam account country (Store Country) exactly as shown in Account Details, not your current location or VPN country. A different country may change the price or Steam may block the gift by region.';
@@ -193,8 +265,105 @@ export function validateCatalogue(d:unknown):Catalogue|null{
   if(!(x.selling_price_egp===null||(typeof x.selling_price_egp==='number'&&Number.isFinite(x.selling_price_egp)&&x.selling_price_egp>=0&&x.selling_price_egp<=10000000)))return null;
   if(typeof x.available!=='boolean')return null;
   if(x.featured_rank!==undefined&&x.featured_rank!==null&&!(typeof x.featured_rank==='number'&&Number.isFinite(x.featured_rank)))return null;
+  if(x.sale_pct!==undefined&&x.sale_pct!==null&&!(typeof x.sale_pct==='number'&&x.sale_pct>=5&&x.sale_pct<=95))return null;
+  if(x.old_price_egp!==undefined&&x.old_price_egp!==null&&!(typeof x.old_price_egp==='number'&&Number.isFinite(x.old_price_egp)&&x.old_price_egp>=0&&x.old_price_egp<=10000000))return null;
   if(x.available)available++;
  }
  if(c.available_count!==available)return null;
  return d as Catalogue;
+}
+
+// ---- Smart layered categories (2026-12-24) ----
+export type TopCat='ai'|'subs'|'games'|'cards'|'topup'|'esim'|'software'|'education'|'vpn';
+export const TOP_CATS:{id:TopCat;icon:string;ar:string;en:string}[]=[
+ {id:'ai',icon:'🤖',ar:'ذكاء اصطناعي',en:'AI'},
+ {id:'subs',icon:'👑',ar:'اشتراكات',en:'Subscriptions'},
+ {id:'games',icon:'🎮',ar:'ألعاب',en:'Games'},
+ {id:'cards',icon:'🎁',ar:'بطاقات هدايا',en:'Gift Cards'},
+ {id:'topup',icon:'⚡',ar:'شحن',en:'Top-up'},
+ {id:'esim',icon:'📶',ar:'eSIM',en:'eSIM'},
+ {id:'software',icon:'💻',ar:'برامج',en:'Software'},
+ {id:'education',icon:'🎓',ar:'تعليم',en:'Education'},
+ {id:'vpn',icon:'🛡️',ar:'VPN وأمان',en:'VPN & Security'}];
+const has=(p:Product,...ks:string[])=>{const t=`${p.id} ${p.name_en} ${p.name_ar}`.toLowerCase();return ks.some(k=>t.includes(k))};
+export function topCategory(p:Product):TopCat{
+ if(p.category==='eSIM')return 'esim';
+ if(p.category==='Games')return has(p,'top-up','top up','diamond','uc ','coins','شحن')?'topup':'games';
+ if(p.category==='Gift Cards'||p.category==='Visa')return 'cards';
+ if(has(p,'vpn','avast','avg ','bitdefender','antivirus','internet security','premium security','norton','kaspersky','malwarebytes','proton'))return 'vpn';
+ if(has(p,'coursera','edx','udemy','duolingo','brilliant','skillshare','linkedin learning','education','تعليم'))return 'education';
+ if(p.category==='AI'||p.category==='API')return 'ai';
+ if(p.category==='Design')return 'software';
+ if(has(p,'microsoft','office','windows','adobe','canva','autodesk','alight'))return 'software';
+ return 'subs';
+}
+export function subCategory(p:Product):string{
+ const top=topCategory(p);
+ if(top==='ai'){if(has(p,'chatgpt','openai','codex'))return has(p,'api','codex','token','credit')?'Codex / API':'ChatGPT';if(has(p,'claude'))return 'Claude';if(has(p,'gemini','google ai'))return 'Gemini';if(has(p,'api','token','credit'))return 'API';return 'أدوات AI أخرى'}
+ if(top==='games'){if(has(p,'steam'))return 'Steam';if(has(p,'epic'))return 'Epic';if(has(p,'psn','playstation','ps5','ps4'))return 'PlayStation';if(has(p,'xbox'))return 'Xbox';if(has(p,'gog'))return 'GOG';if(has(p,'nintendo'))return 'Nintendo';return 'ألعاب أخرى'}
+ if(top==='cards'){if(has(p,'apple'))return 'Apple';if(has(p,'steam'))return 'Steam';if(has(p,'playstation','psn'))return 'PlayStation';if(has(p,'xbox'))return 'Xbox';if(has(p,'google play'))return 'Google Play';if(has(p,'amazon'))return 'Amazon';if(has(p,'visa'))return 'Visa';return 'بطاقات أخرى'}
+ if(top==='software'){if(has(p,'adobe'))return 'Adobe';if(has(p,'canva'))return 'Canva';if(has(p,'microsoft','office','windows'))return 'Microsoft';return 'برامج أخرى'}
+ if(top==='vpn'){if(has(p,'vpn'))return 'VPN';return 'حماية وأمان'}
+ if(top==='esim')return 'eSIM دولي';
+ if(top==='education')return has(p,'coursera')?'Coursera':has(p,'duolingo')?'Duolingo':'تعليم أخرى';
+ if(top==='topup')return 'شحن ألعاب';
+ return has(p,'discord')?'Discord':has(p,'spotify')?'Spotify':has(p,'youtube')?'YouTube':'اشتراكات أخرى';
+}
+export const subLabel=(s:string,lang:Lang)=>lang==='en'?({'أدوات AI أخرى':'Other AI tools','ألعاب أخرى':'Other games','بطاقات أخرى':'Other cards','برامج أخرى':'Other software','حماية وأمان':'Security','eSIM دولي':'International eSIM','تعليم أخرى':'Other education','شحن ألعاب':'Game top-up','اشتراكات أخرى':'Other subscriptions'} as Record<string,string>)[s]||s:s;
+// Arabic-first display title: translate common English admin/slot words, de-shout caps.
+export function displayTitle(p:Product,lang:Lang):string{
+ let t=displayText(lang==='ar'?p.name_ar:p.name_en,lang);
+ if(lang==='ar'){
+  t=t.replace(/\bADMIN\b/gi,'حساب إداري').replace(/\bAdmin\b/g,'حساب إداري')
+     .replace(/CAN USE/gi,'يقدر يستخدم').replace(/\bPRO\b/g,'Pro').replace(/\bFW\b/g,'ضمان كامل').replace(/\bNW\b/g,'بدون ضمان')
+     .replace(/\bSlot\b/gi,'مكان').replace(/\bFamily Add\b/gi,'إضافة عائلة').replace(/\bMembers\b/gi,'أعضاء')
+     .replace(/\bRedeem Link\b/gi,'رابط تفعيل').replace(/\bKey on Your Account\b/gi,'مفتاح على حسابك')
+     .replace(/\bWithout Warranty\b/gi,'بدون ضمان').replace(/\bFull Warranty\b/gi,'ضمان كامل')
+     .replace(/([A-Za-z][A-Za-z0-9+.'-]*(?:\s+[A-Za-z0-9+.'-]+)*)/g,'\u2066$1\u2069')
+     .replace(/(\d)\s+(?=[\u0600-\u06FF])/g,'$1\u200f ')
+     .replace(/\s{2,}/g,' ').trim();
+ }
+ return t;
+}
+
+// Features + why-choose (Ali 2026-12-24): honest use-case features per app/category,
+// derived only from the product's own name/category/duration/warranty/account type.
+// No invented quotas/specs; exact limits stay confirmed in the bot before payment.
+const BRAND_FEATURES:[RegExp,string[],string[]][]=[
+ [/chatgpt|openai|codex/i,['مساعد ذكاء اصطناعي للمحادثة والكتابة والتلخيص','يساعد في البرمجة وشرح الأكواد والأفكار','مناسب للدراسة والشغل اليومي وصناعة المحتوى'],['AI assistant for chat, writing and summaries','Helps with coding, code explanations and ideas','Good for study, daily work and content creation']],
+ [/claude/i,['قوي في النصوص الطويلة والتحليل والكتابة','ممتاز للبرمجة ومراجعة الأكواد والمستندات','أسلوب هادئ ودقيق في الشرح'],['Strong with long texts, analysis and writing','Great for coding and reviewing code and documents','Calm, precise explanations']],
+ [/gemini|google ai/i,['ذكاء اصطناعي من Google مرتبط بخدماتها','يساعد في البحث والكتابة والصور حسب الخطة','مناسب لو شغلك على Gmail وDrive وDocs'],['Google AI connected to Google services','Helps with search, writing and images by plan','Best if your work lives in Gmail, Drive and Docs']],
+ [/perplexity/i,['بحث ذكي بإجابات موثقة بالمصادر','أسرع من البحث التقليدي في الأسئلة المباشرة','مناسب للبحث والدراسة والمقارنات'],['Smart search with sourced answers','Faster than classic search for direct questions','Good for research, study and comparisons']],
+ [/canva/i,['تصميم بوستات وعروض وسوشيال ميديا بقوالب جاهزة','عناصر وصور وخطوط مدفوعة حسب الخطة','سهل للمبتدئين وأسرع من برامج التصميم الثقيلة'],['Design posts, presentations and social media with templates','Premium elements, photos and fonts by plan','Beginner-friendly and faster than heavy design tools']],
+ [/adobe|photoshop|premiere|illustrator/i,['أدوات احترافية للصور والفيديو والتصميم','معيار الشغل الاحترافي في التصميم والمونتاج','مناسب لو شغلك الأساسي تصميم أو مونتاج'],['Professional tools for photo, video and design','The professional standard for design and editing','Best if design or editing is your main work']],
+ [/microsoft|office|windows/i,['Word وExcel وPowerPoint للشغل والدراسة','توافق كامل مع ملفات الشغل والجامعة','مناسب للطلاب والموظفين وأصحاب الأعمال'],['Word, Excel and PowerPoint for work and study','Full compatibility with work and university files','Good for students, employees and businesses']],
+ [/spotify/i,['موسيقى بدون إعلانات حسب الخطة','تحميل للاستماع بدون إنترنت حسب الخطة','قوائم تشغيل ذكية حسب ذوقك'],['Ad-free music by plan','Offline downloads by plan','Smart playlists for your taste']],
+ [/duolingo/i,['تعلم لغات بدروس قصيرة يومية','متابعة تقدم وتذكيرات تحافظ على الاستمرارية','مناسب لبناء عادة يومية خفيفة'],['Learn languages with short daily lessons','Progress tracking and reminders keep the streak','Good for building a light daily habit']],
+ [/coursera|udemy|edx|skillshare/i,['كورسات من جامعات وشركات عالمية','شهادات حسب الكورس والخطة','مناسب لتطوير مهارة أو تغيير مجال'],['Courses from global universities and companies','Certificates by course and plan','Good for upskilling or changing fields']],
+ [/vpn|nord|express|surfshark|proton/i,['تشفير اتصالك وحماية خصوصيتك على الشبكات العامة','تغيير موقعك الظاهري حسب الدول المتاحة','مناسب للسفر والشغل عن بعد'],['Encrypts your connection on public networks','Changes your apparent location by available countries','Good for travel and remote work']],
+ [/discord|nitro/i,['مزايا Discord إضافية حسب الخطة','جودة بث ورفع ملفات أعلى حسب الخطة','مناسب للاعبين والمجتمعات النشطة'],['Extra Discord perks by plan','Higher stream and upload quality by plan','Good for gamers and active communities']],
+ [/youtube/i,['مشاهدة بدون إعلانات حسب الخطة','تشغيل في الخلفية وتحميل حسب الخطة','مناسب لو YouTube استخدامك اليومي'],['Ad-free watching by plan','Background play and downloads by plan','Best if YouTube is your daily app']],
+ [/netflix|disney|hbo|shahid|osn/i,['محتوى ترفيهي حسب الخطة والمنطقة','جودة مشاهدة حسب الخطة','راجع المنطقة والتوافق في البوت قبل الدفع'],['Entertainment content by plan and region','Viewing quality by plan','Check region and compatibility in the bot first']],
+ [/figma/i,['تصميم واجهات وتجربة استخدام تعاوني','مشاركة مباشرة مع الفريق والمطورين','مناسب لمصممي UI/UX'],['Collaborative UI/UX design','Live sharing with team and developers','Good for UI/UX designers']],
+ [/notion/i,['تنظيم ملاحظات ومشاريع ومهام في مكان واحد','قواعد بيانات وقوالب جاهزة','مناسب للطلاب وفرق الشغل'],['Notes, projects and tasks in one place','Databases and ready templates','Good for students and work teams']],
+ [/grammarly|quillbot/i,['تصحيح وتحسين الكتابة الإنجليزية','اقتراحات أسلوب ووضوح حسب الخطة','مناسب للدراسة والشغل بالإنجليزي'],['Fix and improve English writing','Style and clarity suggestions by plan','Good for study and work in English']],
+ [/elevenlabs|voice/i,['تحويل نص لصوت واقعي حسب الخطة','مناسب للفيديوهات والتعليق الصوتي','راجع عدد الكريديت واللغة في البوت'],['Realistic text-to-speech by plan','Good for videos and voice-over','Check credits and language in the bot']],
+ [/midjourney|runway|kling|pika|leonardo|image|video ai/i,['توليد صور أو فيديو بالذكاء الاصطناعي حسب الخطة','مناسب لصناع المحتوى والإعلانات','راجع الكريديت والجودة في البوت قبل الدفع'],['AI image or video generation by plan','Good for creators and ads','Check credits and quality in the bot first']],
+];
+export function productFeatures(p:Product,lang:Lang):string[]{
+ const ar=lang==='ar';const hay=`${p.id} ${p.name_en} ${p.name_ar} ${p.category}`;
+ for(const[re,a,e]of BRAND_FEATURES)if(re.test(hay))return ar?a:e;
+ const cat=(p.category||'').toLowerCase();
+ if(/game/.test(cat)||/steam/.test(hay))return ar?['لعبة رقمية على حسابك أو هدية حسب نوع المنتج','راجع منطقة الحساب والتوافق قبل الدفع','التسليم سريع داخل البوت بعد تأكيد الدفع']:['Digital game on your account or as a gift by product type','Check account region and compatibility before payment','Fast delivery in the bot after payment confirmation'];
+ if(/esim/.test(cat))return ar?['إنترنت أثناء السفر بدون شريحة فعلية','تفعيل برقم/QR حسب الدولة والباقة','راجع توافق موبايلك والدولة قبل الدفع']:['Travel data without a physical SIM','QR activation by country and plan','Check phone compatibility and country before payment'];
+ if(/visa/.test(cat))return ar?['بطاقة مدفوعة مقدمًا للدفع أونلاين','القبول بيختلف حسب الموقع والمنطقة وعنوان الفوترة','مفيش وعد إنها هتتقبل في موقع معين — راجع البوت']:['Prepaid card for online payments','Acceptance varies by site, region and billing address','No promise it works on a specific site — check the bot'];
+ if(/gift/.test(cat))return ar?['رصيد/كود يضاف لحسابك حسب المنطقة','راجع منطقة الحساب قبل الدفع','التسليم سريع داخل البوت بعد تأكيد الدفع']:['Balance/code added to your account by region','Check account region before payment','Fast delivery in the bot after payment confirmation'];
+ if(/api/.test(cat))return ar?['رصيد API للمطورين والتطبيقات','تدفع على قد الاستخدام حسب الرصيد والمدة','مناسب لو بتبني تطبيق أو أتمتة']:['API credit for developers and apps','Pay by usage within credit and duration','Good if you build an app or automation'];
+ return ar?['اشتراك رقمي بسعر ومدة وضمان واضحين قبل الدفع','راجع نوع الحساب والمنطقة في البوت قبل الدفع','التسليم سريع داخل البوت بعد تأكيد الدفع']:['Digital subscription with clear price, duration and warranty','Check account type and region in the bot before payment','Fast delivery in the bot after payment confirmation'];
+}
+export function whyChoose(p:Product,lang:Lang):string{
+ const ar=lang==='ar';const w=(p.warranty||'').trim();
+ const full=/كامل|full/i.test(w),none=/بدون|no warranty|none/i.test(w);
+ if(ar)return full?`تختاره لو عايز ضمان كامل (${w}) وراحة بال طول المدة، وسعره ومدته واضحين قبل الدفع.`:none?'تختاره لو عايز أرخص سعر ومستعد تتحمل إنه بدون ضمان بعد التسليم.':`تختاره لو مدته وسعره مناسبين لاستخدامك، وضمانه: ${w||'تفاصيل الضمان داخل البوت قبل الطلب'}.`;
+ return full?`Choose it for full warranty (${w}) and peace of mind, with clear price and duration before payment.`:none?'Choose it for the lowest price if you accept no warranty after delivery.':`Choose it if its duration and price fit your use; warranty: ${w||'details in the bot before ordering'}.`;
 }
