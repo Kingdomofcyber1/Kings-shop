@@ -1645,3 +1645,10 @@ footer{padding-top:2rem;padding-bottom:calc(7rem + env(safe-area-inset-bottom))}
 @media(max-width:760px){
  section[id],.spotlight,.popular{scroll-margin-top:136px}
 }
+
+/* CLS reserve 2026-12-26: skeleton heights match loaded sections */
+.spotSkeleton .spotHead{min-height:44px}
+.popSkeleton .popCard{min-height:330px;flex:0 0 172px}
+.giftsSkeleton .giftCard{min-height:112px}
+@media(max-width:760px){.giftsSkeleton .giftCard{min-height:96px}}
+@media(max-width:760px){.popSkeleton .popCard{min-height:306px;flex-basis:154px}}
