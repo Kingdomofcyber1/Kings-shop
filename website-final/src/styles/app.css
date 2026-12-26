@@ -1653,6 +1653,7 @@ footer{padding-top:2rem;padding-bottom:calc(7rem + env(safe-area-inset-bottom))}
 @media(max-width:760px){.giftsSkeleton .giftCard{min-height:96px}}
 @media(max-width:760px){.popSkeleton .popCard{min-height:306px;flex-basis:154px}}
 
-/* 2026-12-26 a11y: eyebrow gold on dark hero gradient failed WCAG contrast (PageSpeed); bright gold passes AA */
-.hero .eyebrow,html[data-theme="dark"] .hero .eyebrow{color:#ffd34d}
+/* 2026-12-26 a11y: eyebrow on light hero panel failed WCAG contrast (PageSpeed); dark gold #7a5200 = 6.9:1 on white, bright gold only in dark theme */
+.hero .eyebrow{color:#7a5200}
+html[data-theme="dark"] .hero .eyebrow{color:#ffd34d}
 .skip:focus,.skip:focus-visible{top:1rem;position:fixed;z-index:60}
