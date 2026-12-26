@@ -3,10 +3,28 @@ export const safeId=(id:string)=>id.replace(/[^A-Za-z0-9_-]/g,'').slice(0,120);
 export const isValidProductId=(id:string)=>/^[A-Za-z0-9_-]{1,120}$/.test(id);
 export const productShareUrl=(id:string,base:string)=>isValidProductId(id)?`${base.split(/[?#]/)[0]}?product=${encodeURIComponent(id)}`:base.split(/[?#]/)[0];
 export const orderUrl=(p:Product,src='web5')=>`https://t.me/kings_shop_helper_bot?start=product_${safeId(p.id)}_${src}`;
-export const normalize=(s:string)=>s.toLowerCase().normalize('NFKD').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^a-z0-9\u0600-\u06FF]+/g,' ').trim();
-const aliases:Record<string,string>={'شات جي بي تي':'chatgpt','شاتجى بى تى':'chatgpt','تشات جي بي تي':'chatgpt','شات جيبتي':'chatgpt','جي بي تي':'gpt chatgpt','كلود':'claude','جيميناي':'gemini','جيميني':'gemini','جيميناى':'gemini','جوجل':'google','ميشي':'meshy','ميشى':'meshy','كانفا':'canva','كاب كات':'capcut','كابكت':'capcut','ستيم':'steam','بلايستيشن':'playstation|psn|ps','بلاي ستيشن':'playstation|psn|ps','اكس بوكس':'xbox','إكس بوكس':'xbox','في بي ان':'vpn','فيزا':'visa','ديسكورد':'discord','نترو':'nitro','سبوتيفاي':'spotify','يوتيوب':'youtube','دولينجو':'duolingo','كورسيرا':'coursera','ادوبي':'adobe','أدوبي':'adobe','فوتوشوب':'photoshop adobe','اليستريتور':'illustrator adobe','مايكروسوفت':'microsoft','اوفيس':'office microsoft','ويندوز':'windows microsoft','نورد':'nordvpn nord','اكسبريس':'expressvpn express','سيرفشارك':'surfshark','بروتون':'proton','كاسبرسكي':'kaspersky','افاست':'avast','بيت ديفيندر':'bitdefender','اليفن لابز':'elevenlabs','هيجن':'heygen','رنواي':'runway','ميدجيرني':'midjourney','بيربلكسيتي':'perplexity','كيرسر':'cursor','نوشن':'notion','فيجما':'figma','شريحة':'esim','اي سيم':'esim','بطاقة هدية':'gift card|giftcard','بطاقة':'card|gift','كارت هدية':'gift card|giftcard','كارت':'card|gift','هدية':'gift','العاب':'games game','لعبة':'game','ذكاء اصطناعي':'ai','اشتراك':'subscription','حساب':'account','ضمان':'warranty','مصر':'egypt eg','اليابان':'japan','امريكي':'us usa united states','أمريكي':'us usa united states','سعودي':'saudi','تركي':'turkey turkish','شهر':'month monthly 1m','سنة':'year yearly 1y 12m','دائم':'permanent lifetime perpetual','كود':'code key','مفتاح':'key code','رصيد':'balance credit credits','نجوم':'stars','جواهر':'gems','عملات':'coins','نقاط':'points'};
+export const normalize=(s:string)=>s.toLowerCase().normalize('NFKD').replace(/[\u0640\u064B-\u065F\u0670]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[^a-z0-9\u0600-\u06FF]+/g,' ').trim();
+const aliases:Record<string,string>={'شات جي بي تي':'chatgpt','شاتجى بى تى':'chatgpt','تشات جي بي تي':'chatgpt','شات جيبتي':'chatgpt','جي بي تي':'gpt chatgpt','كلود':'claude','جيميناي':'gemini','جيميني':'gemini','جيميناى':'gemini','جوجل':'google','ميشي':'meshy','ميشى':'meshy','كانفا':'canva','كاب كات':'capcut','كابكت':'capcut','ستيم':'steam','بلايستيشن':'playstation|psn|ps','بلاي ستيشن':'playstation|psn|ps','اكس بوكس':'xbox','إكس بوكس':'xbox','في بي ان':'vpn','فيزا':'visa','ديسكورد':'discord','نترو':'nitro','سبوتيفاي':'spotify','سوبتاي':'spotify','سبوتيفي':'spotify','سبوتيفاى':'spotify','اسبوتيفاي':'spotify','سبوتي':'spotify','تليجرام':'telegram','تيليجرام':'telegram','تلجرام':'telegram','نتفليكس':'netflix','واتساب':'whatsapp','انستجرام':'instagram','انستغرام':'instagram','تيك توك':'tiktok','فيسبوك':'facebook','جوجل بلاي':'google play','ابل':'apple','آبل':'apple','ايتونز':'itunes apple','امازون':'amazon','رازر':'razer','نينتندو':'nintendo','روبلوكس':'roblox','فري فاير':'free fire','ببجي':'pubg','فورتنايت':'fortnite','ماينكرافت':'minecraft','فالورانت':'valorant','جينشين':'genshin','فيفا':'fifa fc','جتا':'gta grand theft','لينكد ان':'linkedin','لينكدإن':'linkedin','زوم':'zoom','سكايب':'skype','تريلو':'trello','سلاك':'slack','جيت هب':'github','شوبيفاي':'shopify','وردبريس':'wordpress','كاب كت':'capcut','كانفا برو':'canva','جيميناي برو':'gemini','شات':'chatgpt|chat','ذكاء':'ai','يوتيوب':'youtube','دولينجو':'duolingo','كورسيرا':'coursera','ادوبي':'adobe','أدوبي':'adobe','فوتوشوب':'photoshop adobe','اليستريتور':'illustrator adobe','مايكروسوفت':'microsoft','اوفيس':'office microsoft','ويندوز':'windows microsoft','نورد':'nordvpn nord','اكسبريس':'expressvpn express','سيرفشارك':'surfshark','بروتون':'proton','كاسبرسكي':'kaspersky','افاست':'avast','بيت ديفيندر':'bitdefender','اليفن لابز':'elevenlabs','هيجن':'heygen','رنواي':'runway','ميدجيرني':'midjourney','بيربلكسيتي':'perplexity','كيرسر':'cursor','نوشن':'notion','فيجما':'figma','شريحة':'esim','اي سيم':'esim','بطاقة هدية':'gift card|giftcard','بطاقة':'card|gift','كارت هدية':'gift card|giftcard','كارت':'card|gift','هدية':'gift','العاب':'games game','لعبة':'game','ذكاء اصطناعي':'ai','اشتراك':'subscription','حساب':'account','ضمان':'warranty','مصر':'egypt eg','اليابان':'japan','امريكي':'us usa united states','أمريكي':'us usa united states','سعودي':'saudi','تركي':'turkey turkish','شهر':'month monthly 1m','سنة':'year yearly 1y 12m','دائم':'permanent lifetime perpetual','كود':'code key','مفتاح':'key code','رصيد':'balance credit credits','نجوم':'stars','جواهر':'gems','عملات':'coins','نقاط':'points'};
 export function searchText(p:Product){return normalize(`${p.id.replace(/-/g,' ')} ${p.name_ar} ${p.name_en} ${p.category} ${p.summary_ar} ${p.summary_en||''} ${p.duration} ${p.account_type} ${p.warranty}`)}
+// Typo tolerance: optimal-string-alignment distance (one transposition = 1),
+// bounded so a long query never turns search into a full edit-distance scan.
+export function editDistance(a:string,b:string,max=2){
+ if(Math.abs(a.length-b.length)>max)return max+1;
+ let prev2:number[]=[],prev=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){const cur=[i];
+  for(let j=1;j<=b.length;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+   if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])cur[j]=Math.min(cur[j],prev2[j-2]+1)}
+  if(Math.min(...cur)>max)return max+1;prev2=prev;prev=cur}
+ return prev[b.length];
+}
+const fuzzyLimit=(t:string)=>t.length>=7?2:t.length>=5?1:0;
+export function fuzzyInText(term:string,text:string){
+ const t=normalize(term),max=fuzzyLimit(t);if(!max||t.includes(' '))return false;
+ return text.split(' ').some(w=>w.length>=4&&Math.abs(w.length-t.length)<=max&&editDistance(t,w,max)<=max);
+}
+const queryCache=new Map<string,string[][]>();
 function queryGroups(raw:string){
+ const cached=queryCache.get(raw);if(cached)return cached;
  let q=normalize(raw.slice(0,80));const groups:string[][]=[];
  // Replace the longest spoken-Arabic phrases first. Each alias is an OR
  // group, while separate words in the query remain AND conditions. The old
@@ -15,12 +33,17 @@ function queryGroups(raw:string){
  for(const[k,v]of Object.entries(aliases).sort((a,b)=>normalize(b[0]).length-normalize(a[0]).length)){
   const key=normalize(k);if(q===key||q.startsWith(key+' ')||q.endsWith(' '+key)||q.includes(' '+key+' ')){groups.push(v.split('|'));q=normalize(q.replace(key,' '))}
  }
- for(const token of q.split(/\s+/).filter(Boolean))groups.push(token==='chatgpt'?['chatgpt','chat gpt']:token==='giftcard'?['gift card']:token==='esim'?['esim','e sim']:[token]);
- return groups;
+ for(const token of q.split(/\s+/).filter(Boolean)){
+  // A misspelled Arabic brand («سبوتفاي») still expands through its alias.
+  const near=fuzzyLimit(token)?Object.entries(aliases).filter(([k])=>{const key=normalize(k);return !key.includes(' ')&&key!==token&&editDistance(token,key,fuzzyLimit(token))<=fuzzyLimit(token)}).flatMap(([,v])=>v.split('|')):[];
+  groups.push([...new Set([token,...near,...(token==='chatgpt'?['chat gpt']:token==='giftcard'?['gift card']:token==='esim'?['e sim']:[])])]);
+ }
+ if(queryCache.size>64)queryCache.clear();
+ queryCache.set(raw,groups);return groups;
 }
 export function matchesSearch(p:Product,raw:string){
  if(!normalize(raw.slice(0,80)))return true;const hay=searchText(p);
- return queryGroups(raw).every(group=>group.some(term=>hay.includes(normalize(term))));
+ return queryGroups(raw).every(group=>group.some(term=>hay.includes(normalize(term))||fuzzyInText(term,hay)));
 }
 // Relevance for the default sort while searching: exact/prefix name hits
 // first, then name word-starts, name contains, category, summary-only.
@@ -39,8 +62,10 @@ export function searchScore(p:Product,raw:string){
    else if(name.startsWith(t+' ')||name.startsWith(t))best=Math.max(best,80);
    else if(name.includes(' '+t))best=Math.max(best,60);
    else if(name.includes(t))best=Math.max(best,45);
+   else if(fuzzyInText(t,name))best=Math.max(best,30);
    else if(cat.includes(t))best=Math.max(best,20);
    else if(sum.includes(t))best=Math.max(best,10);
+   else if(fuzzyInText(t,sum))best=Math.max(best,5);
   }
   score+=best;
  }
@@ -49,10 +74,10 @@ export function searchScore(p:Product,raw:string){
  return score;
 }
 // Language decides currency, always: Arabic shows جنيه only, English shows $ only ($ = EGP/57).
-export const price=(p:Product,_c:'EGP'|'USD',lang:Lang)=>p.selling_price_egp==null?(lang==='ar'?'السعر في البوت':'Price in the bot'):lang==='ar'?`${p.selling_price_egp.toLocaleString('en-US')} جنيه`:`$${(p.selling_price_egp/57).toFixed(2)}`;
+export const price=(p:Product,_c:'EGP'|'USD',lang:Lang)=>p.selling_price_egp==null?(lang==='ar'?'السعر في البوت':'Price in the bot'):lang==='ar'?`${p.selling_price_egp.toLocaleString('en-US')} ج.م.`:`$${(p.selling_price_egp/57).toFixed(2)}`;
 // Genuine verified previous price only — never derived/invented.
 export const oldPriceEgp=(p:Product)=>{if(p.selling_price_egp==null)return null;if(p.old_price_egp!=null&&p.old_price_egp>p.selling_price_egp)return p.old_price_egp;const pct=salePct(p);return pct?Math.round(p.selling_price_egp/(1-pct/100)/10)*10:null};
-export const oldPrice=(p:Product,lang:Lang)=>{const old=oldPriceEgp(p);return old!=null&&p.selling_price_egp!=null&&old>p.selling_price_egp?(lang==='ar'?`${old.toLocaleString('en-US')} جنيه`:`$${(old/57).toFixed(2)}`):null};
+export const oldPrice=(p:Product,lang:Lang)=>{const old=oldPriceEgp(p);return old!=null&&p.selling_price_egp!=null&&old>p.selling_price_egp?(lang==='ar'?`${old.toLocaleString('en-US')} ج.م.`:`$${(old/57).toFixed(2)}`):null};
 export const salePct=(p:Product)=>typeof p.sale_pct==='number'&&p.sale_pct>=5&&p.sale_pct<=95?Math.round(p.sale_pct):null;
 // Steam-style deal strip (Ali 2026-12-24): red -X% + navy/black old/new.
 // The product icon's dominant hue only nudges the red (343°..13°) and its
@@ -60,10 +85,10 @@ export const salePct=(p:Product)=>typeof p.sale_pct==='number'&&p.sale_pct>=5&&p
 // itself always stays recognisably red in both site themes.
 export const dealAccent=(iconHue:number,iconSaturation=78)=>{const hue=((Math.round(iconHue)%360)+360)%360;const sat=Math.min(92,Math.max(62,Math.round(iconSaturation)||78));return{hue:(343+(hue%31))%360,iconHue:hue,saturation:sat}};
 // Verified sale_pct wins (old = pre-sale price, new = catalogue price); otherwise the
-// automatic website 5% (old = catalogue price, new = price after 5% on one unit in bot).
-export type SteamDeal={pct:number;oldEgp:number;newEgp:number;kind:'sale'|'website'};
-export const steamDeal=(p:Product):SteamDeal|null=>{if(!p.available||p.selling_price_egp==null||p.selling_price_egp<=0)return null;const pct=salePct(p);if(pct){const old=oldPriceEgp(p);if(old!=null&&old>p.selling_price_egp)return{pct,oldEgp:old,newEgp:p.selling_price_egp,kind:'sale'}}const disc=Math.round(p.selling_price_egp*0.05);return disc>0?{pct:5,oldEgp:p.selling_price_egp,newEgp:p.selling_price_egp-disc,kind:'website'}:null};
-export const dealMoney=(egp:number,lang:Lang)=>lang==='ar'?`${egp.toLocaleString('en-US')} جنيه`:`$${(egp/57).toFixed(2)}`;
+// automatic 20% off whole first-order/cart total, no code (old = catalogue price, new = illustrative price after 20%; final total confirmed in bot).
+export type SteamDeal={pct:number;oldEgp:number;newEgp:number;kind:'sale'|'first-order'};
+export const steamDeal=(p:Product):SteamDeal|null=>{if(!p.available||p.selling_price_egp==null||p.selling_price_egp<=0)return null;const pct=salePct(p);if(pct){const old=oldPriceEgp(p);if(old!=null&&old>p.selling_price_egp)return{pct,oldEgp:old,newEgp:p.selling_price_egp,kind:'sale'}}const disc=Math.round(p.selling_price_egp*0.20);return disc>0?{pct:20,oldEgp:p.selling_price_egp,newEgp:p.selling_price_egp-disc,kind:'first-order'}:null};
+export const dealMoney=(egp:number,lang:Lang)=>lang==='ar'?`${egp.toLocaleString('en-US')} ج.م.`:`$${(egp/57).toFixed(2)}`;
 // Clean description template: what it is + duration + account type + warranty.
 export function productSummary(p:Product,lang:Lang):string{
  const raw=lang==='ar'?p.summary_ar:p.summary_en;let clean=displayText(raw||'',lang);
@@ -113,7 +138,8 @@ export function displayText(value:unknown,lang:Lang):string{
 const categoryAr:Record<string,string>={All:'الكل',AI:'ذكاء اصطناعي',Games:'ألعاب',Design:'تصميم',Services:'خدمات',Entertainment:'ترفيه وتعليم',API:'واجهات API',eSIM:'شرائح eSIM',Visa:'بطاقات Visa','Gift Cards':'بطاقات هدايا'};
 export const categoryLabel=(value:string,lang:Lang)=>lang==='ar'?(categoryAr[value]||value):value;
 
-function cleanArabic(value:string){
+const labelCache=new Map<string,string>();const cachedLabel=(k:string,f:()=>string)=>{const hit=labelCache.get(k);if(hit!==undefined)return hit;const v=f();if(labelCache.size>4000)labelCache.clear();labelCache.set(k,v);return v};
+function cleanArabicRaw(value:string){
  let t=String(value||'').replace(/مفت��ح/g,'مفتاح').replace(/حسابك وحسابك/g,'حسابك')
   .replace(/\bFW\b/g,'').replace(/\bSW\b/g,'').replace(/\bNW\b/g,'').replace(/\b1DW\b/g,'').replace(/\bW1M\b/g,'')
   .replace(/\(\s*\)/g,'').replace(/\s{2,}/g,' ').trim();
@@ -134,7 +160,7 @@ function cleanArabic(value:string){
  return t.replace(/\s+([،,.])/g,'$1').replace(/\s{2,}/g,' ').replace(/\s+[-–—|]$/,'').trim();
 }
 
-function cleanEnglish(value:string){
+function cleanEnglishRaw(value:string){
  let t=String(value||'').replace(/مفت��ح/g,'Key');
  const exact:Record<string,string>={
   'تفاصيل الضمان داخل البوت قبل الطلب':'Warranty details are shown in the bot before ordering',
@@ -215,6 +241,8 @@ function cleanEnglish(value:string){
  if(/[\u0600-\u06FF]/.test(t))return 'Details are shown in the bot before ordering';
  return t;
 }
+const cleanArabic=(v:string)=>cachedLabel('ar:'+v,()=>cleanArabicRaw(v));
+const cleanEnglish=(v:string)=>cachedLabel('en:'+v,()=>cleanEnglishRaw(v));
 export const durationLabel=(value:string,lang:Lang)=>!value?(lang==='ar'?'المدة داخل البوت قبل الطلب':'Duration shown in the bot before ordering'):displayText(lang==='ar'?cleanArabic(value):cleanEnglish(value),lang);
 export const accountLabel=(value:string,lang:Lang)=>!value?(lang==='ar'?'تفاصيل نوع الحساب داخل البوت قبل الطلب':'Account details are shown in the bot before ordering'):displayText(lang==='ar'?cleanArabic(value):cleanEnglish(value),lang);
 export const warrantyLabel=(value:string,lang:Lang)=>!value?(lang==='ar'?'تفاصيل الضمان داخل البوت قبل الطلب':'Warranty details are shown in the bot before ordering'):displayText(lang==='ar'?cleanArabic(value):cleanEnglish(value),lang);
@@ -311,7 +339,8 @@ export function subCategory(p:Product):string{
 }
 export const subLabel=(s:string,lang:Lang)=>lang==='en'?({'أدوات AI أخرى':'Other AI tools','ألعاب أخرى':'Other games','بطاقات أخرى':'Other cards','برامج أخرى':'Other software','حماية وأمان':'Security','eSIM دولي':'International eSIM','تعليم أخرى':'Other education','شحن ألعاب':'Game top-up','اشتراكات أخرى':'Other subscriptions'} as Record<string,string>)[s]||s:s;
 // Arabic-first display title: translate common English admin/slot words, de-shout caps.
-export function displayTitle(p:Product,lang:Lang):string{
+export function displayTitle(p:Product,lang:Lang):string{return cachedLabel('title:'+lang+':'+p.id+':'+(lang==='ar'?p.name_ar:p.name_en),()=>displayTitleRaw(p,lang))}
+function displayTitleRaw(p:Product,lang:Lang):string{
  let t=displayText(lang==='ar'?p.name_ar:p.name_en,lang);
  if(lang==='ar'){
   t=t.replace(/\bADMIN\b/gi,'حساب إداري').replace(/\bAdmin\b/g,'حساب إداري')
