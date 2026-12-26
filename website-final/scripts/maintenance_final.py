@@ -82,7 +82,7 @@ def publish(dry_run=False):
  for old in ['website-prototype','website-v2-app','website-v2']:
   stage(old+'/index.html',src_bytes=red.encode())
  # source/docs (no node_modules/dist/data images bulk? include source)
- for base in ['src','server','python','scripts','tests','docs','cpp','csharp','supabase','public']:
+ for base in ['en','ar','src','server','python','scripts','tests','docs','cpp','csharp','supabase','public']:
   for src in (ROOT/base).rglob('*'):
    if src.is_file() and 'data/images' not in str(src) and '__pycache__' not in src.parts and src.suffix.lower() in SOURCE_TEXT_EXTS:
     stage('website-final/'+base+'/'+str(src.relative_to(ROOT/base)),src_path=src)
