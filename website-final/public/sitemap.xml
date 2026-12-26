@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/</loc></url>
+<url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/ar/</loc></url>
+<url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/en/</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=007-first-light-deluxe-ps5</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=100-api-claude-1m</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=a-short-hike-steam</loc></url>
@@ -367,6 +369,7 @@
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=granola-business-12m</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=green-hell-steam-eg</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=grok-api-10usd-1m</loc></url>
+<url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=grok-cursor-premium-w5d-7d</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=grok-plus-1-3m</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=grok-plus-1m-d65bf21c</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=grok-premium-14d</loc></url>
@@ -404,6 +407,7 @@
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=ipvanish-complete-24m</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=ipvanish-essential-24m</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=it-takes-two-ea-app</loc></url>
+<url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=it-takes-two-steam-eg</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=jam-dev-team-1y</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=jetbrains</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=jetbrains-edu-12m</loc></url>
@@ -673,9 +677,15 @@
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=tekken-8-steam-eg</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=telegram-stars-100</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=telegram-stars-1000</loc></url>
+<url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=telegram-stars-10000</loc></url>
+<url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=telegram-stars-1500</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=telegram-stars-250</loc></url>
+<url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=telegram-stars-2500</loc></url>
+<url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=telegram-stars-350</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=telegram-stars-50</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=telegram-stars-500</loc></url>
+<url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=telegram-stars-5000</loc></url>
+<url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=telegram-stars-750</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=terraria-steam</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=terraria-steam-steam-eg</loc></url>
 <url><loc>https://kingdomofcyber1.github.io/Kings-shop/website/?product=the-alters-ps5</loc></url>
