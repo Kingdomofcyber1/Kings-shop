@@ -47,53 +47,69 @@
 
   /* Offline banner */
   var banner = css(el('div'), { position: 'fixed', top: '0', left: '0', right: '0', zIndex: '9998',
-    background: '#7c2d12', color: '#fff7ed', font: '600 13px system-ui,sans-serif', textAlign: 'center',
+    background: '#14213d', color: '#eef3fb', font: '600 13px system-ui,sans-serif', textAlign: 'center',
     padding: 'calc(6px + env(safe-area-inset-top)) 12px 6px', display: 'none' });
   banner.setAttribute('role', 'status');
   document.body.appendChild(banner);
 
-  /* Floating install button + dismiss */
-  var wrap = css(el('div'), { position: 'fixed', zIndex: '9997', display: 'flex', gap: '6px', alignItems: 'center',
-    bottom: 'calc(84px + env(safe-area-inset-bottom))', insetInlineEnd: '12px' });
-  var btn = css(el('button'), { background: 'linear-gradient(135deg,#b8860b,#d4af37)', color: '#1a1205', border: '0',
-    borderRadius: '999px', padding: '10px 16px', font: '800 14px system-ui,sans-serif', cursor: 'pointer',
-    boxShadow: '0 6px 20px rgba(0,0,0,.35)' });
+  /* Calm inline install button (Gemini trust review 2026-12-27): never
+     floating, so it can never cover prices/buttons/text. It mounts in
+     the trust panel's official-links row (#ks-install-slot), falling
+     back to the footer links; dismiss-once (14 days) is preserved. */
+  var wrap = css(el('span'), { display: 'inline-flex', gap: '4px', alignItems: 'center', verticalAlign: 'middle' });
+  var btn = css(el('button'), { background: 'transparent', color: 'inherit', border: '1px solid #9db9ec',
+    borderRadius: '999px', padding: '8px 14px', minHeight: '40px', font: '700 13px system-ui,sans-serif', cursor: 'pointer' });
   btn.type = 'button';
-  var x = css(el('button', '✕'), { background: 'rgba(13,15,18,.85)', color: '#f6f7f9', border: '0', borderRadius: '999px',
-    width: '30px', height: '30px', font: '700 13px system-ui,sans-serif', cursor: 'pointer' });
-  x.type = 'button';
-  wrap.appendChild(btn); wrap.appendChild(x);
-  document.body.appendChild(wrap);
+  /* No stray dismiss x beside the inline button (Gemini re-review);
+     dismiss lives inside the instructions modal instead. */
+  wrap.appendChild(btn);
+  function mountInstall() {
+    var slot = document.getElementById('ks-install-slot') || document.querySelector('footer .footLinks');
+    if (slot && wrap.parentNode !== slot) slot.appendChild(wrap);
+    else if (!slot && wrap.parentNode) wrap.parentNode.removeChild(wrap);
+  }
+  if (window.MutationObserver) {
+    var mountTimer = null;
+    new MutationObserver(function () {
+      if (mountTimer) return;
+      mountTimer = setTimeout(function () { mountTimer = null; mountInstall(); }, 120);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
 
   /* Instructions / download modal */
-  var modal = css(el('div'), { position: 'fixed', inset: '0', zIndex: '9999', background: 'rgba(2,6,23,.72)',
+  var modal = css(el('div'), { position: 'fixed', inset: '0', zIndex: '9999', background: 'rgba(15,23,42,.62)',
     display: 'none', alignItems: 'center', justifyContent: 'center', padding: '16px' });
   modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true');
-  var card = css(el('div'), { background: '#0d0f12', color: '#f6f7f9', border: '1px solid #d4af37', borderRadius: '16px',
+  var card = css(el('div'), { background: '#14213d', color: '#eef3fb', border: '1px solid #33507f', borderRadius: '16px',
     maxWidth: '420px', width: '100%', padding: '20px', font: '400 15px/1.6 system-ui,sans-serif',
     boxShadow: '0 20px 60px rgba(0,0,0,.5)' });
-  var h = css(el('h3'), { margin: '0 0 10px', color: '#d4af37' });
-  var pA = el('p'), pI = el('p'), pD = el('p'), status = css(el('p'), { color: '#cbd5e1', minHeight: '1.2em' });
+  var h = css(el('h3'), { margin: '0 0 10px', color: '#ffffff' });
+  var pA = el('p'), pI = el('p'), pD = el('p'), status = css(el('p'), { color: '#b7c3d8', minHeight: '1.2em' });
   [pA, pI, pD, status].forEach(function (p) { p.style.margin = '6px 0'; });
-  var dl = css(el('button'), { background: 'linear-gradient(135deg,#b8860b,#d4af37)', color: '#1a1205', border: '0',
+  var dl = css(el('button'), { background: '#1d4ed8', color: '#ffffff', border: '0',
     borderRadius: '999px', padding: '10px 16px', font: '800 14px system-ui,sans-serif', cursor: 'pointer', marginTop: '8px' });
   dl.type = 'button';
-  var close = css(el('button'), { background: 'transparent', color: '#f6f7f9', border: '1px solid #475569',
+  var close = css(el('button'), { background: 'transparent', color: '#eef3fb', border: '1px solid #5b7299',
     borderRadius: '999px', padding: '9px 16px', font: '700 14px system-ui,sans-serif', cursor: 'pointer',
     marginTop: '8px', marginInlineStart: '8px' });
   close.type = 'button';
+  var dismissBtn = css(el('button'), { background: 'transparent', color: '#b7c3d8', border: '0',
+    borderRadius: '999px', padding: '9px 10px', font: '600 13px system-ui,sans-serif', cursor: 'pointer',
+    marginTop: '8px', marginInlineStart: '4px', textDecoration: 'underline' });
+  dismissBtn.type = 'button';
   card.appendChild(h); card.appendChild(pA); card.appendChild(pI); card.appendChild(pD);
-  card.appendChild(dl); card.appendChild(close); card.appendChild(status);
+  card.appendChild(dl); card.appendChild(close); card.appendChild(dismissBtn); card.appendChild(status);
   modal.appendChild(card);
   document.body.appendChild(modal);
 
   function sync() {
     var L = t(), rtl = lang() === 'ar';
     document.documentElement.dir = document.documentElement.dir || (rtl ? 'rtl' : 'ltr');
-    btn.textContent = L.install; x.setAttribute('aria-label', L.dismiss); x.title = L.dismiss;
+    btn.textContent = L.install; dismissBtn.textContent = L.dismiss;
     banner.textContent = L.offline;
     banner.style.display = navigator.onLine ? 'none' : 'block';
-    wrap.style.display = (standalone() || dismissed()) ? 'none' : 'flex';
+    mountInstall();
+    wrap.style.display = (standalone() || dismissed()) ? 'none' : 'inline-flex';
     h.textContent = L.title; pA.textContent = L.android; pI.textContent = L.ios; pD.textContent = L.desktop;
     close.textContent = L.close;
     var ready = false;
@@ -105,8 +121,9 @@
     if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; sync(); }).catch(function () {}); }
     else { sync(); modal.style.display = 'flex'; }
   });
-  x.addEventListener('click', function () {
+  dismissBtn.addEventListener('click', function () {
     try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
+    modal.style.display = 'none';
     sync();
   });
   close.addEventListener('click', function () { modal.style.display = 'none'; });
