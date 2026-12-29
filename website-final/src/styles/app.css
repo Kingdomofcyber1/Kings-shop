@@ -422,7 +422,7 @@ html[data-theme="dark"] .badge.combined{background:linear-gradient(90deg,#172554
 /* placeholder brand tile (no crown placeholder) */
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;background:linear-gradient(145deg,hsl(var(--hue) 85% 92%),hsl(calc(var(--hue) + 60) 85% 82%));color:#111;border:1px solid var(--line);text-align:center;padding:.4rem}
 .tile b{font-size:1.6rem;line-height:1;letter-spacing:.04em}
-.tile small{font-size:.68rem;font-weight:700;opacity:.75;white-space:normal}
+.tile small{font-size:.68rem;font-weight:700;opacity:1;white-space:normal}
 .popTile{width:100%;height:112px;border-radius:13px}
 html[data-theme="dark"] .tile{background:linear-gradient(145deg,hsl(var(--hue) 70% 22%),hsl(calc(var(--hue) + 60) 70% 14%));color:#fff}
 /* category layers: thermal degree per card, no visible scrollbars */
@@ -1812,329 +1812,47 @@ html[data-theme="dark"] .heroSuggest button:hover{background:#1d2635}
  header .installBtn{display:none}
 }
 
-/* Trust-first preview 2026-12-27: calm, official, light-first */
-html[data-theme="light"]{--bg:#f7f8fa;--panel:#ffffff;--text:#172033;--muted:#5b6577;--line:#dfe4ec;--gold:#b8860b}
-html[data-theme="light"] body{background:#f7f8fa}
-html[data-theme="light"] .bg{background:linear-gradient(180deg,#ffffff 0,#f7f8fa 46%,#eef2f7 100%)}
-html[data-theme="light"] .bg i{display:none}
-.topbar{background:#172033;color:#fff;font-weight:700;line-height:1.55;padding:.5rem 1rem}
-header{background:rgba(255,255,255,.96)!important;border-bottom:1px solid var(--line);box-shadow:0 6px 24px rgba(23,32,51,.06)}
-html[data-theme="dark"] header{background:rgba(13,17,24,.96)!important}
-.brandName{font-weight:900;letter-spacing:-.02em}
-.hero{padding:1.35rem 0 1rem;gap:1.2rem}
-.hero h1{font-size:clamp(1.9rem,5vw,3.35rem);line-height:1.28;letter-spacing:-.025em;max-width:46rem}
-.hero p{font-size:1.02rem;line-height:1.85}
-.eyebrow{background:#eef4ff!important;color:#24457a!important;border:1px solid #cfddf5!important}
-html[data-theme="dark"] .eyebrow{background:#17243a!important;color:#bcd2ff!important;border-color:#2c4166!important}
-.heroActions .btn{min-height:46px;border-radius:12px}
-.heroSearchBox{border-radius:14px;box-shadow:0 8px 24px rgba(23,32,51,.07)}
-.trust{margin-top:.9rem}
-.trust>*{border-radius:14px!important;box-shadow:none!important}
-.discountTrust{background:#f3f7ff!important;border-color:#d5e2f5!important}
-.availTrust{background:#f2fbf6!important;border-color:#cfe9d8!important}
-html[data-theme="dark"] .discountTrust,html[data-theme="dark"] .availTrust{background:#151d2b!important;border-color:#2b3a52!important}
-.trustPanel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:1.15rem;margin:.35rem 0 1.25rem;box-shadow:0 12px 34px rgba(23,32,51,.06)}
-.trustPanelHead{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}
-.trustPanelHead h2{margin:.25rem 0 0;font-size:1.45rem;line-height:1.35;letter-spacing:-.02em}
-.trustSteps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin:0;padding:0}
-.trustSteps li{display:flex;gap:.65rem;align-items:flex-start;background:color-mix(in srgb,var(--panel) 88%,#eef4ff);border:1px solid var(--line);border-radius:16px;padding:.85rem;min-height:112px}
-.trustSteps b{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#172033;color:#fff;font-size:.92rem}
-.trustSteps strong{display:block;line-height:1.45;margin-bottom:.25rem}
-.trustSteps span{display:block;color:var(--muted);line-height:1.65;font-size:.92rem}
-.officialLinks{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
-.officialLinks>span{font-weight:800;margin-inline-end:.2rem}
-.officialLinks a{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:.48rem .78rem;font-weight:750;text-decoration:none}
-.officialLinks a:hover{border-color:#9db8dd;background:#f3f7ff}
-html[data-theme="dark"] .officialLinks a:hover{background:#17243a}
-.trustSafety{margin:.9rem 0 0;background:#fff8e6;border:1px solid #f0d47c;color:#5f4700;border-radius:14px;padding:.75rem .9rem;line-height:1.75;font-weight:650}
-html[data-theme="dark"] .trustSafety{background:#2a2110;color:#ffe2a1;border-color:#6b551c}
-.badge.sale{background:#fff1f2;color:#9f1239;border-color:#fecdd3;font-weight:800}
-html[data-theme="dark"] .badge.sale{background:#35141d;color:#fda4af;border-color:#6d2435}
-.row,.popCard,.spotSlide{box-shadow:0 8px 24px rgba(23,32,51,.045)}
+/* Gemini revert blockers 2026-12-27: keep old gold design + discounts.
+   Toast clears install pill (bottom:84px) and bottom nav; promo/trust
+   boxes never clip; no stray horizontal scrollbar; 20% badge readable. */
+html,body{overflow-x:clip;max-width:100%}
+html{scrollbar-gutter:auto}
+.cats,.spotTrack,.popTrack,.subChips,.quickCats{scrollbar-width:none}
+.cats::-webkit-scrollbar,.spotTrack::-webkit-scrollbar,.popTrack::-webkit-scrollbar,.subChips::-webkit-scrollbar,.quickCats::-webkit-scrollbar{display:none;width:0;height:0}
+.trust{grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:visible}
+.trust>*{min-width:0;overflow:visible;overflow-wrap:break-word}
+.trust .discountTrust{white-space:normal;text-wrap:balance}
+.badges .badge.combined{font-weight:850;border:1px solid rgba(185,28,28,.35);background:rgba(220,38,38,.08);color:#991b1b}
+html[data-theme="dark"] .badges .badge.combined{color:#fca5a5;background:rgba(220,38,38,.14)}
+.oldPrice{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#dc2626}
 @media(max-width:760px){
-  .topbar{font-size:.78rem;padding:.48rem .7rem}
-  .hero{padding-top:1rem}
-  .hero h1{font-size:1.95rem}
-  .hero p{font-size:.98rem;line-height:1.8}
-  .heroActions{display:grid;grid-template-columns:1fr 1fr}
-  .heroActions .gold{grid-column:1/-1}
-  .trustPanel{padding:1rem;border-radius:18px}
-  .trustPanelHead{display:block}
-  .trustPanelHead .btn{margin-top:.75rem;width:100%}
-  .trustSteps{grid-template-columns:1fr 1fr}
-  .trustSteps li{min-height:126px;padding:.75rem}
-  .officialLinks a{padding:.5rem .7rem}
+  .purchaseToast{bottom:calc(152px + env(safe-area-inset-bottom));inset-inline:.75rem auto;width:min(280px,calc(100vw - 1.5rem));max-height:38vh;overflow:auto;z-index:55}
+  .hero{overflow:visible}
+  .trust{margin-bottom:.25rem}
 }
-@media(max-width:430px){
-  .trustSteps{grid-template-columns:1fr}
-  .trustSteps li{min-height:0}
-  .heroActions{grid-template-columns:1fr}
+@media(min-width:761px){
+  .purchaseToast{bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 
-/* Trust preview screenshot fixes: restore hero inset, calm secondary CTAs */
-.hero{padding:1.35rem 1.4rem 1.1rem}
-.hero>div{min-width:0}
-.hero .eyebrow{display:inline-flex;width:fit-content;max-width:100%;line-height:1.55}
-.heroActions a.btn{background:#fff!important;color:#172033!important;border:1px solid #cbd5e1!important;box-shadow:none!important}
-html[data-theme="dark"] .heroActions a.btn{background:#151d2b!important;color:#eef4ff!important;border-color:#34445e!important}
-.brandMark{display:inline-flex!important}
-.brand img{width:36px;height:36px;flex:0 0 36px;border-radius:10px}
-.installVip{bottom:92px!important}
+/* Gemini NOT APPROVED 2026-12-27 decisive mobile hero fix.
+   Keep old gold/discount design; remove overlapping overlays from first viewport. */
 @media(max-width:760px){
-  .hero{padding:1rem .95rem .9rem}
-  .hero h1{font-size:1.72rem;line-height:1.42}
-  .hero p{font-size:.94rem;line-height:1.75}
-  .heroActions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:.55rem}
-  .heroActions .gold{grid-column:1/-1}
-  .heroActions .btn{min-height:46px;padding-inline:.55rem}
-  .brand img{width:32px;height:32px;flex-basis:32px}
-}
-@media(max-width:430px){
-  .heroActions{grid-template-columns:1fr 1fr!important}
-}
-.hero .eyebrow{border-radius:999px!important;padding:.32rem .75rem}
-
-/* Gemini NEEDS FIXES 2026-12-27: compact first screen, calm discount,
-   dot-only bell, small availability line, inline install slot. */
-.bellBadge.bellDot{min-width:9px;width:9px;height:9px;padding:0;top:2px;inset-inline-end:2px}
-.discountLine{display:flex;flex-direction:column;gap:.1rem;margin:.65rem 0 0;padding:.5rem .75rem;border:1px solid #d5e2f5;border-radius:12px;background:#f3f7ff;color:#24457a;font-size:.86rem;font-weight:750;line-height:1.55;text-align:center}
-.discountLine small{color:var(--muted);font-weight:600;font-size:.78rem}
-html[data-theme="dark"] .discountLine{background:#151d2b;border-color:#2b3a52;color:#bcd2ff}
-.installSlot{display:inline-flex;align-items:center}
-.island{background:transparent!important;box-shadow:none!important;padding:0!important;margin-top:.35rem}
-.islandPill{color:var(--muted)!important;font-size:.82rem;font-weight:650;min-height:30px!important;padding:.2rem .6rem!important;gap:.45rem}
-.islandDot{width:7px;height:7px;box-shadow:none}
-.island.open{background:var(--panel)!important;border:1px solid var(--line);box-shadow:0 10px 30px rgba(23,32,51,.12)!important;padding:.5rem!important}
-.islandBody button,.islandBody a{background:var(--panel2);color:var(--text);border-color:var(--line)}
-.islandNote{color:var(--muted);opacity:1}
-@media(max-width:760px){
-  .topbar{font-size:.74rem;padding:.38rem .6rem;line-height:1.5}
-  header{min-height:50px;padding:.3rem .55rem}
-  .hero{margin-top:.45rem;padding:.8rem .85rem .75rem;border-radius:16px}
-  .hero .eyebrow{font-size:.76rem;padding:.22rem .6rem}
-  .hero h1{font-size:1.38rem;line-height:1.4;margin:.35rem 0 .25rem}
-  .hero p{font-size:.9rem;line-height:1.65}
+  html{scrollbar-width:none}
+  html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+  .purchaseToast{display:none!important}
+  .installVip,.installPill,.ks-install-pill{display:none!important}
+  main{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+  .hero{padding-top:.65rem;padding-bottom:.7rem;margin-bottom:.65rem}
+  .hero h1{font-size:1.82rem;line-height:1.28;margin:.35rem 0}
+  .hero p{margin:.35rem 0;line-height:1.55}
+  .heroActions{margin-top:.65rem}
   .heroSearch{margin-top:.65rem}
-  .heroSearchBox{padding:.25rem .25rem .25rem .65rem;border-radius:13px}
-  [dir="rtl"] .heroSearchBox{padding:.25rem .65rem .25rem .25rem}
-  .heroSearchBox input{font-size:.98rem;padding:.5rem .15rem}
-  .heroSearchBtn{min-height:42px;padding:.55rem 1rem;border-radius:10px}
   .heroChips{display:none}
-  .heroActions{display:grid!important;grid-template-columns:1.2fr 1fr 1fr!important;gap:.45rem;margin-top:.6rem}
-  .heroActions .gold{grid-column:auto}
-  .heroActions .btn{min-height:44px;font-size:.9rem;padding-inline:.35rem;white-space:nowrap}
-  .discountLine{margin-top:.55rem;padding:.45rem .6rem;font-size:.82rem}
-  .spotlight{margin-top:.7rem}
-  .spotHead h2{font-size:1.05rem}
-  .trustPanel{margin-top:.9rem}
+  .trust{margin-top:.65rem;margin-bottom:.35rem}
+  .spotlight{margin-bottom:calc(132px + env(safe-area-inset-bottom))}
+  footer{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
 }
-@media(max-width:430px){.heroActions{grid-template-columns:1.2fr 1fr 1fr!important}}
-
-.discountLine>span,.discountLine>small{display:block}
-.hero p.discountLine{-webkit-line-clamp:unset;display:flex}
-@media(min-width:761px){.heroActions{display:grid;grid-template-columns:1.2fr 1fr 1fr;max-width:760px}.heroActions .gold{grid-column:auto}}
-
-/* Gemini re-review + Ali color feedback 2026-12-27 (LOCAL PREVIEW ONLY):
-   calm trustworthy palette — off-white/blue-grey, white cards, deep navy
-   text, royal-blue primary (logo blue gem), muted antique gold as a small
-   accent only, soft grey-blue borders, sparing soft green for safety.
-   No black strip/pills, no saturated yellow buttons, no red pressure. */
-:root,html[data-theme="light"]{--bg:#f4f7fb;--panel:#ffffff;--panel2:#eef3f9;--line:#d7e1ee;--text:#14213d;--muted:#4d5d75;--gold:#a97c1f;--gold2:#8a6414;--green:#177245;--primary:#1d4ed8;--primary-dark:#173f9e;--accent-gold:#b98a2f;color-scheme:light}
-html[data-theme="dark"]{--bg:#101827;--panel:#162033;--panel2:#1c2940;--line:#2e3d59;--text:#eef3fb;--muted:#b7c3d8;--gold:#c9a44c;--gold2:#b98a2f;--green:#4cc38a;--primary:#2563eb;--primary-dark:#1d4ed8;--accent-gold:#c9a44c;color-scheme:dark}
-body{background:var(--bg);color:var(--text)}
-.bg{background:linear-gradient(180deg,#ffffff 0,var(--bg) 42%,#eaf0f8 100%)!important}
-html[data-theme="dark"] .bg{background:linear-gradient(180deg,#131e31 0,var(--bg) 48%,#0d1524 100%)!important}
-.bg i{display:none!important}
-a{color:var(--primary)}
-html[data-theme="dark"] a{color:#8db4ff}
-:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
-.skip{background:var(--primary);color:#fff}
-.topbar{background:#e8eff9;color:#14213d;border-bottom:2px solid var(--accent-gold);font-weight:700}
-html[data-theme="dark"] .topbar{background:#162033;color:#eef3fb;border-bottom-color:var(--accent-gold)}
-header{background:rgba(255,255,255,.97)!important;border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(20,33,61,.05)}
-html[data-theme="dark"] header{background:rgba(16,24,39,.97)!important;box-shadow:none}
-html[data-theme="light"] .brandName{color:#14213d!important}
-html[data-theme="dark"] .brandName{color:#eef3fb!important}
-html[data-theme="light"] .brand:hover .brandName{color:var(--primary-dark)!important}
-html[data-theme="dark"] .brand:hover .brandName{color:#8db4ff!important}
-.brand:hover .brandMark,.brand:focus-visible .brandMark{box-shadow:0 0 0 2px rgba(29,78,216,.35),0 0 14px rgba(29,78,216,.22)}
-header nav a{color:var(--muted)}header nav a:hover{color:var(--text)}
-button{background:var(--panel);border-color:var(--line);color:var(--text)}
-.gold,.heroSearchBtn,.sheet>.gold.btn,button.gold,a.gold{background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important;font-weight:800;box-shadow:none}
-.gold:hover,.heroSearchBtn:hover{background:var(--primary-dark)!important;border-color:var(--primary-dark)!important}
-.btn{background:var(--panel);color:var(--text);border:1px solid var(--line)}
-.heroActions a.btn{background:var(--panel)!important;color:var(--text)!important;border:1px solid #b9cbe4!important;box-shadow:none!important}
-html[data-theme="dark"] .heroActions a.btn{border-color:#3a4f73!important}
-.cats button.active,.personas button.active,.quickCats button.active,.subChips button.active{background:#e3ecfd!important;color:#173f9e!important;border-color:#9db9ec!important;font-weight:800}
-html[data-theme="dark"] .cats button.active,html[data-theme="dark"] .personas button.active,html[data-theme="dark"] .quickCats button.active,html[data-theme="dark"] .subChips button.active{background:#1e3357!important;color:#c7dbff!important;border-color:#3a5a8f!important}
-.hero{background:var(--panel);color:var(--text);border:1px solid var(--line);border-top:3px solid var(--primary);box-shadow:0 10px 28px rgba(20,33,61,.06)}
-html[data-theme="dark"] .hero{box-shadow:none}
-html[data-theme="light"] .hero .eyebrow{background:#e8eff9!important;color:#24457a!important;border:1px solid #cfddf5!important}
-html[data-theme="dark"] .hero .eyebrow{background:#1c2940!important;color:#bcd2ff!important;border-color:#33507f!important}
-.hero p{color:var(--muted)}
-.botHandle{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-weight:700;color:var(--text)}
-.heroSearchBox{background:var(--panel);border:1.5px solid #b9cbe4;box-shadow:0 6px 18px rgba(20,33,61,.05)}
-.heroSearchBox:focus-within{outline:3px solid rgba(29,78,216,.28);outline-offset:2px;border-color:var(--primary)}
-.heroSearchBox input{color:var(--text)}.heroSearchBox input::placeholder{color:#71809a}
-html[data-theme="dark"] .heroSearchBox{background:var(--panel);border-color:#3a4f73}
-.heroSuggest{background:var(--panel);border-color:var(--line)}
-.heroSuggest button:hover,.heroSuggest button:focus-visible{background:#eef3f9}
-html[data-theme="dark"] .heroSuggest button:hover{background:#1c2940}
-.heroSuggest bdi,.heroSuggestAll{color:var(--primary-dark)}
-html[data-theme="dark"] .heroSuggest bdi,html[data-theme="dark"] .heroSuggestAll{color:#8db4ff}
-.heroChips button{background:var(--panel);border-color:var(--line);color:var(--text)}
-.heroChips button:hover{border-color:#9db9ec;color:var(--primary-dark)}
-.discountLine{background:#eef4fd;border:1px solid #cfddf5;color:#24457a}
-html[data-theme="dark"] .discountLine{background:#1c2940;border-color:#33507f;color:#bcd2ff}
-.island{background:transparent!important;box-shadow:none!important}
-.islandPill{background:transparent!important;border:0!important;color:var(--muted)!important;box-shadow:none!important}
-.islandDot{background:var(--green)}
-.island.open{background:var(--panel)!important;border:1px solid var(--line)!important;box-shadow:0 10px 26px rgba(20,33,61,.10)!important}
-.spotHead h2,.sectionHead h2{color:var(--text)}
-.spotHead h2::after,.sectionHead h2::after{background:var(--accent-gold);width:44px;height:3px}
-.spotSlide,.popCard,.row,.featured,.how,.account,.filters,.trustPanel,.giftCard,.catCard,.entryCard{background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 20px rgba(20,33,61,.045)}
-html[data-theme="dark"] .spotSlide,html[data-theme="dark"] .popCard,html[data-theme="dark"] .row,html[data-theme="dark"] .featured,html[data-theme="dark"] .how,html[data-theme="dark"] .account,html[data-theme="dark"] .filters,html[data-theme="dark"] .trustPanel{box-shadow:none}
-.featured,.catCard::before,.giftCard.warm,.giftCard.hot,.giftCard.cool{border-top:3px solid var(--primary)}
-.spotCat{background:#e8eff9;color:#24457a;border:1px solid #cfddf5}
-html[data-theme="dark"] .spotCat{background:#1c2940;color:#bcd2ff;border-color:#33507f}
-.spotBody h3,.popCard h3,.info h3{color:var(--text)}
-.spotBody p,.popCard small,.info p,.info small,.sectionHead p,.sheet pre{color:var(--muted)}
-.buy bdi,.bigPrice,.spotFoot>bdi,.popFoot bdi,.purchasePrice{color:var(--text)!important}
-.featured span,.mark{color:var(--primary-dark);border-color:#cfddf5}
-html[data-theme="dark"] .featured span,html[data-theme="dark"] .mark{color:#8db4ff}
-/* Calm deal/price blocks: white/soft-blue price, royal order button,
-   soft-blue percent, antique-gold hairline only — no black/red/yellow. */
-.steamDeal{border:1px solid #cfddf5;box-shadow:none;background:var(--panel)}
-html[data-theme="dark"] .steamDeal{border-color:#33507f}
-.steamPriceButton{background:#f4f8fe}
-html[data-theme="dark"] .steamPriceButton{background:#1c2940}
-.steamPrices{background:#f4f8fe!important;color:#14213d!important}
-html[data-theme="dark"] .steamPrices{background:#1c2940!important;color:#eef3fb!important}
-.steamPrices bdi{color:#14213d!important}
-html[data-theme="dark"] .steamPrices bdi{color:#eef3fb!important}
-.steamPrices s,.steamPriceValues>s{color:#71809a!important;text-decoration-color:#b98a2f!important}
-.steamPrices .curWord{color:#4d5d75!important}
-html[data-theme="dark"] .steamPrices .curWord{color:#b7c3d8!important}
-.steamPct{background:#e3ecfd!important;color:#173f9e!important;text-shadow:none;box-shadow:inset 0 -2px 0 var(--accent-gold)}
-html[data-theme="dark"] .steamPct{background:#1e3357!important;color:#c7dbff!important}
-.steamCart,.steamSticky,.purchaseBuy,.steamOrder{background:var(--primary)!important;color:#fff!important;box-shadow:none}
-.steamCart:hover,.steamSticky:hover,.purchaseBuy:hover{background:var(--primary-dark)!important;filter:none}
-.saleFlag,.saleFlag.verified{background:#fdf2f4!important;color:#8f2d45!important;border:1px solid #ecc3cd!important;box-shadow:none}
-html[data-theme="dark"] .saleFlag,html[data-theme="dark"] .saleFlag.verified{background:#33202a!important;color:#f0b7c6!important;border-color:#5c3547!important}
-.badge.sale{background:#fdf2f4;color:#8f2d45;border-color:#ecc3cd}
-html[data-theme="dark"] .badge.sale{background:#33202a;color:#f0b7c6;border-color:#5c3547}
-.badge.combined,.badges .badge.combined{background:#eef4fd!important;color:#24457a!important;border:1px solid #cfddf5!important;box-shadow:none}
-html[data-theme="dark"] .badge.combined,html[data-theme="dark"] .badges .badge.combined{background:#1c2940!important;color:#bcd2ff!important;border-color:#33507f!important}
-.badge.web{color:#24457a;border-color:#cfddf5;background:#eef4fd}
-.badge.vip{color:#4d5d75;border-color:var(--line);background:var(--panel2)}
-.saleBanner{background:#e8eff9}.saleBanner b{background:var(--primary);color:#fff;box-shadow:none}
-.saleNote,html[data-theme="dark"] .saleNote{color:var(--muted)}
-.trustSteps li{background:var(--panel2);border:1px solid var(--line)}
-.trustSteps b{background:var(--primary);color:#fff}
-.trustSteps span{color:var(--muted)}
-.officialLinks a{background:var(--panel);color:var(--text);border:1px solid var(--line)}
-.officialLinks a:hover{border-color:#9db9ec;background:#eef4fd}
-html[data-theme="dark"] .officialLinks a:hover{background:#1c2940}
-.trustSafety,.supportSafety{background:#fdf8ec;border:1px solid #e6d5a8;color:#5c4a12}
-html[data-theme="dark"] .trustSafety,html[data-theme="dark"] .supportSafety{background:#2b2517;color:#ecd9a8;border-color:#5c4d26}
-.availTrust{background:#eef8f2!important;border-color:#cbe6d6!important}
-html[data-theme="dark"] .availTrust{background:#16281f!important;border-color:#2c4a3a!important}
-.discountTrust{background:#eef4fd!important;border-color:#cfddf5!important}
-html[data-theme="dark"] .discountTrust{background:#1c2940!important;border-color:#33507f!important}
-.bottom{background:rgba(255,255,255,.98)!important;border:1px solid var(--line);box-shadow:0 10px 28px rgba(20,33,61,.10)}
-html[data-theme="dark"] .bottom{background:rgba(22,32,51,.98)!important;box-shadow:none}
-.bottom>*{color:var(--muted);background:transparent}
-.bottom .active{color:var(--primary-dark);border-color:transparent;box-shadow:inset 0 -3px 0 var(--accent-gold)}
-html[data-theme="dark"] .bottom .active{color:#c7dbff}
-.installVip{background:var(--panel);color:var(--text);border:1px solid var(--line);border-top:3px solid var(--primary);box-shadow:0 16px 40px rgba(20,33,61,.14)}
-.installVipNote{color:var(--primary-dark)!important}
-html[data-theme="dark"] .installVipNote{color:#8db4ff!important}
-.purchaseToast{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--primary);box-shadow:0 16px 40px rgba(20,33,61,.14)}
-.purchaseToast::after{background:var(--accent-gold)}
-.sheet{background:var(--panel);border-color:var(--line)}
-.search input,select{background:var(--panel);border-color:var(--line);color:var(--text)}
-.empty{border:1px dashed #9db9ec;background:var(--panel)}
-.stale{border:1px solid #e6d5a8;background:#fdf8ec;color:#5c4a12}
-html[data-theme="dark"] .stale{background:#2b2517;color:#ecd9a8;border-color:#5c4d26}
-.galThumbs button.active{border-color:var(--primary);outline:2px solid rgba(29,78,216,.35)}
-.spotDots button.active::after{background:var(--primary)}
-/* Compact first screen (390x844): price visible without crowding. */
-@media(max-width:760px){
-  .topbar{font-size:.72rem;padding:.34rem .6rem;line-height:1.45}
-  header{min-height:48px;padding:.28rem .55rem}
-  .island{margin-top:.2rem;min-height:0}
-  .islandPill{min-height:26px!important;padding:.12rem .55rem!important;font-size:.8rem}
-  .hero{margin-top:.35rem;padding:.7rem .8rem .65rem;border-radius:16px}
-  .hero .eyebrow{font-size:.74rem;padding:.2rem .58rem}
-  .hero h1{font-size:1.32rem;line-height:1.38;margin:.3rem 0 .2rem}
-  .hero p{font-size:.88rem;line-height:1.6;margin:.25rem 0}
-  .heroSearch{margin-top:.5rem}
-  .heroSearchBox{padding:.22rem .22rem .22rem .6rem;border-radius:13px}
-  [dir="rtl"] .heroSearchBox{padding:.22rem .6rem .22rem .22rem}
-  .heroSearchBox input{font-size:.96rem;padding:.42rem .12rem}
-  .heroSearchBtn{min-height:40px;padding:.5rem .95rem;border-radius:10px}
-  .heroActions{gap:.42rem;margin-top:.5rem}
-  .heroActions .btn{min-height:42px;font-size:.88rem}
-  .discountLine{margin-top:.5rem;padding:.42rem .55rem;font-size:.8rem;line-height:1.5}
-  .spotlight{margin:.55rem 0 .7rem}
-  .spotHead{margin:.15rem 0 .4rem}
-  .spotHead h2{font-size:1.02rem}
-  .spotNav button{width:40px;height:40px;min-height:40px}
-  .spotSlide{grid-template-columns:96px minmax(0,1fr);gap:.6rem;padding:.6rem;min-height:0;border-radius:16px}
-  .spotImg{height:96px;max-height:96px}
-  .spotCat{font-size:.68rem;padding:.1rem .45rem}
-  .spotBody h3{font-size:.96rem;line-height:1.4;margin:.3rem 0 .15rem;-webkit-line-clamp:2;overflow-wrap:break-word}
-  .spotBody p{font-size:.8rem;line-height:1.5;-webkit-line-clamp:2;max-width:34ch;margin:0 0 .3rem;overflow-wrap:break-word}
-  .spotBody .badges{margin:.25rem 0}
-  .spotFoot{gap:.35rem}
-  .spotFoot .steamPriceButton,.spotFoot .steamPrices{min-height:48px}
-  .spotFoot .steamCart,.spotFoot .detailsBtn{min-height:42px}
-  .trustPanel{margin-top:.8rem}
-}
-@media(min-width:761px){.hero h1{max-width:60rem}}
-
-/* Gemini third-review fixes 2026-12-27 (LOCAL PREVIEW ONLY):
-   bot handle on its own LTR chip line, caveat in lower review note,
-   clearer dark secondary buttons, aligned featured arrows/details. */
-.heroIntro{display:block}
-.heroIntro>span{display:block}
-.botHandleChip{display:flex;width:fit-content;max-width:100%;direction:ltr;unicode-bidi:isolate;align-items:center;margin:.38rem 0;padding:.38rem .72rem;border:1px solid #b9cbe4;border-radius:999px;background:#eef4fd;color:#173f9e!important;text-decoration:none;line-height:1.35;box-shadow:none}
-.botHandleChip:hover,.botHandleChip:focus-visible{background:#e3ecfd;border-color:#9db9ec;text-decoration:none}
-.botHandleChip .botHandle{color:inherit}
-html[data-theme="dark"] .botHandleChip{background:#243653;border-color:#54709c;color:#dbeafe!important}
-html[data-theme="dark"] .botHandleChip:hover,html[data-theme="dark"] .botHandleChip:focus-visible{background:#2c4266;border-color:#6f8cba}
-.trustSteps .botHandleChip{margin:.45rem 0}
-.reviewNote{margin:.85rem 0 0;padding:.72rem .88rem;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--muted);line-height:1.7}
-.reviewNote strong{color:var(--text)}
-html[data-theme="dark"] .heroActions a.btn{background:#2a3a56!important;border:1px solid #637ca6!important;color:#f4f8ff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important}
-html[data-theme="dark"] .heroActions a.btn:hover,html[data-theme="dark"] .heroActions a.btn:focus-visible{background:#334766!important;border-color:#7d97bd!important}
-.spotHead{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:44px}
-.spotHead h2{margin:0;padding-bottom:.32rem;line-height:1.35}
-.spotNav{display:flex;align-items:center;gap:.45rem;flex:0 0 auto}
-.spotNav button{display:grid;place-items:center;width:40px;height:40px;min-height:40px;padding:0;line-height:1}
-.detailsBtn{width:fit-content;min-width:112px;max-width:100%;padding:.48rem 1rem;justify-self:start}
-.spotFoot .detailsBtn{width:min(220px,100%);min-height:42px;padding:.48rem 1rem}
-@media(max-width:760px){
-  .heroIntro{line-height:1.55}
-  .botHandleChip{margin:.3rem 0;padding:.32rem .66rem}
-  .discountLine{padding:.38rem .55rem}
-  .spotHead{margin:.1rem 0 .35rem;min-height:42px}
-  .spotNav button{width:38px;height:38px;min-height:38px}
-  .spotSlide{padding:.55rem}
-  .spotImg{height:88px;max-height:88px}
-  .spotFoot .detailsBtn{min-height:40px}
-}
-@media(max-width:760px){
-  .hero{padding:.62rem .8rem .6rem}
-  .hero h1{font-size:1.28rem;margin:.26rem 0 .16rem}
-  .heroIntro{font-size:.86rem!important;line-height:1.5!important}
-  .botHandleChip{margin:.24rem 0;padding:.28rem .62rem}
-  .heroSearch{margin-top:.42rem}
-  .heroActions{margin-top:.42rem}
-  .discountLine{margin-top:.42rem;padding:.34rem .52rem;line-height:1.45}
-  .spotlight{margin:.45rem 0 .65rem}
-  .spotHead{min-height:40px;margin-bottom:.3rem}
-  .spotSlide{padding:.5rem}
-  .spotImg{height:82px;max-height:82px}
-  .spotFoot .detailsBtn{width:min(200px,100%)}
-}
+/* Install-pill clearance (2026-12-29): anchored/last cards scroll clear of
+   the fixed install pill + bottom nav; pill itself collapses on scroll
+   (offline-install.js) so it never covers price/discount areas full-width. */
+html{scroll-padding-bottom:calc(148px + env(safe-area-inset-bottom))}
