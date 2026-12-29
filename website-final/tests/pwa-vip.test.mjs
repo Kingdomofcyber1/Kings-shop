@@ -23,7 +23,7 @@ test('install card: iOS steps, Android fallback, dismiss, explicit notifications
   assert.doesNotMatch(vip, /requestPermission\(\)[\s\S]{0,40}useEffect/);
 });
 test('service worker offline shell + catalogue cached for offline browsing (Ali 2026-12-26)', () => {
-  assert.match(sw, /ks-v10-20261226-offline-install/);
+  assert.match(sw, /ks-v11-20261229-pill-collapse/);
   assert.match(sw, /SHELL/);
   assert.match(sw, /mode==='navigate'/);
   assert.match(sw, /offline-install\.js/); // install/offline UI precached; banner warns offline prices are last saved copy
@@ -36,6 +36,9 @@ test('install pill collapses on scroll so it never covers prices (2026-12-29)', 
   const pill = readFileSync(new URL('../public/offline-install.js', import.meta.url), 'utf8');
   assert.match(pill, /pillCompact/);
   assert.match(pill, /scrollY > 500/);
+  assert.match(pill, /scrollY > 380/); // hysteresis
+  assert.match(pill, /hover: hover/);
+  assert.match(pill, /width: '44px', height: '44px'/);
   assert.match(pill, /btn\.setAttribute\('aria-label', L\.install\)/);
   assert.match(pill, /addEventListener\('scroll', onScrollPill, \{ passive: true \}\)/);
   assert.match(css, /scroll-padding-bottom:calc\(148px/);
