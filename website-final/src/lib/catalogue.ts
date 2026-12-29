@@ -87,7 +87,11 @@ export const dealAccent=(iconHue:number,iconSaturation=78)=>{const hue=((Math.ro
 // Verified sale_pct wins (old = pre-sale price, new = catalogue price); otherwise the
 // automatic 20% off whole first-order/cart total, no code (old = catalogue price, new = illustrative price after 20%; final total confirmed in bot).
 export type SteamDeal={pct:number;oldEgp:number;newEgp:number;kind:'sale'|'first-order'};
-export const steamDeal=(p:Product):SteamDeal|null=>{if(!p.available||p.selling_price_egp==null||p.selling_price_egp<=0)return null;const pct=salePct(p);if(pct){const old=oldPriceEgp(p);if(old!=null&&old>p.selling_price_egp)return{pct,oldEgp:old,newEgp:p.selling_price_egp,kind:'sale'}}const disc=Math.round(p.selling_price_egp*0.20);return disc>0?{pct:20,oldEgp:p.selling_price_egp,newEgp:p.selling_price_egp-disc,kind:'first-order'}:null};
+// Expiry gate (Ali merged discount to 2026-12-31 23:59 Cairo): after that instant the
+// site must stop advertising the 20% first-order discount everywhere; verified sale_pct stays.
+export const FIRST_ORDER_DISCOUNT_END_MS=Date.parse('2026-12-31T23:59:59+02:00');
+export const firstOrderDiscountActive=(nowMs:number=Date.now())=>Number.isFinite(nowMs)&&nowMs<=FIRST_ORDER_DISCOUNT_END_MS;
+export const steamDeal=(p:Product,nowMs:number=Date.now()):SteamDeal|null=>{if(!p.available||p.selling_price_egp==null||p.selling_price_egp<=0)return null;const pct=salePct(p);if(pct){const old=oldPriceEgp(p);if(old!=null&&old>p.selling_price_egp)return{pct,oldEgp:old,newEgp:p.selling_price_egp,kind:'sale'}}if(!firstOrderDiscountActive(nowMs))return null;const disc=Math.round(p.selling_price_egp*0.20);return disc>0?{pct:20,oldEgp:p.selling_price_egp,newEgp:p.selling_price_egp-disc,kind:'first-order'}:null};
 export const dealMoney=(egp:number,lang:Lang)=>lang==='ar'?`${egp.toLocaleString('en-US')} ج.م.`:`$${(egp/57).toFixed(2)}`;
 // Clean description template: what it is + duration + account type + warranty.
 export function productSummary(p:Product,lang:Lang):string{
