@@ -23,7 +23,7 @@ test('install card: iOS steps, Android fallback, dismiss, explicit notifications
   assert.doesNotMatch(vip, /requestPermission\(\)[\s\S]{0,40}useEffect/);
 });
 test('service worker offline shell + catalogue cached for offline browsing (Ali 2026-12-26)', () => {
-  assert.match(sw, /ks-v11-20261229-pill-collapse/);
+  assert.match(sw, /ks-v13-20261229-discount-math/);
   assert.match(sw, /SHELL/);
   assert.match(sw, /mode==='navigate'/);
   assert.match(sw, /offline-install\.js/); // install/offline UI precached; banner warns offline prices are last saved copy
