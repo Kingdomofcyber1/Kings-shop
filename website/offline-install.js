@@ -87,10 +87,32 @@
   modal.appendChild(card);
   document.body.appendChild(modal);
 
+  /* Pill overlap fix (2026-12-29 Gemini harsh review): the full-label fixed
+     pill covered edge-card price/discount areas while scrolling the
+     catalogue. Past the hero it collapses to a small round icon button
+     (full label kept in aria-label/title, expands again near the top or on
+     hover/focus), so it never sits over prices at full width. Dismiss (✕,
+     14 days) unchanged. */
+  var pillCompact = false;
+  function paintPill() {
+    var L = t();
+    btn.textContent = pillCompact ? '📲' : L.install;
+    btn.setAttribute('aria-label', L.install); btn.title = L.install;
+    btn.style.padding = pillCompact ? '10px 12px' : '10px 16px';
+    btn.style.opacity = pillCompact ? '.92' : '1';
+  }
+  function onScrollPill() {
+    var c = window.scrollY > 500;
+    if (c !== pillCompact) { pillCompact = c; paintPill(); }
+  }
+  window.addEventListener('scroll', onScrollPill, { passive: true });
+  wrap.addEventListener('mouseenter', function () { if (pillCompact) { pillCompact = false; paintPill(); } });
+  wrap.addEventListener('focusin', function () { if (pillCompact) { pillCompact = false; paintPill(); } });
+
   function sync() {
     var L = t(), rtl = lang() === 'ar';
     document.documentElement.dir = document.documentElement.dir || (rtl ? 'rtl' : 'ltr');
-    btn.textContent = L.install; x.setAttribute('aria-label', L.dismiss); x.title = L.dismiss;
+    paintPill(); x.setAttribute('aria-label', L.dismiss); x.title = L.dismiss;
     banner.textContent = L.offline;
     banner.style.display = navigator.onLine ? 'none' : 'block';
     wrap.style.display = (standalone() || dismissed()) ? 'none' : 'flex';
