@@ -1,4 +1,4 @@
-const C='ks-v10-20261226-offline-install';
+const C='ks-v11-20261229-pill-collapse';
 const SHELL=['./','./index.html','./offline-install.js','./manifest.webmanifest?v=20261226','./icons/apple-touch-icon.png?v=20261226','./icons/icon-192.png?v=20261226','./icons/icon-512.png?v=20261226','./icons/icon-maskable-192.png?v=20261226','./icons/icon-maskable-512.png?v=20261226'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
