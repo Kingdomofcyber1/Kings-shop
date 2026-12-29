@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var SCRIPT_SRC = document.currentScript && document.currentScript.src;
-  var CACHE = 'ks-v10-20261226-offline-install';
+  var CACHE = 'ks-v11-20261229-pill-collapse';
   var DISMISS_KEY = 'ksInstallDismissedAt';
   var READY_KEY = 'ksOfflineReady';
   var DATA = ['./data/index.json','./data/images.json','./data/price-notifications.json','./data/recent-purchases.json',
@@ -53,14 +53,14 @@
   document.body.appendChild(banner);
 
   /* Floating install button + dismiss */
-  var wrap = css(el('div'), { position: 'fixed', zIndex: '9997', display: 'flex', gap: '6px', alignItems: 'center',
+  var wrap = css(el('div'), { position: 'fixed', zIndex: '9997', display: 'flex', gap: '8px', alignItems: 'center',
     bottom: 'calc(84px + env(safe-area-inset-bottom))', insetInlineEnd: '12px' });
   var btn = css(el('button'), { background: 'linear-gradient(135deg,#b8860b,#d4af37)', color: '#1a1205', border: '0',
     borderRadius: '999px', padding: '10px 16px', font: '800 14px system-ui,sans-serif', cursor: 'pointer',
     boxShadow: '0 6px 20px rgba(0,0,0,.35)' });
   btn.type = 'button';
   var x = css(el('button', '✕'), { background: 'rgba(13,15,18,.85)', color: '#f6f7f9', border: '0', borderRadius: '999px',
-    width: '30px', height: '30px', font: '700 13px system-ui,sans-serif', cursor: 'pointer' });
+    width: '44px', height: '44px', font: '700 13px system-ui,sans-serif', cursor: 'pointer' });
   x.type = 'button';
   wrap.className='ks-install-pill'; wrap.appendChild(btn); wrap.appendChild(x);
   document.body.appendChild(wrap);
@@ -102,11 +102,11 @@
     btn.style.opacity = pillCompact ? '.92' : '1';
   }
   function onScrollPill() {
-    var c = window.scrollY > 500;
+    var c = pillCompact ? window.scrollY > 380 : window.scrollY > 500;
     if (c !== pillCompact) { pillCompact = c; paintPill(); }
   }
   window.addEventListener('scroll', onScrollPill, { passive: true });
-  wrap.addEventListener('mouseenter', function () { if (pillCompact) { pillCompact = false; paintPill(); } });
+  wrap.addEventListener('mouseenter', function () { if (pillCompact && window.matchMedia('(hover: hover)').matches) { pillCompact = false; paintPill(); } });
   wrap.addEventListener('focusin', function () { if (pillCompact) { pillCompact = false; paintPill(); } });
 
   function sync() {
