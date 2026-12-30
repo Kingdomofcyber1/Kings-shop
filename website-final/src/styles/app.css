@@ -1856,3 +1856,16 @@ html[data-theme="dark"] .badges .badge.combined{color:#fca5a5;background:rgba(22
    the fixed install pill + bottom nav; pill itself collapses on scroll
    (offline-install.js) so it never covers price/discount areas full-width. */
 html{scroll-padding-bottom:calc(148px + env(safe-area-inset-bottom))}
+
+/* Forced-colors (Windows High Contrast) support 2026-12-30: backgrounds and
+   shadows are stripped by the OS, so cards/buttons/badges/inputs need real
+   borders and system colours to stay distinguishable; focus uses Highlight. */
+@media(forced-colors:active){
+  .giftCard,.detailCard,.entryCard,.compareBox,.facts,.discountTrust,.availTrust{border:1px solid CanvasText}
+  .btn,.buy,.chip,.badge,.steamCart,.bottom a,.bottom button{border:1px solid ButtonText}
+  .chip.active,.catGrid button.active{outline:2px solid Highlight;outline-offset:1px}
+  input,select,textarea{border:1px solid CanvasText}
+  a{color:LinkText}
+  :focus-visible{outline:3px solid Highlight!important;outline-offset:2px}
+  .badge,.steamPct{forced-color-adjust:none}
+}
