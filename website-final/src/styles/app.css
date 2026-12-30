@@ -684,10 +684,11 @@ html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .spotCat{background:#2a
 .buy,.buy div{min-width:0;max-width:100%}
 
 /* 2026-12-24 CLS/a11y: reserved spotlight space + focusable skip target */
-.spotSlideSkeleton{min-height:210px;background:linear-gradient(100deg,var(--panel) 40%,#00000008 50%,var(--panel) 60%);background-size:200% 100%;animation:spotShimmer 1.4s ease-in-out infinite}
-@keyframes spotShimmer{from{background-position:180% 0}to{background-position:-20% 0}}
+.spotSlideSkeleton{min-height:210px;position:relative;overflow:hidden;background:var(--panel)}
+.spotSlideSkeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,#00000010 50%,transparent 80%);transform:translateX(-100%);animation:spotShimmer 1.4s ease-in-out infinite}
+@keyframes spotShimmer{to{transform:translateX(100%)}}
 @media(max-width:760px){.spotSlideSkeleton{min-height:178px}}
-@media(prefers-reduced-motion:reduce){.spotSlideSkeleton{animation:none}}
+@media(prefers-reduced-motion:reduce){.spotSlideSkeleton::after{animation:none}}
 #catalog:focus{outline:none}
 #catalog:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 
