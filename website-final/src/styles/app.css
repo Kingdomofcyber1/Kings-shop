@@ -600,7 +600,7 @@ html,body{overflow-x:hidden}
 
 /* 2026-12-24 Ali: smooth lightweight animation (transform/opacity only) */
 @media(prefers-reduced-motion:no-preference){
- .island{transition:border-radius .28s cubic-bezier(.22,1,.36,1),padding .28s cubic-bezier(.22,1,.36,1),width .28s cubic-bezier(.22,1,.36,1)}
+ /* island resize is instant: width/padding transitions forced layout every frame (PageSpeed non-composited animation) */
  .reveal{transition:opacity .32s ease-out,transform .32s cubic-bezier(.22,1,.36,1)}
  .row,.popCard,.spotSlide,.giftCard,.catCard,.entryCard{transition:transform .18s cubic-bezier(.22,1,.36,1),border-color .18s ease}
  button,.btn{transition:transform .12s ease-out,background-color .16s ease,border-color .16s ease,color .16s ease}
