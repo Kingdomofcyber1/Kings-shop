@@ -1,4 +1,4 @@
-const C='ks-v18-20261230-composited-shimmer';
+const C='ks-v19-20261230-island-no-layout-transition';
 const SHELL=['./','./index.html','./offline-install.js','./manifest.webmanifest?v=20261226','./icons/apple-touch-icon.png?v=20261226','./icons/icon-192.png?v=20261226','./icons/icon-512.png?v=20261226','./icons/icon-maskable-192.png?v=20261226','./icons/icon-maskable-512.png?v=20261226'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
