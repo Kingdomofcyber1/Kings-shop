@@ -1816,7 +1816,7 @@ html[data-theme="dark"] .heroSuggest button:hover{background:#1d2635}
    Toast clears install pill (bottom:84px) and bottom nav; promo/trust
    boxes never clip; no stray horizontal scrollbar; 20% badge readable. */
 html,body{overflow-x:clip;max-width:100%}
-html{scrollbar-gutter:auto}
+html{scrollbar-gutter:stable} /* CLS fix 2026-12-30: was auto, overriding stable rule above; desktop CLS 0.011 */
 .cats,.spotTrack,.popTrack,.subChips,.quickCats{scrollbar-width:none}
 .cats::-webkit-scrollbar,.spotTrack::-webkit-scrollbar,.popTrack::-webkit-scrollbar,.subChips::-webkit-scrollbar,.quickCats::-webkit-scrollbar{display:none;width:0;height:0}
 .trust{grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:visible}
