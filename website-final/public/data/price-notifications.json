@@ -2,52 +2,52 @@
  "events": [
   {
    "product_id": "black-myth-wukong-steam-global",
-   "kind": "price_down",
-   "old_price_egp": 3230,
-   "new_price_egp": 3140,
-   "changed_at": "2026-12-31T08:41:44+02:00"
+   "kind": "price_up",
+   "old_price_egp": 3140,
+   "new_price_egp": 3230,
+   "changed_at": "2026-12-31T10:40:38+02:00"
   },
   {
-   "product_id": "cronos-new-dawn-steam",
+   "product_id": "cyberpunk-2077-ultimate",
    "kind": "price_down",
-   "old_price_egp": 1570,
-   "new_price_egp": 1560,
-   "changed_at": "2026-12-31T08:41:44+02:00"
+   "old_price_egp": 2580,
+   "new_price_egp": 2570,
+   "changed_at": "2026-12-31T10:40:38+02:00"
   },
   {
-   "product_id": "google-play-gift-card-50-sar-sa",
+   "product_id": "kingdom-come-deliverance-2-latam",
+   "kind": "price_up",
+   "old_price_egp": 930,
+   "new_price_egp": 960,
+   "changed_at": "2026-12-31T10:40:38+02:00"
+  },
+  {
+   "product_id": "mafia-the-old-country-steam",
    "kind": "price_down",
-   "old_price_egp": 1210,
-   "new_price_egp": 1200,
-   "changed_at": "2026-12-31T08:41:44+02:00"
+   "old_price_egp": 1050,
+   "new_price_egp": 1040,
+   "changed_at": "2026-12-31T10:40:38+02:00"
   },
   {
    "product_id": "nintendo-eshop-card-35-usd",
-   "kind": "price_down",
-   "old_price_egp": 2940,
-   "new_price_egp": 2930,
-   "changed_at": "2026-12-31T08:41:44+02:00"
+   "kind": "price_up",
+   "old_price_egp": 2930,
+   "new_price_egp": 2950,
+   "changed_at": "2026-12-31T10:40:38+02:00"
   },
   {
-   "product_id": "ps-plus-essential-12m-sa",
+   "product_id": "sims-4-get-famous-ea-app",
    "kind": "price_down",
-   "old_price_egp": 6320,
-   "new_price_egp": 6310,
-   "changed_at": "2026-12-31T08:41:44+02:00"
+   "old_price_egp": 1100,
+   "new_price_egp": 1090,
+   "changed_at": "2026-12-31T10:40:38+02:00"
   },
   {
    "product_id": "spiderman-remastered-steam",
-   "kind": "price_up",
-   "old_price_egp": 1730,
-   "new_price_egp": 1740,
-   "changed_at": "2026-12-31T08:41:44+02:00"
-  },
-  {
-   "product_id": "spiderman-remastered-steam-latam",
    "kind": "price_down",
-   "old_price_egp": 1410,
-   "new_price_egp": 1400,
-   "changed_at": "2026-12-31T08:41:44+02:00"
+   "old_price_egp": 1740,
+   "new_price_egp": 1730,
+   "changed_at": "2026-12-31T10:40:38+02:00"
   }
  ]
 }
