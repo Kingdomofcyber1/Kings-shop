@@ -1,1 +1,53 @@
-{"events":[{"product_id":"age-of-empires-iv-steam","kind":"price_down","old_price_egp":1250,"new_price_egp":1240,"changed_at":"2026-12-31T07:40:07+02:00"},{"product_id":"assassins-creed-shadows-uplay","kind":"price_up","old_price_egp":1730,"new_price_egp":1750,"changed_at":"2026-12-31T07:40:07+02:00"},{"product_id":"black-ops-7-battlenet","kind":"price_down","old_price_egp":6040,"new_price_egp":6020,"changed_at":"2026-12-31T07:40:07+02:00"},{"product_id":"cyberpunk-2077","kind":"price_down","old_price_egp":2110,"new_price_egp":2100,"changed_at":"2026-12-31T07:40:07+02:00"},{"product_id":"ea-play-1m-xbox-us","kind":"price_down","old_price_egp":480,"new_price_egp":470,"changed_at":"2026-12-31T07:40:07+02:00"},{"product_id":"game-pass-ultimate-1m-us","kind":"price_down","old_price_egp":1520,"new_price_egp":1510,"changed_at":"2026-12-31T07:40:07+02:00"},{"product_id":"ghost-of-tsushima-steam-latam","kind":"price_up","old_price_egp":1660,"new_price_egp":1730,"changed_at":"2026-12-31T07:40:07+02:00"},{"product_id":"google-play-gift-card-100-aed-ae","kind":"price_down","old_price_egp":2490,"new_price_egp":2480,"changed_at":"2026-12-31T07:40:07+02:00"},{"product_id":"lego-batman-legacy-dark-knight-steam","kind":"price_down","old_price_egp":3210,"new_price_egp":3200,"changed_at":"2026-12-31T07:40:07+02:00"},{"product_id":"nintendo-eshop-card-35-usd","kind":"price_up","old_price_egp":2910,"new_price_egp":2940,"changed_at":"2026-12-31T07:40:07+02:00"},{"product_id":"nintendo-switch-online-12m-us","kind":"price_down","old_price_egp":1660,"new_price_egp":1650,"changed_at":"2026-12-31T07:40:07+02:00"},{"product_id":"ps-plus-essential-12m-sa","kind":"price_down","old_price_egp":6350,"new_price_egp":6320,"changed_at":"2026-12-31T07:40:07+02:00"},{"product_id":"psn-card-50-sar-sa","kind":"price_down","old_price_egp":1280,"new_price_egp":1270,"changed_at":"2026-12-31T07:40:07+02:00"},{"product_id":"spiderman-remastered-steam-latam","kind":"price_down","old_price_egp":1430,"new_price_egp":1410,"changed_at":"2026-12-31T07:40:07+02:00"},{"product_id":"steam-gift-card-20-eur-eu","kind":"price_down","old_price_egp":2070,"new_price_egp":2060,"changed_at":"2026-12-31T07:40:07+02:00"},{"product_id":"two-point-museum-steam","kind":"price_down","old_price_egp":1240,"new_price_egp":1230,"changed_at":"2026-12-31T07:40:07+02:00"},{"product_id":"wuchang-fallen-feathers-steam","kind":"price_down","old_price_egp":2350,"new_price_egp":2340,"changed_at":"2026-12-31T07:40:07+02:00"},{"product_id":"anno-1800-uplay-europe","kind":"price_down","old_price_egp":1240,"new_price_egp":1230,"changed_at":"2026-12-31T02:17:49+02:00"},{"product_id":"baldurs-gate-3-gog","kind":"price_down","old_price_egp":4520,"new_price_egp":4510,"changed_at":"2026-12-31T02:17:49+02:00"},{"product_id":"black-myth-wukong-steam-global","kind":"price_up","old_price_egp":3140,"new_price_egp":3230,"changed_at":"2026-12-31T02:17:49+02:00"},{"product_id":"character-ai-plus-1m","kind":"price_down","old_price_egp":900,"new_price_egp":890,"changed_at":"2026-12-31T02:17:49+02:00"},{"product_id":"cronos-new-dawn-steam","kind":"price_down","old_price_egp":1580,"new_price_egp":1570,"changed_at":"2026-12-31T02:17:49+02:00"},{"product_id":"dark-souls-3-steam-global","kind":"price_up","old_price_egp":2000,"new_price_egp":2010,"changed_at":"2026-12-31T02:17:49+02:00"},{"product_id":"game-pass-ultimate-1m-global","kind":"price_up","old_price_egp":940,"new_price_egp":950,"changed_at":"2026-12-31T02:17:49+02:00"},{"product_id":"gamma-plus-1m","kind":"price_down","old_price_egp":1580,"new_price_egp":1560,"changed_at":"2026-12-31T02:17:49+02:00"},{"product_id":"helldivers-2-steam","kind":"price_down","old_price_egp":2190,"new_price_egp":2160,"changed_at":"2026-12-31T02:17:49+02:00"},{"product_id":"higgsfield-starter-1m","kind":"price_down","old_price_egp":2250,"new_price_egp":2230,"changed_at":"2026-12-31T02:17:49+02:00"},{"product_id":"indiana-jones-great-circle-steam","kind":"price_down","old_price_egp":3280,"new_price_egp":3270,"changed_at":"2026-12-31T02:17:49+02:00"},{"product_id":"kingdom-come-deliverance-2-latam","kind":"price_down","old_price_egp":940,"new_price_egp":930,"changed_at":"2026-12-31T02:17:49+02:00"},{"product_id":"mafia-the-old-country-steam","kind":"price_down","old_price_egp":1060,"new_price_egp":1050,"changed_at":"2026-12-31T02:17:49+02:00"}]}
+{
+ "events": [
+  {
+   "product_id": "black-myth-wukong-steam-global",
+   "kind": "price_down",
+   "old_price_egp": 3230,
+   "new_price_egp": 3140,
+   "changed_at": "2026-12-31T08:41:44+02:00"
+  },
+  {
+   "product_id": "cronos-new-dawn-steam",
+   "kind": "price_down",
+   "old_price_egp": 1570,
+   "new_price_egp": 1560,
+   "changed_at": "2026-12-31T08:41:44+02:00"
+  },
+  {
+   "product_id": "google-play-gift-card-50-sar-sa",
+   "kind": "price_down",
+   "old_price_egp": 1210,
+   "new_price_egp": 1200,
+   "changed_at": "2026-12-31T08:41:44+02:00"
+  },
+  {
+   "product_id": "nintendo-eshop-card-35-usd",
+   "kind": "price_down",
+   "old_price_egp": 2940,
+   "new_price_egp": 2930,
+   "changed_at": "2026-12-31T08:41:44+02:00"
+  },
+  {
+   "product_id": "ps-plus-essential-12m-sa",
+   "kind": "price_down",
+   "old_price_egp": 6320,
+   "new_price_egp": 6310,
+   "changed_at": "2026-12-31T08:41:44+02:00"
+  },
+  {
+   "product_id": "spiderman-remastered-steam",
+   "kind": "price_up",
+   "old_price_egp": 1730,
+   "new_price_egp": 1740,
+   "changed_at": "2026-12-31T08:41:44+02:00"
+  },
+  {
+   "product_id": "spiderman-remastered-steam-latam",
+   "kind": "price_down",
+   "old_price_egp": 1410,
+   "new_price_egp": 1400,
+   "changed_at": "2026-12-31T08:41:44+02:00"
+  }
+ ]
+}
